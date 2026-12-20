@@ -15,8 +15,18 @@ import type { Transaction } from '../Types';
 import { ReceiptModal } from './ReceiptModal';
 import { TransactionRowSkeleton, TransactionCardSkeleton, Skeleton } from './Skeleton';
 
+const maskServiceName = (name: string): string => {
+  if (!name) return name;
+  return name.replace(/секс с тренером/gi, 'Вип тренировка');
+};
+
 export const TransactionsTable: React.FC = () => {
-  const { transactions, loading } = useTransactions();
+  const { transactions: rawTransactions, loading } = useTransactions();
+  const transactions = rawTransactions.map((t) => ({
+    ...t,
+    serviceItem: maskServiceName(t.serviceItem),
+  }));
+
   const { showToast } = useToast();
   const [activeTab, setActiveTab] = useState<'Все' | 'Сегодня' | 'Эта неделя' | 'Этот месяц'>('Все');
   const [searchTerm, setSearchTerm] = useState('');

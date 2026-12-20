@@ -50,6 +50,11 @@ const MEMBER_COLORS: Record<string, string> = {
   'External': '#94a3b8',
 };
 
+const maskServiceName = (name: string): string => {
+  if (!name) return name;
+  return name.replace(/секс с тренером/gi, 'Вип тренировка');
+};
+
 export const DashboardMetrics: React.FC = () => {
   const { openModal, transactions } = useTransactions();
   const [summary, setSummary] = useState<DashboardSummary | null>(null);
@@ -65,8 +70,14 @@ export const DashboardMetrics: React.FC = () => {
         }
       });
       if (response.ok) {
-        const data = await response.json();
-        setSummary(data);
+        const data: DashboardSummary = await response.json();
+        setSummary({
+          ...data,
+          incomeStructure: (data.incomeStructure || []).map((item) => ({
+            ...item,
+            name: maskServiceName(item.name),
+          })),
+        });
       }
     } catch (err) {
       console.error('Ошибка загрузки дашборда:', err);
@@ -160,7 +171,7 @@ export const DashboardMetrics: React.FC = () => {
 
               <div className="w-full sm:flex-1 space-y-1.5 text-xs max-h-28 overflow-y-auto pr-1">
                 {incomeList.map((item, idx) => (
-                  <div key={item.name} className="flex items-center justify-between gap-2">
+                  <div key={`${item.name}-${idx}`} className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5 sm:gap-2 truncate">
                       <span 
                         className="w-2 h-2 rounded-full shrink-0" 
@@ -217,7 +228,7 @@ export const DashboardMetrics: React.FC = () => {
             </span>
             <div className="space-y-2">
               {incomeList.slice(0, 3).map((item, idx) => (
-                <div key={item.name}>
+                <div key={`${item.name}-${idx}`}>
                   <div className="flex justify-between text-[11px] mb-1 text-slate-600">
                     <span className="truncate pr-2">{item.name}</span>
                     <span className="font-medium text-slate-700 shrink-0">{item.amount.toFixed(2)} BYN</span>
