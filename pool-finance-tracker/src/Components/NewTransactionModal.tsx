@@ -24,37 +24,39 @@ export const NewTransactionModal: React.FC = () => {
 
   const [services, setServices] = useState<ServiceItem[]>([]);
   const [clients, setClients] = useState<ClientItem[]>([]);
-  
+
   const [isManualClient, setIsManualClient] = useState(false);
   const [selectedClientName, setSelectedClientName] = useState('');
   const [manualClientName, setManualClientName] = useState('');
 
   const [serviceItem, setServiceItem] = useState('');
+  const [quantity, setQuantity] = useState<number>(1);
   const [amount, setAmount] = useState<number>(0);
   const [paymentMethod, setPaymentMethod] = useState<'Card' | 'Cash'>('Card');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     if (isModalOpen) {
+      setQuantity(1);
       fetch(API_BASE + '/api/services', {
-        headers: { 'Bypass-Tunnel-Reminder': 'true' }
+        headers: { 'Bypass-Tunnel-Reminder': 'true' },
       })
-        .then(res => res.json())
+        .then((res) => res.json())
         .then((data: ServiceItem[]) => {
           setServices(data);
-          const available = data.filter(s => s.isAvailable !== false);
+          const available = data.filter((s) => s.isAvailable !== false);
           const first = available[0] || data[0];
           if (first) {
             setServiceItem(first.title);
             setAmount(first.price);
           }
         })
-        .catch(err => console.error('Ошибка загрузки тарифов:', err));
+        .catch((err) => console.error('Ошибка загрузки тарифов:', err));
 
       fetch(API_BASE + '/api/clients', {
-        headers: { 'Bypass-Tunnel-Reminder': 'true' }
+        headers: { 'Bypass-Tunnel-Reminder': 'true' },
       })
-        .then(res => res.json())
+        .then((res) => res.json())
         .then((data: ClientItem[]) => {
           setClients(data);
           if (preselectedClient && typeof preselectedClient === 'string') {
@@ -66,7 +68,7 @@ export const NewTransactionModal: React.FC = () => {
             setIsManualClient(true);
           }
         })
-        .catch(err => console.error('Ошибка загрузки клиентов:', err));
+        .catch((err) => console.error('Ошибка загрузки клиентов:', err));
     }
   }, [isModalOpen, preselectedClient]);
 
@@ -74,9 +76,18 @@ export const NewTransactionModal: React.FC = () => {
 
   const handleServiceChange = (title: string) => {
     setServiceItem(title);
-    const selected = services.find(s => s.title === title);
+    const selected = services.find((s) => s.title === title);
     if (selected) {
-      setAmount(selected.price);
+      setAmount(Number((selected.price * quantity).toFixed(2)));
+    }
+  };
+
+  const handleQuantityChange = (newQty: number) => {
+    const safeQty = Math.max(1, newQty || 1);
+    setQuantity(safeQty);
+    const selected = services.find((s) => s.title === serviceItem);
+    if (selected) {
+      setAmount(Number((selected.price * safeQty).toFixed(2)));
     }
   };
 
@@ -87,12 +98,12 @@ export const NewTransactionModal: React.FC = () => {
 
     setIsSubmitting(true);
     try {
-      const selectedService = services.find(s => s.title === serviceItem);
-      const visitsToAdd = selectedService ? selectedService.visitsLimit : 1;
+      const selectedService = services.find((s) => s.title === serviceItem);
+      const visitsToAdd = (selectedService ? selectedService.visitsLimit : 1) * quantity;
 
       if (isManualClient) {
         const clientAlreadyExists = clients.some(
-          c => c.fullName.toLowerCase() === finalClientName.toLowerCase()
+          (c) => c.fullName.toLowerCase() === finalClientName.toLowerCase()
         );
 
         if (!clientAlreadyExists) {
@@ -100,19 +111,19 @@ export const NewTransactionModal: React.FC = () => {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
-              'Bypass-Tunnel-Reminder': 'true'
+              'Bypass-Tunnel-Reminder': 'true',
             },
             body: JSON.stringify({
               fullName: finalClientName,
               category: 'External',
               visitsLeft: visitsToAdd,
-              phone: '+375 '
-            })
+              phone: '+375 ',
+            }),
           });
         }
       } else {
         const existingClient = clients.find(
-          c => c.fullName.toLowerCase() === finalClientName.toLowerCase()
+          (c) => c.fullName.toLowerCase() === finalClientName.toLowerCase()
         );
 
         if (existingClient && visitsToAdd > 0) {
@@ -120,9 +131,9 @@ export const NewTransactionModal: React.FC = () => {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
-              'Bypass-Tunnel-Reminder': 'true'
+              'Bypass-Tunnel-Reminder': 'true',
             },
-            body: JSON.stringify({ visits: visitsToAdd })
+            body: JSON.stringify({ visits: visitsToAdd }),
           });
         }
       }
@@ -130,11 +141,15 @@ export const NewTransactionModal: React.FC = () => {
       await addTransaction({
         clientName: finalClientName,
         serviceItem,
+        quantity,
         amount: Number(amount),
         paymentMethod,
       });
 
-      showToast(`Оплата ${Number(amount).toFixed(2)} BYN прошла! Начислено +${visitsToAdd} визитов.`, 'success');
+      showToast(
+        `Оплата ${Number(amount).toFixed(2)} BYN (${quantity} шт.) прошла! Начислено +${visitsToAdd} визитов.`,
+        'success'
+      );
       closeModal();
       setManualClientName('');
       setIsManualClient(false);
@@ -149,17 +164,18 @@ export const NewTransactionModal: React.FC = () => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50 backdrop-blur-sm animate-in fade-in duration-200 overflow-y-auto">
       <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xl w-full max-w-md max-h-[92vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-150 select-none">
-        
         <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between shrink-0">
           <div>
             <h3 className="font-bold text-slate-800 text-base sm:text-lg leading-tight">
-              {typeof preselectedClient === 'string' && preselectedClient.length > 0 
-                ? `Продление абонемента: ${preselectedClient}` 
+              {typeof preselectedClient === 'string' && preselectedClient.length > 0
+                ? `Продление абонемента: ${preselectedClient}`
                 : 'Новая транзакция'}
             </h3>
-            <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">Оформление оплаты и пополнение визитов ПолесГУ</p>
+            <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
+              Расчёт строго по формуле: Количество × Тариф ПолесГУ
+            </p>
           </div>
-          <button 
+          <button
             onClick={closeModal}
             className="text-slate-400 hover:text-slate-600 p-2 rounded-xl hover:bg-slate-100 active:scale-95 transition-all cursor-pointer"
           >
@@ -170,7 +186,7 @@ export const NewTransactionModal: React.FC = () => {
         <form onSubmit={handleSubmit} className="p-4 sm:p-5 space-y-3.5 sm:space-y-4 overflow-y-auto flex-1 text-xs">
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="block font-semibold text-slate-700">Клиент</label>
+              <label className="block font-semibold text-slate-700">Клиент / Организация</label>
               {!preselectedClient && (
                 <button
                   type="button"
@@ -198,7 +214,7 @@ export const NewTransactionModal: React.FC = () => {
                 required
                 value={manualClientName}
                 onChange={(e) => setManualClientName(e.target.value)}
-                placeholder="Введите ФИО нового клиента"
+                placeholder="Введите ФИО или название организации"
                 className="w-full px-3.5 py-2.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 text-sm sm:text-xs focus:outline-none focus:border-sky-500 focus:bg-white transition"
               />
             ) : (
@@ -208,9 +224,15 @@ export const NewTransactionModal: React.FC = () => {
                 disabled={Boolean(preselectedClient)}
                 className="w-full px-3.5 py-2.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 text-sm sm:text-xs focus:outline-none focus:border-sky-500 focus:bg-white transition cursor-pointer disabled:bg-slate-100 disabled:text-slate-600 font-semibold"
               >
-                {clients.map((c) => (
+                {clients.slice(0, 100).map((c) => (
                   <option key={c.id} value={c.fullName}>
-                    {c.fullName} ({c.category === 'Students PGU' ? 'Студент ПолесГУ' : c.category === 'Staff PGU' ? 'Сотрудник ПолесГУ' : 'Внешний'})
+                    {c.fullName} (
+                    {c.category === 'Students PGU'
+                      ? 'Студент ПолесГУ'
+                      : c.category === 'Staff PGU'
+                      ? 'Сотрудник ПолесГУ'
+                      : 'Внешний'}
+                    )
                   </option>
                 ))}
               </select>
@@ -218,7 +240,7 @@ export const NewTransactionModal: React.FC = () => {
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-700 mb-1.5">Услуга / Абонемент</label>
+            <label className="block font-semibold text-slate-700 mb-1.5">Услуга / Тариф</label>
             <select
               value={serviceItem}
               onChange={(e) => handleServiceChange(e.target.value)}
@@ -233,16 +255,30 @@ export const NewTransactionModal: React.FC = () => {
             </select>
           </div>
 
-          <div>
-            <label className="block font-semibold text-slate-700 mb-1.5">Сумма к оплате (BYN)</label>
-            <input
-              type="number"
-              step="0.01"
-              required
-              value={amount}
-              onChange={(e) => setAmount(parseFloat(e.target.value) || 0)}
-              className="w-full px-3.5 py-2.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 text-sm sm:text-xs font-semibold focus:outline-none focus:border-sky-500 focus:bg-white transition"
-            />
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="block font-semibold text-slate-700 mb-1.5">Количество (шт.)</label>
+              <input
+                type="number"
+                min="1"
+                max="500"
+                required
+                value={quantity}
+                onChange={(e) => handleQuantityChange(parseInt(e.target.value, 10))}
+                className="w-full px-3.5 py-2.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 text-sm sm:text-xs font-semibold focus:outline-none focus:border-sky-500 focus:bg-white transition"
+              />
+            </div>
+
+            <div>
+              <label className="block font-semibold text-slate-700 mb-1.5">Итого (BYN)</label>
+              <input
+                type="number"
+                step="0.01"
+                readOnly
+                value={amount.toFixed(2)}
+                className="w-full px-3.5 py-2.5 sm:py-2 bg-slate-100 border border-slate-200 rounded-xl text-slate-800 text-sm sm:text-xs font-bold focus:outline-none"
+              />
+            </div>
           </div>
 
           <div>
@@ -290,7 +326,7 @@ export const NewTransactionModal: React.FC = () => {
               disabled={isSubmitting}
               className="flex-1 sm:flex-none px-5 py-2.5 sm:py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold shadow-sm transition active:scale-[0.98] cursor-pointer disabled:opacity-50"
             >
-              {isSubmitting ? 'Проведение...' : 'Оплатить и начислить'}
+              {isSubmitting ? 'Проведение...' : `Оплатить ${amount.toFixed(2)} BYN`}
             </button>
           </div>
         </form>

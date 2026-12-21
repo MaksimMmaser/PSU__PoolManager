@@ -110,14 +110,9 @@ export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({
           </button>
         </div>
 
-        <form
-          onSubmit={handleSubmit}
-          className="p-4 sm:p-5 space-y-3.5 overflow-y-auto flex-1 text-xs"
-        >
+        <form onSubmit={handleSubmit} className="p-4 sm:p-5 space-y-3.5 overflow-y-auto flex-1 text-xs">
           <div>
-            <label className="block font-semibold text-slate-700 mb-1.5">
-              Назначение расхода
-            </label>
+            <label className="block font-semibold text-slate-700 mb-1.5">Назначение расхода</label>
             <input
               type="text"
               required
@@ -130,9 +125,7 @@ export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block font-semibold text-slate-700 mb-1.5">
-                Статья затрат
-              </label>
+              <label className="block font-semibold text-slate-700 mb-1.5">Статья затрат</label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
@@ -147,9 +140,7 @@ export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({
             </div>
 
             <div>
-              <label className="block font-semibold text-slate-700 mb-1.5">
-                Сумма (BYN)
-              </label>
+              <label className="block font-semibold text-slate-700 mb-1.5">Сумма (BYN)</label>
               <input
                 type="number"
                 step="0.01"
@@ -164,9 +155,7 @@ export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block font-semibold text-slate-700 mb-1.5">
-                Объект / Чаша
-              </label>
+              <label className="block font-semibold text-slate-700 mb-1.5">Объект / Чаша</label>
               <select
                 value={poolZone}
                 onChange={(e) => setPoolZone(e.target.value)}
@@ -181,9 +170,7 @@ export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({
             </div>
 
             <div>
-              <label className="block font-semibold text-slate-700 mb-1.5">
-                Получатель / Контрагент
-              </label>
+              <label className="block font-semibold text-slate-700 mb-1.5">Получатель</label>
               <input
                 type="text"
                 placeholder="Например: РУП «Брестэнерго»"
@@ -195,9 +182,7 @@ export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-700 mb-1.5">
-              Комментарий (опционально)
-            </label>
+            <label className="block font-semibold text-slate-700 mb-1.5">Комментарий (опционально)</label>
             <textarea
               rows={2}
               placeholder="Основание платежа, акт или номер счёта..."

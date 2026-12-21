@@ -16,8 +16,6 @@ public class TransactionsController : ControllerBase
         _context = context;
     }
 
-    // GET: api/transactions
-    // GET: api/transactions
     [HttpGet]
     public async Task<ActionResult<IEnumerable<object>>> GetTransactions()
     {
@@ -27,9 +25,10 @@ public class TransactionsController : ControllerBase
             {
                 t.Id,
                 DateTime = t.CreatedAt.ToString("dd MMM yyyy, HH:mm", System.Globalization.CultureInfo.InvariantCulture),
-                CreatedAt = t.CreatedAt, // Точный ISO-формат для фильтров!
+                CreatedAt = t.CreatedAt,
                 t.ClientName,
                 t.ServiceItem,
+                t.Quantity,
                 t.Amount,
                 t.PaymentMethod,
                 t.Status
@@ -39,29 +38,31 @@ public class TransactionsController : ControllerBase
         return Ok(transactions);
     }
 
-    // POST: api/transactions
-    // POST: api/transactions
     [HttpPost]
     public async Task<ActionResult<object>> CreateTransaction([FromBody] CreateTransactionDto dto)
     {
+        var quantity = Math.Max(1, dto.Quantity);
+        var client = await _context.Clients.FirstOrDefaultAsync(c => c.FullName.ToLower() == dto.ClientName.Trim().ToLower());
+        var service = await _context.Services.FirstOrDefaultAsync(s => s.Title == dto.ServiceItem);
+
+        var calculatedAmount = service != null ? service.Price * quantity : dto.Amount;
+
         var transaction = new Transaction
         {
-            ClientName = dto.ClientName,
+            ClientId = client?.Id,
+            ClientName = dto.ClientName.Trim(),
+            ServiceId = service?.Id,
             ServiceItem = dto.ServiceItem,
-            Amount = dto.Amount,
+            Quantity = quantity,
+            Amount = calculatedAmount,
             PaymentMethod = dto.PaymentMethod,
             Status = "Completed",
             CreatedAt = DateTime.UtcNow
         };
 
-        // АВТОМАТИЧЕСКОЕ НАЧИСЛЕНИЕ ВИЗИТОВ:
-        // Если клиент есть в базе — прибавляем ему визиты из купленного тарифа!
-        var client = await _context.Clients.FirstOrDefaultAsync(c => c.FullName.ToLower() == dto.ClientName.Trim().ToLower());
-        var service = await _context.Services.FirstOrDefaultAsync(s => s.Title == dto.ServiceItem);
-
         if (client != null && service != null)
         {
-            client.VisitsLeft += service.VisitsLimit;
+            client.VisitsLeft += service.VisitsLimit * quantity;
         }
 
         _context.Transactions.Add(transaction);
@@ -74,17 +75,19 @@ public class TransactionsController : ControllerBase
             CreatedAt = transaction.CreatedAt,
             transaction.ClientName,
             transaction.ServiceItem,
+            transaction.Quantity,
             transaction.Amount,
             transaction.PaymentMethod,
             transaction.Status
         });
     }
+}
 
-// DTO (Data Transfer Object) - модель входящих данных от React
 public class CreateTransactionDto
 {
     public string ClientName { get; set; } = string.Empty;
     public string ServiceItem { get; set; } = string.Empty;
+    public int Quantity { get; set; } = 1;
     public decimal Amount { get; set; }
     public string PaymentMethod { get; set; } = "Card";
-}}
+}

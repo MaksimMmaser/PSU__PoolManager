@@ -1,9 +1,10 @@
 export interface Transaction {
   id: number;
   dateTime: string;
-  createdAt?: string; // ISO дата от сервера
+  createdAt?: string;
   clientName: string;
   serviceItem: string;
+  quantity?: number;
   amount: number;
   paymentMethod: 'Card' | 'Cash';
   status: 'Completed' | 'Pending' | 'Cancelled';

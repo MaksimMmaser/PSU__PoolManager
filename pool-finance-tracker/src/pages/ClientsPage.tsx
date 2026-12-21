@@ -53,6 +53,7 @@ export const ClientsPage: React.FC = () => {
   const [clients, setClients] = useState<Client[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
+  const [visibleCount, setVisibleCount] = useState(50);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const { openModal, transactions } = useTransactions();
@@ -116,6 +117,8 @@ export const ClientsPage: React.FC = () => {
       (c.phone && c.phone.includes(search))
   );
 
+  const displayedClients = filteredClients.slice(0, visibleCount);
+
   const renderBookings = (bookings?: BookedSession[]) => {
     if (!bookings || bookings.length === 0) {
       return <span className="text-[11px] text-slate-400">Нет активных броней</span>;
@@ -129,7 +132,8 @@ export const ClientsPage: React.FC = () => {
             className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 border border-sky-100 text-[10px] font-semibold"
           >
             <Calendar className="w-2.5 h-2.5 shrink-0" />
-            Дор.{b.laneNumber} • {DAY_SHORT[b.dayOfWeek] || b.dayOfWeek} {b.timeSlot.split(' - ')[0]}
+            Дор.{b.laneNumber} • {DAY_SHORT[b.dayOfWeek] || b.dayOfWeek}{' '}
+            {b.timeSlot.split(' - ')[0]}
           </span>
         ))}
         {bookings.length > 2 && (
@@ -169,7 +173,10 @@ export const ClientsPage: React.FC = () => {
               type="text"
               placeholder="Поиск по имени или телефону..."
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setVisibleCount(50);
+              }}
               className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-sky-500 transition"
             />
           </div>
@@ -183,16 +190,15 @@ export const ClientsPage: React.FC = () => {
           </span>
         </div>
 
-        {/* 1. МОБИЛЬНЫЙ ВИД */}
         <div className="block md:hidden divide-y divide-slate-100">
           {loading && clients.length === 0 ? (
             <MobileCardSkeleton count={3} />
-          ) : filteredClients.length === 0 ? (
+          ) : displayedClients.length === 0 ? (
             <div className="py-10 text-center text-xs text-slate-400">
               По вашему запросу клиентов не найдено
             </div>
           ) : (
-            filteredClients.map((c) => (
+            displayedClients.map((c) => (
               <div key={c.id} className="p-3.5 space-y-3 hover:bg-slate-50/60 transition">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5 min-w-0">
@@ -206,9 +212,7 @@ export const ClientsPage: React.FC = () => {
                   </div>
                   <span
                     className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold shrink-0 ${
-                      c.visitsLeft > 0
-                        ? 'bg-emerald-100 text-emerald-800'
-                        : 'bg-rose-100 text-rose-700'
+                      c.visitsLeft > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'
                     }`}
                   >
                     {c.visitsLeft > 0 ? 'Активен' : 'Истёк'}
@@ -220,16 +224,10 @@ export const ClientsPage: React.FC = () => {
                     <span className="text-[11px] font-medium text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md w-fit">
                       {getCategoryLabel(c.category)}
                     </span>
-                    <span className="text-[11px] text-slate-400 font-mono mt-1">
-                      {c.phone || '—'}
-                    </span>
+                    <span className="text-[11px] text-slate-400 font-mono mt-1">{c.phone || '—'}</span>
                   </div>
                   <div className="text-right">
-                    <span
-                      className={`font-extrabold text-base ${
-                        c.visitsLeft > 0 ? 'text-sky-600' : 'text-rose-500'
-                      }`}
-                    >
+                    <span className={`font-extrabold text-base ${c.visitsLeft > 0 ? 'text-sky-600' : 'text-rose-500'}`}>
                       {c.visitsLeft}
                     </span>
                     <span className="text-slate-400 text-xs ml-1">занятий</span>
@@ -260,7 +258,6 @@ export const ClientsPage: React.FC = () => {
           )}
         </div>
 
-        {/* 2. ДЕСКТОПНЫЙ ВИД */}
         <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
@@ -277,14 +274,14 @@ export const ClientsPage: React.FC = () => {
             <tbody className="divide-y divide-slate-100 text-slate-600">
               {loading && clients.length === 0 ? (
                 <TableRowSkeleton rows={5} />
-              ) : filteredClients.length === 0 ? (
+              ) : displayedClients.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="py-10 text-center text-slate-400">
                     По вашему запросу клиентов не найдено
                   </td>
                 </tr>
               ) : (
-                filteredClients.map((c) => (
+                displayedClients.map((c) => (
                   <tr key={c.id} className="hover:bg-slate-50/80 transition">
                     <td className="py-3.5 px-5 font-semibold text-slate-800 flex items-center gap-2.5">
                       <div className="w-8 h-8 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center font-bold text-xs shrink-0">
@@ -305,11 +302,7 @@ export const ClientsPage: React.FC = () => {
                     </td>
                     <td className="py-3.5 px-5">{renderBookings(c.bookedSessions)}</td>
                     <td className="py-3.5 px-5 whitespace-nowrap">
-                      <span
-                        className={`font-bold text-sm ${
-                          c.visitsLeft > 0 ? 'text-sky-600' : 'text-rose-500'
-                        }`}
-                      >
+                      <span className={`font-bold text-sm ${c.visitsLeft > 0 ? 'text-sky-600' : 'text-rose-500'}`}>
                         {c.visitsLeft}
                       </span>
                       <span className="text-slate-400 text-[11px] ml-1">занятий</span>
@@ -317,9 +310,7 @@ export const ClientsPage: React.FC = () => {
                     <td className="py-3.5 px-5 whitespace-nowrap">
                       <span
                         className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium ${
-                          c.visitsLeft > 0
-                            ? 'bg-emerald-100 text-emerald-800'
-                            : 'bg-rose-100 text-rose-700'
+                          c.visitsLeft > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'
                         }`}
                       >
                         {c.visitsLeft > 0 ? 'Активен' : 'Истёк'}
@@ -352,6 +343,17 @@ export const ClientsPage: React.FC = () => {
             </tbody>
           </table>
         </div>
+
+        {filteredClients.length > visibleCount && (
+          <div className="p-3.5 border-t border-slate-100 bg-slate-50/50 text-center">
+            <button
+              onClick={() => setVisibleCount((prev) => prev + 50)}
+              className="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition cursor-pointer"
+            >
+              Показать ещё ({filteredClients.length - visibleCount} осталось)
+            </button>
+          </div>
+        )}
       </div>
 
       <AddClientModal

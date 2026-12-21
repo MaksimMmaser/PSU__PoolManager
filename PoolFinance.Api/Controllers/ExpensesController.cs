@@ -16,7 +16,6 @@ public class ExpensesController : ControllerBase
         _context = context;
     }
 
-    // GET: api/expenses
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Expense>>> GetExpenses()
     {
@@ -28,7 +27,6 @@ public class ExpensesController : ControllerBase
         return Ok(expenses);
     }
 
-    // POST: api/expenses
     [HttpPost]
     public async Task<ActionResult<Expense>> CreateExpense([FromBody] CreateExpenseDto dto)
     {
@@ -53,7 +51,6 @@ public class ExpensesController : ControllerBase
         return Ok(expense);
     }
 
-    // DELETE: api/expenses/5
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteExpense(int id)
     {

@@ -22,6 +22,65 @@ namespace PoolFinance.Api.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("PoolFinance.Api.Models.BudgetFunding", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("numeric");
+
+                    b.Property<DateTime>("FundingDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Purpose")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Source")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("BudgetFundings");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Amount = 7600.00m,
+                            FundingDate = new DateTime(2026, 12, 5, 11, 0, 0, 0, DateTimeKind.Utc),
+                            Purpose = "Компенсация затрат на содержание 50-метрового бассейна как социального объекта г. Пинска",
+                            Source = "Республиканский бюджет",
+                            Title = "Бюджетная субсидия на содержание УСК «Волна» (ФОТ и коммуналка)"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Amount = 1450.00m,
+                            FundingDate = new DateTime(2026, 12, 10, 14, 0, 0, 0, DateTimeKind.Utc),
+                            Purpose = "Покрытие сметы на гидроизоляцию и обновление плитки малой чаши 25 м",
+                            Source = "Целевое финансирование",
+                            Title = "Целевое финансирование ремонта малого спортивного бассейна"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Amount = 5850.00m,
+                            FundingDate = new DateTime(2026, 12, 18, 12, 0, 0, 0, DateTimeKind.Utc),
+                            Purpose = "Возмещение расходов на обязательные учебные занятия студентов (не проходят через кассу)",
+                            Source = "Бюджет ПолесГУ",
+                            Title = "Финансирование ПолесГУ: учебные пары физвоспитания и студенческие секции"
+                        });
+                });
+
             modelBuilder.Entity("PoolFinance.Api.Models.Client", b =>
                 {
                     b.Property<int>("Id")
@@ -216,6 +275,2364 @@ namespace PoolFinance.Api.Migrations
                             FullName = "Вероника Пашкевич",
                             Phone = "+375 44 629-48-15",
                             VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 26, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Алексей Абрамович",
+                            Phone = "+375 33 803-79-27",
+                            VisitsLeft = 1
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 25, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Анна Белова",
+                            Phone = "+375 44 840-92-56",
+                            VisitsLeft = 2
+                        },
+                        new
+                        {
+                            Id = 21,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 24, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Антон Василевский",
+                            Phone = "+375 29 877-16-85",
+                            VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 22,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 23, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Вера Гончарова",
+                            Phone = "+375 33 914-29-25",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 23,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 22, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Вадим Данилюк",
+                            Phone = "+375 44 951-42-54",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 24,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 21, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Галина Егорова",
+                            Phone = "+375 29 988-55-83",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 25,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 20, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Глеб Жданов",
+                            Phone = "+375 33 126-68-23",
+                            VisitsLeft = 7
+                        },
+                        new
+                        {
+                            Id = 26,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 19, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Евгения Калинина",
+                            Phone = "+375 44 163-81-52",
+                            VisitsLeft = 8
+                        },
+                        new
+                        {
+                            Id = 27,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 18, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Денис Иванов",
+                            Phone = "+375 29 200-94-81",
+                            VisitsLeft = 0
+                        },
+                        new
+                        {
+                            Id = 28,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 17, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Кристина Козлова",
+                            Phone = "+375 33 237-18-21",
+                            VisitsLeft = 1
+                        },
+                        new
+                        {
+                            Id = 29,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 16, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Иван Климович",
+                            Phone = "+375 44 274-31-50",
+                            VisitsLeft = 2
+                        },
+                        new
+                        {
+                            Id = 30,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Лариса Лапицкая",
+                            Phone = "+375 29 311-44-79",
+                            VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 31,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 12, 14, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Михаил Кузьмич",
+                            Phone = "+375 33 348-57-19",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 32,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 12, 13, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Мария Михайлова",
+                            Phone = "+375 44 385-70-48",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 33,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 12, 12, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Олег Макаров",
+                            Phone = "+375 29 422-83-77",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 34,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 11, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Наталья Орлова",
+                            Phone = "+375 33 459-96-17",
+                            VisitsLeft = 7
+                        },
+                        new
+                        {
+                            Id = 35,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 10, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Роман Орлов",
+                            Phone = "+375 44 496-20-46",
+                            VisitsLeft = 8
+                        },
+                        new
+                        {
+                            Id = 36,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 9, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Светлана Петрова",
+                            Phone = "+375 29 533-33-75",
+                            VisitsLeft = 0
+                        },
+                        new
+                        {
+                            Id = 37,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 8, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Тимур Поляков",
+                            Phone = "+375 33 570-46-15",
+                            VisitsLeft = 1
+                        },
+                        new
+                        {
+                            Id = 38,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 7, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Юлия Сафонова",
+                            Phone = "+375 44 607-59-44",
+                            VisitsLeft = 2
+                        },
+                        new
+                        {
+                            Id = 39,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 6, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Алексей Тарасевич",
+                            Phone = "+375 29 644-72-73",
+                            VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 40,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 5, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Анна Тихонова",
+                            Phone = "+375 33 681-85-13",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 41,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 4, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Антон Филиппов",
+                            Phone = "+375 44 718-98-42",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 42,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 3, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Вера Шевченко",
+                            Phone = "+375 29 755-22-71",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 43,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 2, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Вадим Абрамович",
+                            Phone = "+375 33 792-35-11",
+                            VisitsLeft = 7
+                        },
+                        new
+                        {
+                            Id = 44,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 1, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Галина Белова",
+                            Phone = "+375 44 829-48-40",
+                            VisitsLeft = 8
+                        },
+                        new
+                        {
+                            Id = 45,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 30, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Глеб Василевский",
+                            Phone = "+375 29 866-61-69",
+                            VisitsLeft = 0
+                        },
+                        new
+                        {
+                            Id = 46,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 29, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Евгения Гончарова",
+                            Phone = "+375 33 903-74-98",
+                            VisitsLeft = 1
+                        },
+                        new
+                        {
+                            Id = 47,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 28, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Денис Данилюк",
+                            Phone = "+375 44 940-87-38",
+                            VisitsLeft = 2
+                        },
+                        new
+                        {
+                            Id = 48,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Кристина Егорова",
+                            Phone = "+375 29 977-11-67",
+                            VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 49,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 26, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Иван Жданов",
+                            Phone = "+375 33 115-24-96",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 50,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 25, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Лариса Калинина",
+                            Phone = "+375 44 152-37-36",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 51,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 11, 24, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Михаил Иванов",
+                            Phone = "+375 29 189-50-65",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 52,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 11, 23, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Мария Козлова",
+                            Phone = "+375 33 226-63-94",
+                            VisitsLeft = 7
+                        },
+                        new
+                        {
+                            Id = 53,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 11, 22, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Олег Климович",
+                            Phone = "+375 44 263-76-34",
+                            VisitsLeft = 8
+                        },
+                        new
+                        {
+                            Id = 54,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 21, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Наталья Лапицкая",
+                            Phone = "+375 29 300-89-63",
+                            VisitsLeft = 0
+                        },
+                        new
+                        {
+                            Id = 55,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 20, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Роман Кузьмич",
+                            Phone = "+375 33 337-13-92",
+                            VisitsLeft = 1
+                        },
+                        new
+                        {
+                            Id = 56,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 19, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Светлана Михайлова",
+                            Phone = "+375 44 374-26-32",
+                            VisitsLeft = 2
+                        },
+                        new
+                        {
+                            Id = 57,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 18, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Тимур Макаров",
+                            Phone = "+375 29 411-39-61",
+                            VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 58,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 17, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Юлия Орлова",
+                            Phone = "+375 33 448-52-90",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 59,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 16, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Алексей Петрович",
+                            Phone = "+375 44 485-65-30",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 60,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Анна Романова",
+                            Phone = "+375 29 522-78-59",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 61,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 14, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Антон Романов",
+                            Phone = "+375 33 559-91-88",
+                            VisitsLeft = 7
+                        },
+                        new
+                        {
+                            Id = 62,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 13, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Вера Смирнова",
+                            Phone = "+375 44 596-15-28",
+                            VisitsLeft = 8
+                        },
+                        new
+                        {
+                            Id = 63,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 12, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Вадим Тарасевич",
+                            Phone = "+375 29 633-28-57",
+                            VisitsLeft = 0
+                        },
+                        new
+                        {
+                            Id = 64,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 11, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Галина Тихонова",
+                            Phone = "+375 33 670-41-86",
+                            VisitsLeft = 1
+                        },
+                        new
+                        {
+                            Id = 65,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 10, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Глеб Филиппов",
+                            Phone = "+375 44 707-54-26",
+                            VisitsLeft = 2
+                        },
+                        new
+                        {
+                            Id = 66,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 9, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Евгения Шевченко",
+                            Phone = "+375 29 744-67-55",
+                            VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 67,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 8, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Денис Абрамович",
+                            Phone = "+375 33 781-80-84",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 68,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 7, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Кристина Белова",
+                            Phone = "+375 44 818-93-24",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 69,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 6, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Иван Василевский",
+                            Phone = "+375 29 855-17-53",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 70,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 5, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Лариса Гончарова",
+                            Phone = "+375 33 892-30-82",
+                            VisitsLeft = 7
+                        },
+                        new
+                        {
+                            Id = 71,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 12, 4, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Михаил Данилюк",
+                            Phone = "+375 44 929-43-22",
+                            VisitsLeft = 8
+                        },
+                        new
+                        {
+                            Id = 72,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 12, 3, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Мария Егорова",
+                            Phone = "+375 29 966-56-51",
+                            VisitsLeft = 0
+                        },
+                        new
+                        {
+                            Id = 73,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 12, 2, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Олег Жданов",
+                            Phone = "+375 33 104-69-80",
+                            VisitsLeft = 1
+                        },
+                        new
+                        {
+                            Id = 74,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 1, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Наталья Калинина",
+                            Phone = "+375 44 141-82-20",
+                            VisitsLeft = 2
+                        },
+                        new
+                        {
+                            Id = 75,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 30, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Роман Иванов",
+                            Phone = "+375 29 178-95-49",
+                            VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 76,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 29, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Светлана Козлова",
+                            Phone = "+375 33 215-19-78",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 77,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 28, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Тимур Климович",
+                            Phone = "+375 44 252-32-18",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 78,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Юлия Лапицкая",
+                            Phone = "+375 29 289-45-47",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 79,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 26, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Алексей Лазарев",
+                            Phone = "+375 33 326-58-76",
+                            VisitsLeft = 7
+                        },
+                        new
+                        {
+                            Id = 80,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 25, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Анна Николаева",
+                            Phone = "+375 44 363-71-16",
+                            VisitsLeft = 8
+                        },
+                        new
+                        {
+                            Id = 81,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 24, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Антон Нестерович",
+                            Phone = "+375 29 400-84-45",
+                            VisitsLeft = 0
+                        },
+                        new
+                        {
+                            Id = 82,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 23, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Вера Павлова",
+                            Phone = "+375 33 437-97-74",
+                            VisitsLeft = 1
+                        },
+                        new
+                        {
+                            Id = 83,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 22, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Вадим Петрович",
+                            Phone = "+375 44 474-21-14",
+                            VisitsLeft = 2
+                        },
+                        new
+                        {
+                            Id = 84,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 21, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Галина Романова",
+                            Phone = "+375 29 511-34-43",
+                            VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 85,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 20, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Глеб Романов",
+                            Phone = "+375 33 548-47-72",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 86,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 19, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Евгения Смирнова",
+                            Phone = "+375 44 585-60-12",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 87,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 18, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Денис Тарасевич",
+                            Phone = "+375 29 622-73-41",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 88,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 17, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Кристина Тихонова",
+                            Phone = "+375 33 659-86-70",
+                            VisitsLeft = 7
+                        },
+                        new
+                        {
+                            Id = 89,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 16, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Иван Филиппов",
+                            Phone = "+375 44 696-10-10",
+                            VisitsLeft = 8
+                        },
+                        new
+                        {
+                            Id = 90,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Лариса Шевченко",
+                            Phone = "+375 29 733-23-39",
+                            VisitsLeft = 0
+                        },
+                        new
+                        {
+                            Id = 91,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 12, 14, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Михаил Абрамович",
+                            Phone = "+375 33 770-36-68",
+                            VisitsLeft = 1
+                        },
+                        new
+                        {
+                            Id = 92,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 12, 13, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Мария Белова",
+                            Phone = "+375 44 807-49-97",
+                            VisitsLeft = 2
+                        },
+                        new
+                        {
+                            Id = 93,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 12, 12, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Олег Василевский",
+                            Phone = "+375 29 844-62-37",
+                            VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 94,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 11, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Наталья Гончарова",
+                            Phone = "+375 33 881-75-66",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 95,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 10, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Роман Данилюк",
+                            Phone = "+375 44 918-88-95",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 96,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 9, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Светлана Егорова",
+                            Phone = "+375 29 955-12-35",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 97,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 8, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Тимур Жданов",
+                            Phone = "+375 33 992-25-64",
+                            VisitsLeft = 7
+                        },
+                        new
+                        {
+                            Id = 98,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 7, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Юлия Калинина",
+                            Phone = "+375 44 130-38-93",
+                            VisitsLeft = 8
+                        },
+                        new
+                        {
+                            Id = 99,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 6, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Алексей Казаков",
+                            Phone = "+375 29 167-51-33",
+                            VisitsLeft = 0
+                        },
+                        new
+                        {
+                            Id = 100,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 5, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Анна Кузнецова",
+                            Phone = "+375 33 204-64-62",
+                            VisitsLeft = 1
+                        },
+                        new
+                        {
+                            Id = 101,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 4, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Антон Козлов",
+                            Phone = "+375 44 241-77-91",
+                            VisitsLeft = 2
+                        },
+                        new
+                        {
+                            Id = 102,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 3, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Вера Маркова",
+                            Phone = "+375 29 278-90-31",
+                            VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 103,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 2, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Вадим Лазарев",
+                            Phone = "+375 33 315-14-60",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 104,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 1, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Галина Николаева",
+                            Phone = "+375 44 352-27-89",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 105,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 30, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Глеб Нестерович",
+                            Phone = "+375 29 389-40-29",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 106,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 29, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Евгения Павлова",
+                            Phone = "+375 33 426-53-58",
+                            VisitsLeft = 7
+                        },
+                        new
+                        {
+                            Id = 107,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 28, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Денис Петрович",
+                            Phone = "+375 44 463-66-87",
+                            VisitsLeft = 8
+                        },
+                        new
+                        {
+                            Id = 108,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Кристина Романова",
+                            Phone = "+375 29 500-79-27",
+                            VisitsLeft = 0
+                        },
+                        new
+                        {
+                            Id = 109,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 26, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Иван Романов",
+                            Phone = "+375 33 537-92-56",
+                            VisitsLeft = 1
+                        },
+                        new
+                        {
+                            Id = 110,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 25, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Лариса Смирнова",
+                            Phone = "+375 44 574-16-85",
+                            VisitsLeft = 2
+                        },
+                        new
+                        {
+                            Id = 111,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 11, 24, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Михаил Тарасевич",
+                            Phone = "+375 29 611-29-25",
+                            VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 112,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 11, 23, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Мария Тихонова",
+                            Phone = "+375 33 648-42-54",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 113,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 11, 22, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Олег Филиппов",
+                            Phone = "+375 44 685-55-83",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 114,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 21, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Наталья Шевченко",
+                            Phone = "+375 29 722-68-23",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 115,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 20, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Роман Абрамович",
+                            Phone = "+375 33 759-81-52",
+                            VisitsLeft = 7
+                        },
+                        new
+                        {
+                            Id = 116,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 19, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Светлана Белова",
+                            Phone = "+375 44 796-94-81",
+                            VisitsLeft = 8
+                        },
+                        new
+                        {
+                            Id = 117,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 18, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Тимур Василевский",
+                            Phone = "+375 29 833-18-21",
+                            VisitsLeft = 0
+                        },
+                        new
+                        {
+                            Id = 118,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 17, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Юлия Гончарова",
+                            Phone = "+375 33 870-31-50",
+                            VisitsLeft = 1
+                        },
+                        new
+                        {
+                            Id = 119,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 16, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Алексей Ермаков",
+                            Phone = "+375 44 907-44-79",
+                            VisitsLeft = 2
+                        },
+                        new
+                        {
+                            Id = 120,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Анна Зуева",
+                            Phone = "+375 29 944-57-19",
+                            VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 121,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 14, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Антон Зайцев",
+                            Phone = "+375 33 981-70-48",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 122,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 13, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Вера Ковалёва",
+                            Phone = "+375 44 119-83-77",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 123,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 12, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Вадим Казаков",
+                            Phone = "+375 29 156-96-17",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 124,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 11, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Галина Кузнецова",
+                            Phone = "+375 33 193-20-46",
+                            VisitsLeft = 7
+                        },
+                        new
+                        {
+                            Id = 125,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 10, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Глеб Козлов",
+                            Phone = "+375 44 230-33-75",
+                            VisitsLeft = 8
+                        },
+                        new
+                        {
+                            Id = 126,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 9, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Евгения Маркова",
+                            Phone = "+375 29 267-46-15",
+                            VisitsLeft = 0
+                        },
+                        new
+                        {
+                            Id = 127,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 8, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Денис Лазарев",
+                            Phone = "+375 33 304-59-44",
+                            VisitsLeft = 1
+                        },
+                        new
+                        {
+                            Id = 128,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 7, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Кристина Николаева",
+                            Phone = "+375 44 341-72-73",
+                            VisitsLeft = 2
+                        },
+                        new
+                        {
+                            Id = 129,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 6, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Иван Нестерович",
+                            Phone = "+375 29 378-85-13",
+                            VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 130,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 5, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Лариса Павлова",
+                            Phone = "+375 33 415-98-42",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 131,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 12, 4, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Михаил Петрович",
+                            Phone = "+375 44 452-22-71",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 132,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 12, 3, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Мария Романова",
+                            Phone = "+375 29 489-35-11",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 133,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 12, 2, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Олег Романов",
+                            Phone = "+375 33 526-48-40",
+                            VisitsLeft = 7
+                        },
+                        new
+                        {
+                            Id = 134,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 1, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Наталья Смирнова",
+                            Phone = "+375 44 563-61-69",
+                            VisitsLeft = 8
+                        },
+                        new
+                        {
+                            Id = 135,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 30, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Роман Тарасевич",
+                            Phone = "+375 29 600-74-98",
+                            VisitsLeft = 0
+                        },
+                        new
+                        {
+                            Id = 136,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 29, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Светлана Тихонова",
+                            Phone = "+375 33 637-87-38",
+                            VisitsLeft = 1
+                        },
+                        new
+                        {
+                            Id = 137,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 28, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Тимур Филиппов",
+                            Phone = "+375 44 674-11-67",
+                            VisitsLeft = 2
+                        },
+                        new
+                        {
+                            Id = 138,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Юлия Шевченко",
+                            Phone = "+375 29 711-24-96",
+                            VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 139,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 26, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Алексей Баранов",
+                            Phone = "+375 33 748-37-36",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 140,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 25, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Анна Воронова",
+                            Phone = "+375 44 785-50-65",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 141,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 24, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Антон Голубев",
+                            Phone = "+375 29 822-63-94",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 142,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 23, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Вера Демидова",
+                            Phone = "+375 33 859-76-34",
+                            VisitsLeft = 7
+                        },
+                        new
+                        {
+                            Id = 143,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 22, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Вадим Ермаков",
+                            Phone = "+375 44 896-89-63",
+                            VisitsLeft = 8
+                        },
+                        new
+                        {
+                            Id = 144,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 21, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Галина Зуева",
+                            Phone = "+375 29 933-13-92",
+                            VisitsLeft = 0
+                        },
+                        new
+                        {
+                            Id = 145,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 20, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Глеб Зайцев",
+                            Phone = "+375 33 970-26-32",
+                            VisitsLeft = 1
+                        },
+                        new
+                        {
+                            Id = 146,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 19, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Евгения Ковалёва",
+                            Phone = "+375 44 108-39-61",
+                            VisitsLeft = 2
+                        },
+                        new
+                        {
+                            Id = 147,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 18, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Денис Казаков",
+                            Phone = "+375 29 145-52-90",
+                            VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 148,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 17, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Кристина Кузнецова",
+                            Phone = "+375 33 182-65-30",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 149,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 16, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Иван Козлов",
+                            Phone = "+375 44 219-78-59",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 150,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Лариса Маркова",
+                            Phone = "+375 29 256-91-88",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 151,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 12, 14, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Михаил Лазарев",
+                            Phone = "+375 33 293-15-28",
+                            VisitsLeft = 7
+                        },
+                        new
+                        {
+                            Id = 152,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 12, 13, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Мария Николаева",
+                            Phone = "+375 44 330-28-57",
+                            VisitsLeft = 8
+                        },
+                        new
+                        {
+                            Id = 153,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 12, 12, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Олег Нестерович",
+                            Phone = "+375 29 367-41-86",
+                            VisitsLeft = 0
+                        },
+                        new
+                        {
+                            Id = 154,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 11, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Наталья Павлова",
+                            Phone = "+375 33 404-54-26",
+                            VisitsLeft = 1
+                        },
+                        new
+                        {
+                            Id = 155,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 10, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Роман Петрович",
+                            Phone = "+375 44 441-67-55",
+                            VisitsLeft = 2
+                        },
+                        new
+                        {
+                            Id = 156,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 9, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Светлана Романова",
+                            Phone = "+375 29 478-80-84",
+                            VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 157,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 8, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Тимур Романов",
+                            Phone = "+375 33 515-93-24",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 158,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 7, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Юлия Смирнова",
+                            Phone = "+375 44 552-17-53",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 159,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 6, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Алексей Ульянов",
+                            Phone = "+375 29 589-30-82",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 160,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 5, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Анна Фёдорова",
+                            Phone = "+375 33 626-43-22",
+                            VisitsLeft = 7
+                        },
+                        new
+                        {
+                            Id = 161,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 4, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Антон Шевчук",
+                            Phone = "+375 44 663-56-51",
+                            VisitsLeft = 8
+                        },
+                        new
+                        {
+                            Id = 162,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 3, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Вера Адамович",
+                            Phone = "+375 29 700-69-80",
+                            VisitsLeft = 0
+                        },
+                        new
+                        {
+                            Id = 163,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 2, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Вадим Баранов",
+                            Phone = "+375 33 737-82-20",
+                            VisitsLeft = 1
+                        },
+                        new
+                        {
+                            Id = 164,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 1, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Галина Воронова",
+                            Phone = "+375 44 774-95-49",
+                            VisitsLeft = 2
+                        },
+                        new
+                        {
+                            Id = 165,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 30, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Глеб Голубев",
+                            Phone = "+375 29 811-19-78",
+                            VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 166,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 29, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Евгения Демидова",
+                            Phone = "+375 33 848-32-18",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 167,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 28, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Денис Ермаков",
+                            Phone = "+375 44 885-45-47",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 168,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Кристина Зуева",
+                            Phone = "+375 29 922-58-76",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 169,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 26, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Иван Зайцев",
+                            Phone = "+375 33 959-71-16",
+                            VisitsLeft = 7
+                        },
+                        new
+                        {
+                            Id = 170,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 25, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Лариса Ковалёва",
+                            Phone = "+375 44 996-84-45",
+                            VisitsLeft = 8
+                        },
+                        new
+                        {
+                            Id = 171,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 11, 24, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Михаил Казаков",
+                            Phone = "+375 29 134-97-74",
+                            VisitsLeft = 0
+                        },
+                        new
+                        {
+                            Id = 172,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 11, 23, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Мария Кузнецова",
+                            Phone = "+375 33 171-21-14",
+                            VisitsLeft = 1
+                        },
+                        new
+                        {
+                            Id = 173,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 11, 22, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Олег Козлов",
+                            Phone = "+375 44 208-34-43",
+                            VisitsLeft = 2
+                        },
+                        new
+                        {
+                            Id = 174,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 21, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Наталья Маркова",
+                            Phone = "+375 29 245-47-72",
+                            VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 175,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 20, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Роман Лазарев",
+                            Phone = "+375 33 282-60-12",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 176,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 19, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Светлана Николаева",
+                            Phone = "+375 44 319-73-41",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 177,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 18, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Тимур Нестерович",
+                            Phone = "+375 29 356-86-70",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 178,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 17, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Юлия Павлова",
+                            Phone = "+375 33 393-10-10",
+                            VisitsLeft = 7
+                        },
+                        new
+                        {
+                            Id = 179,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 16, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Алексей Поляков",
+                            Phone = "+375 44 430-23-39",
+                            VisitsLeft = 8
+                        },
+                        new
+                        {
+                            Id = 180,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Анна Сафонова",
+                            Phone = "+375 29 467-36-68",
+                            VisitsLeft = 0
+                        },
+                        new
+                        {
+                            Id = 181,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 14, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Антон Сидоров",
+                            Phone = "+375 33 504-49-97",
+                            VisitsLeft = 1
+                        },
+                        new
+                        {
+                            Id = 182,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 13, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Вера Соловьёва",
+                            Phone = "+375 44 541-62-37",
+                            VisitsLeft = 2
+                        },
+                        new
+                        {
+                            Id = 183,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 12, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Вадим Ульянов",
+                            Phone = "+375 29 578-75-66",
+                            VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 184,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 11, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Галина Фёдорова",
+                            Phone = "+375 33 615-88-95",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 185,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 10, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Глеб Шевчук",
+                            Phone = "+375 44 652-12-35",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 186,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 9, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Евгения Адамович",
+                            Phone = "+375 29 689-25-64",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 187,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 8, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Денис Баранов",
+                            Phone = "+375 33 726-38-93",
+                            VisitsLeft = 7
+                        },
+                        new
+                        {
+                            Id = 188,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 7, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Кристина Воронова",
+                            Phone = "+375 44 763-51-33",
+                            VisitsLeft = 8
+                        },
+                        new
+                        {
+                            Id = 189,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 6, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Иван Голубев",
+                            Phone = "+375 29 800-64-62",
+                            VisitsLeft = 0
+                        },
+                        new
+                        {
+                            Id = 190,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 5, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Лариса Демидова",
+                            Phone = "+375 33 837-77-91",
+                            VisitsLeft = 1
+                        },
+                        new
+                        {
+                            Id = 191,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 12, 4, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Михаил Ермаков",
+                            Phone = "+375 44 874-90-31",
+                            VisitsLeft = 2
+                        },
+                        new
+                        {
+                            Id = 192,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 12, 3, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Мария Зуева",
+                            Phone = "+375 29 911-14-60",
+                            VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 193,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 12, 2, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Олег Зайцев",
+                            Phone = "+375 33 948-27-89",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 194,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 1, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Наталья Ковалёва",
+                            Phone = "+375 44 985-40-29",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 195,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 30, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Роман Казаков",
+                            Phone = "+375 29 123-53-58",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 196,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 29, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Светлана Кузнецова",
+                            Phone = "+375 33 160-66-87",
+                            VisitsLeft = 7
+                        },
+                        new
+                        {
+                            Id = 197,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 28, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Тимур Козлов",
+                            Phone = "+375 44 197-79-27",
+                            VisitsLeft = 8
+                        },
+                        new
+                        {
+                            Id = 198,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Юлия Маркова",
+                            Phone = "+375 29 234-92-56",
+                            VisitsLeft = 0
+                        },
+                        new
+                        {
+                            Id = 199,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 26, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Алексей Макаров",
+                            Phone = "+375 33 271-16-85",
+                            VisitsLeft = 1
+                        },
+                        new
+                        {
+                            Id = 200,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 25, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Анна Орлова",
+                            Phone = "+375 44 308-29-25",
+                            VisitsLeft = 2
+                        },
+                        new
+                        {
+                            Id = 201,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 24, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Антон Орлов",
+                            Phone = "+375 29 345-42-54",
+                            VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 202,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 23, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Вера Петрова",
+                            Phone = "+375 33 382-55-83",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 203,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 22, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Вадим Поляков",
+                            Phone = "+375 44 419-68-23",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 204,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 21, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Галина Сафонова",
+                            Phone = "+375 29 456-81-52",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 205,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 20, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Глеб Сидоров",
+                            Phone = "+375 33 493-94-81",
+                            VisitsLeft = 7
+                        },
+                        new
+                        {
+                            Id = 206,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 19, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Евгения Соловьёва",
+                            Phone = "+375 44 530-18-21",
+                            VisitsLeft = 8
+                        },
+                        new
+                        {
+                            Id = 207,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 18, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Денис Ульянов",
+                            Phone = "+375 29 567-31-50",
+                            VisitsLeft = 0
+                        },
+                        new
+                        {
+                            Id = 208,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 17, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Кристина Фёдорова",
+                            Phone = "+375 33 604-44-79",
+                            VisitsLeft = 1
+                        },
+                        new
+                        {
+                            Id = 209,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 16, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Иван Шевчук",
+                            Phone = "+375 44 641-57-19",
+                            VisitsLeft = 2
+                        },
+                        new
+                        {
+                            Id = 210,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Лариса Адамович",
+                            Phone = "+375 29 678-70-48",
+                            VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 211,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 12, 14, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Михаил Баранов",
+                            Phone = "+375 33 715-83-77",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 212,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 12, 13, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Мария Воронова",
+                            Phone = "+375 44 752-96-17",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 213,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 12, 12, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Олег Голубев",
+                            Phone = "+375 29 789-20-46",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 214,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 11, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Наталья Демидова",
+                            Phone = "+375 33 826-33-75",
+                            VisitsLeft = 7
+                        },
+                        new
+                        {
+                            Id = 215,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 10, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Роман Ермаков",
+                            Phone = "+375 44 863-46-15",
+                            VisitsLeft = 8
+                        },
+                        new
+                        {
+                            Id = 216,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 9, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Светлана Зуева",
+                            Phone = "+375 29 900-59-44",
+                            VisitsLeft = 0
+                        },
+                        new
+                        {
+                            Id = 217,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 8, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Тимур Зайцев",
+                            Phone = "+375 33 937-72-73",
+                            VisitsLeft = 1
+                        },
+                        new
+                        {
+                            Id = 218,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 7, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Юлия Ковалёва",
+                            Phone = "+375 44 974-85-13",
+                            VisitsLeft = 2
+                        },
+                        new
+                        {
+                            Id = 219,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 6, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Алексей Климович",
+                            Phone = "+375 29 112-98-42",
+                            VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 220,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 5, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Анна Лапицкая",
+                            Phone = "+375 33 149-22-71",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 221,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 4, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Антон Кузьмич",
+                            Phone = "+375 44 186-35-11",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 222,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 3, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Вера Михайлова",
+                            Phone = "+375 29 223-48-40",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 223,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 2, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Вадим Макаров",
+                            Phone = "+375 33 260-61-69",
+                            VisitsLeft = 7
+                        },
+                        new
+                        {
+                            Id = 224,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 1, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Галина Орлова",
+                            Phone = "+375 44 297-74-98",
+                            VisitsLeft = 8
+                        },
+                        new
+                        {
+                            Id = 225,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 30, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Глеб Орлов",
+                            Phone = "+375 29 334-87-38",
+                            VisitsLeft = 0
+                        },
+                        new
+                        {
+                            Id = 226,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 29, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Евгения Петрова",
+                            Phone = "+375 33 371-11-67",
+                            VisitsLeft = 1
+                        },
+                        new
+                        {
+                            Id = 227,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 28, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Денис Поляков",
+                            Phone = "+375 44 408-24-96",
+                            VisitsLeft = 2
+                        },
+                        new
+                        {
+                            Id = 228,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Кристина Сафонова",
+                            Phone = "+375 29 445-37-36",
+                            VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 229,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 26, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Иван Сидоров",
+                            Phone = "+375 33 482-50-65",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 230,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 25, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Лариса Соловьёва",
+                            Phone = "+375 44 519-63-94",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 231,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 11, 24, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Михаил Ульянов",
+                            Phone = "+375 29 556-76-34",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 232,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 11, 23, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Мария Фёдорова",
+                            Phone = "+375 33 593-89-63",
+                            VisitsLeft = 7
+                        },
+                        new
+                        {
+                            Id = 233,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 11, 22, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Олег Шевчук",
+                            Phone = "+375 44 630-13-92",
+                            VisitsLeft = 8
+                        },
+                        new
+                        {
+                            Id = 234,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 21, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Наталья Адамович",
+                            Phone = "+375 29 667-26-32",
+                            VisitsLeft = 0
+                        },
+                        new
+                        {
+                            Id = 235,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 20, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Роман Баранов",
+                            Phone = "+375 33 704-39-61",
+                            VisitsLeft = 1
+                        },
+                        new
+                        {
+                            Id = 236,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 19, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Светлана Воронова",
+                            Phone = "+375 44 741-52-90",
+                            VisitsLeft = 2
+                        },
+                        new
+                        {
+                            Id = 237,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 18, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Тимур Голубев",
+                            Phone = "+375 29 778-65-30",
+                            VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 238,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 17, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Юлия Демидова",
+                            Phone = "+375 33 815-78-59",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 239,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 16, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Алексей Жданов",
+                            Phone = "+375 44 852-91-88",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 240,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Анна Калинина",
+                            Phone = "+375 29 889-15-28",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 241,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 14, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Антон Иванов",
+                            Phone = "+375 33 926-28-57",
+                            VisitsLeft = 7
+                        },
+                        new
+                        {
+                            Id = 242,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 13, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Вера Козлова",
+                            Phone = "+375 44 963-41-86",
+                            VisitsLeft = 8
+                        },
+                        new
+                        {
+                            Id = 243,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 12, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Вадим Климович",
+                            Phone = "+375 29 101-54-26",
+                            VisitsLeft = 0
+                        },
+                        new
+                        {
+                            Id = 244,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 11, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Галина Лапицкая",
+                            Phone = "+375 33 138-67-55",
+                            VisitsLeft = 1
+                        },
+                        new
+                        {
+                            Id = 245,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 10, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Глеб Кузьмич",
+                            Phone = "+375 44 175-80-84",
+                            VisitsLeft = 2
+                        },
+                        new
+                        {
+                            Id = 246,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 9, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Евгения Михайлова",
+                            Phone = "+375 29 212-93-24",
+                            VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 247,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 8, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Денис Макаров",
+                            Phone = "+375 33 249-17-53",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 248,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 7, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Кристина Орлова",
+                            Phone = "+375 44 286-30-82",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 249,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 6, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Иван Орлов",
+                            Phone = "+375 29 323-43-22",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 250,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 5, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Лариса Петрова",
+                            Phone = "+375 33 360-56-51",
+                            VisitsLeft = 7
+                        },
+                        new
+                        {
+                            Id = 251,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 12, 4, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Михаил Поляков",
+                            Phone = "+375 44 397-69-80",
+                            VisitsLeft = 8
+                        },
+                        new
+                        {
+                            Id = 252,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 12, 3, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Мария Сафонова",
+                            Phone = "+375 29 434-82-20",
+                            VisitsLeft = 0
+                        },
+                        new
+                        {
+                            Id = 253,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 12, 2, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Олег Сидоров",
+                            Phone = "+375 33 471-95-49",
+                            VisitsLeft = 1
+                        },
+                        new
+                        {
+                            Id = 254,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 1, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Наталья Соловьёва",
+                            Phone = "+375 44 508-19-78",
+                            VisitsLeft = 2
+                        },
+                        new
+                        {
+                            Id = 255,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 30, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Роман Ульянов",
+                            Phone = "+375 29 545-32-18",
+                            VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 256,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 29, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Светлана Фёдорова",
+                            Phone = "+375 33 582-45-47",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 257,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 28, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Тимур Шевчук",
+                            Phone = "+375 44 619-58-76",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 258,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 27, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Юлия Адамович",
+                            Phone = "+375 29 656-71-16",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 259,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 11, 26, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Алексей Василевский",
+                            Phone = "+375 33 693-84-45",
+                            VisitsLeft = 7
+                        },
+                        new
+                        {
+                            Id = 260,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 25, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Анна Гончарова",
+                            Phone = "+375 44 730-97-74",
+                            VisitsLeft = 8
+                        },
+                        new
+                        {
+                            Id = 261,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 24, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Антон Данилюк",
+                            Phone = "+375 29 767-21-14",
+                            VisitsLeft = 0
+                        },
+                        new
+                        {
+                            Id = 262,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 23, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Вера Егорова",
+                            Phone = "+375 33 804-34-43",
+                            VisitsLeft = 1
+                        },
+                        new
+                        {
+                            Id = 263,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 22, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Вадим Жданов",
+                            Phone = "+375 44 841-47-72",
+                            VisitsLeft = 2
+                        },
+                        new
+                        {
+                            Id = 264,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 21, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Галина Калинина",
+                            Phone = "+375 29 878-60-12",
+                            VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 265,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 20, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Глеб Иванов",
+                            Phone = "+375 33 915-73-41",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 266,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 19, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Евгения Козлова",
+                            Phone = "+375 44 952-86-70",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 267,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 18, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Денис Климович",
+                            Phone = "+375 29 989-10-10",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 268,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 17, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Кристина Лапицкая",
+                            Phone = "+375 33 127-23-39",
+                            VisitsLeft = 7
+                        },
+                        new
+                        {
+                            Id = 269,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 11, 16, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Иван Кузьмич",
+                            Phone = "+375 44 164-36-68",
+                            VisitsLeft = 8
+                        },
+                        new
+                        {
+                            Id = 270,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Лариса Михайлова",
+                            Phone = "+375 29 201-49-97",
+                            VisitsLeft = 0
+                        },
+                        new
+                        {
+                            Id = 271,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 12, 14, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Михаил Макаров",
+                            Phone = "+375 33 238-62-37",
+                            VisitsLeft = 1
+                        },
+                        new
+                        {
+                            Id = 272,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 12, 13, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Мария Орлова",
+                            Phone = "+375 44 275-75-66",
+                            VisitsLeft = 2
+                        },
+                        new
+                        {
+                            Id = 273,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 12, 12, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Олег Орлов",
+                            Phone = "+375 29 312-88-95",
+                            VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 274,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 11, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Наталья Петрова",
+                            Phone = "+375 33 349-12-35",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 275,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 10, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Роман Поляков",
+                            Phone = "+375 44 386-25-64",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 276,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 9, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Светлана Сафонова",
+                            Phone = "+375 29 423-38-93",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 277,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 8, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Тимур Сидоров",
+                            Phone = "+375 33 460-51-33",
+                            VisitsLeft = 7
+                        },
+                        new
+                        {
+                            Id = 278,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 7, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Юлия Соловьёва",
+                            Phone = "+375 44 497-64-62",
+                            VisitsLeft = 8
+                        },
+                        new
+                        {
+                            Id = 279,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 6, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Алексей Филиппов",
+                            Phone = "+375 29 534-77-91",
+                            VisitsLeft = 0
+                        },
+                        new
+                        {
+                            Id = 280,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 5, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Анна Шевченко",
+                            Phone = "+375 33 571-90-31",
+                            VisitsLeft = 1
                         });
                 });
 
@@ -263,70 +2680,22 @@ namespace PoolFinance.Api.Migrations
                         new
                         {
                             Id = 1,
-                            Amount = 4350.00m,
-                            Category = "Зарплаты и ФСЗН",
-                            Description = "Оплата труда тренерско-преподавательского состава секций плавания за расчётный период.",
-                            ExpenseDate = new DateTime(2026, 12, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            Amount = 775.00m,
+                            Category = "Коммунальные услуги",
+                            Description = "Подпитка испарения, промывка фильтров и душевые раздевалок.",
+                            ExpenseDate = new DateTime(2026, 11, 24, 10, 0, 0, 0, DateTimeKind.Utc),
                             PoolZone = "Весь комплекс УСК «Волна»",
                             Status = "Paid",
-                            Title = "Зарплата тренеров и инструкторов (+ ФСЗН 34%)",
-                            Vendor = "Мельникова О.В., Скорина А.А., Беленко В.Н."
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Amount = 5400.00m,
-                            Category = "Зарплаты и ФСЗН",
-                            Description = "Фонд оплаты труда административного, медицинского и инженерно-технического персонала.",
-                            ExpenseDate = new DateTime(2026, 12, 15, 12, 0, 0, 0, DateTimeKind.Utc),
-                            PoolZone = "Весь комплекс УСК «Волна»",
-                            Status = "Paid",
-                            Title = "Зарплата техслужбы водоподготовки, КИПиА и кассы (+ ФСЗН)",
-                            Vendor = "Администратор, кассиры, техник ВКХ, инженер КИПиА"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Amount = 4820.00m,
-                            Category = "Коммунальные услуги",
-                            Description = "Подогрев 2750 м³ воды в чаше 50×25 м и отопление зала по тарифу для бюджетных организаций.",
-                            ExpenseDate = new DateTime(2026, 12, 16, 11, 0, 0, 0, DateTimeKind.Utc),
-                            PoolZone = "Большой бассейн (50 м)",
-                            Status = "Paid",
-                            Title = "Теплоснабжение и подогрев воды 27.4°C (229.27 BYN/Гкал)",
-                            Vendor = "РУП «Брестэнерго»"
-                        },
-                        new
-                        {
-                            Id = 4,
-                            Amount = 2150.00m,
-                            Category = "Коммунальные услуги",
-                            Description = "Круглосуточная циркуляция воды через песчано-гравийные фильтры, осушители воздуха и освещение.",
-                            ExpenseDate = new DateTime(2026, 12, 17, 11, 30, 0, 0, DateTimeKind.Utc),
-                            PoolZone = "Большой бассейн (50 м)",
-                            Status = "Paid",
-                            Title = "Электроэнергия: насосы фильтрации 24/7, вентиляция и свет",
-                            Vendor = "РУП «Брестэнерго» (Пинские электросети)"
-                        },
-                        new
-                        {
-                            Id = 5,
-                            Amount = 1180.00m,
-                            Category = "Коммунальные услуги",
-                            Description = "Компенсация испарения, обратная промывка фильтров водоподготовки и душевые раздевалок.",
-                            ExpenseDate = new DateTime(2026, 12, 18, 10, 0, 0, 0, DateTimeKind.Utc),
-                            PoolZone = "Весь комплекс УСК «Волна»",
-                            Status = "Paid",
-                            Title = "Водоснабжение и водоотведение (подпитка и промывка фильтров)",
+                            Title = "Водоснабжение и водоотведение за месяц (250 м³ × 3.10 BYN)",
                             Vendor = "КПУП «Пинскводоканал»"
                         },
                         new
                         {
-                            Id = 6,
-                            Amount = 1240.00m,
+                            Id = 2,
+                            Amount = 540.00m,
                             Category = "Химия и водоподготовка",
-                            Description = "Обеззараживание и поддержание нормативного уровня свободного хлора (0.3–0.5 мг/л) и pH (7.2–7.6).",
-                            ExpenseDate = new DateTime(2026, 12, 18, 14, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Поддержание нормативного уровня хлора (0.3–0.5 мг/л) и pH (7.2–7.6).",
+                            ExpenseDate = new DateTime(2026, 11, 26, 14, 0, 0, 0, DateTimeKind.Utc),
                             PoolZone = "Большой бассейн (50 м)",
                             Status = "Paid",
                             Title = "Реагенты: жидкий гипохлорит натрия («Дельхлор»), коагулянт, pH-",
@@ -334,11 +2703,35 @@ namespace PoolFinance.Api.Migrations
                         },
                         new
                         {
-                            Id = 7,
-                            Amount = 3900.00m,
+                            Id = 3,
+                            Amount = 1428.00m,
+                            Category = "Коммунальные услуги",
+                            Description = "Циркуляционные насосы фильтрации, осушители воздуха и освещение зала.",
+                            ExpenseDate = new DateTime(2026, 12, 3, 11, 30, 0, 0, DateTimeKind.Utc),
+                            PoolZone = "Большой бассейн (50 м)",
+                            Status = "Paid",
+                            Title = "Электроэнергия за месяц: насосы 24/7, вентиляция (4200 кВт·ч × 0.34 BYN)",
+                            Vendor = "РУП «Брестэнерго» (Пинские электросети)"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Amount = 4800.00m,
+                            Category = "Зарплаты и ФСЗН",
+                            Description = "Первая из 2 выплат в месяц по штатному расписанию бассейна г. Пинск.",
+                            ExpenseDate = new DateTime(2026, 12, 5, 10, 0, 0, 0, DateTimeKind.Utc),
+                            PoolZone = "Весь комплекс УСК «Волна»",
+                            Status = "Paid",
+                            Title = "ФОТ штата бассейна — 1-я выплата за месяц (аванс, 12 ставок)",
+                            Vendor = "Тренеры, кассиры, техник ВКХ, КИПиА, спасатели"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Amount = 1450.00m,
                             Category = "Капремонт и ТО",
-                            Description = "Этап капитального ремонта чаши малого спортивного бассейна 25 м и переливных лотков.",
-                            ExpenseDate = new DateTime(2026, 12, 19, 13, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Этап капитального ремонта чаши малого спортивного бассейна 25 м.",
+                            ExpenseDate = new DateTime(2026, 12, 10, 13, 0, 0, 0, DateTimeKind.Utc),
                             PoolZone = "Малый бассейн (25 м)",
                             Status = "Paid",
                             Title = "Плановый капремонт малого бассейна (гидроизоляция и плитка)",
@@ -346,23 +2739,11 @@ namespace PoolFinance.Api.Migrations
                         },
                         new
                         {
-                            Id = 8,
-                            Amount = 780.00m,
-                            Category = "Капремонт и ТО",
-                            Description = "Калибровка электродов КИПиА, чистка пластинчатого теплообменника и проверка задвижек.",
-                            ExpenseDate = new DateTime(2026, 12, 20, 11, 0, 0, 0, DateTimeKind.Utc),
-                            PoolZone = "Большой бассейн (50 м)",
-                            Status = "Paid",
-                            Title = "Текущее ТО автоматики дозирования хлора и теплообменника",
-                            Vendor = "ЧТУП «Праймпул Сервис»"
-                        },
-                        new
-                        {
-                            Id = 9,
-                            Amount = 340.00m,
+                            Id = 6,
+                            Amount = 290.00m,
                             Category = "Химия и водоподготовка",
-                            Description = "Микробиологический и химический анализ проб воды чаши и смывов с поверхностей.",
-                            ExpenseDate = new DateTime(2026, 12, 21, 9, 30, 0, 0, DateTimeKind.Utc),
+                            Description = "Микробиологический и химический анализ проб воды чаши и смывов.",
+                            ExpenseDate = new DateTime(2026, 12, 11, 9, 30, 0, 0, DateTimeKind.Utc),
                             PoolZone = "Весь комплекс УСК «Волна»",
                             Status = "Paid",
                             Title = "Лабораторный санитарно-эпидемиологический контроль воды",
@@ -370,15 +2751,51 @@ namespace PoolFinance.Api.Migrations
                         },
                         new
                         {
-                            Id = 10,
-                            Amount = 420.00m,
+                            Id = 7,
+                            Amount = 210.00m,
                             Category = "Прочее",
-                            Description = "Расходные материалы для санитарной обработки обходных дорожек, душевых и медпункта.",
-                            ExpenseDate = new DateTime(2026, 12, 21, 12, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Санитарная обработка обходных дорожек, душевых и медпункта.",
+                            ExpenseDate = new DateTime(2026, 12, 12, 12, 0, 0, 0, DateTimeKind.Utc),
                             PoolZone = "Весь комплекс УСК «Волна»",
                             Status = "Paid",
                             Title = "Хозинвентарь, дезсредства для раздевалок и аптечка медпункта",
                             Vendor = "РУП «Брестская фармация» / Хозтовары"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Amount = 3897.59m,
+                            Category = "Коммунальные услуги",
+                            Description = "Подогрев воды и отопление зала по тарифу для бюджетных организаций (229.27 BYN/Гкал).",
+                            ExpenseDate = new DateTime(2026, 12, 18, 11, 0, 0, 0, DateTimeKind.Utc),
+                            PoolZone = "Большой бассейн (50 м)",
+                            Status = "Paid",
+                            Title = "Теплоснабжение и подогрев воды 27.4°C за месяц (17 Гкал × 229.27 BYN)",
+                            Vendor = "РУП «Брестэнерго»"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Amount = 340.00m,
+                            Category = "Капремонт и ТО",
+                            Description = "Калибровка датчиков КИПиА и чистка пластинчатого теплообменника.",
+                            ExpenseDate = new DateTime(2026, 12, 19, 15, 0, 0, 0, DateTimeKind.Utc),
+                            PoolZone = "Большой бассейн (50 м)",
+                            Status = "Paid",
+                            Title = "Текущее ТО автоматики дозирования хлора и теплообменника",
+                            Vendor = "ЧТУП «Праймпул Сервис»"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Amount = 6200.00m,
+                            Category = "Зарплаты и ФСЗН",
+                            Description = "Вторая из 2 выплат в месяц: окончательный расчёт и отчисления в ФСЗН.",
+                            ExpenseDate = new DateTime(2026, 12, 20, 12, 0, 0, 0, DateTimeKind.Utc),
+                            PoolZone = "Весь комплекс УСК «Волна»",
+                            Status = "Paid",
+                            Title = "ФОТ штата бассейна — 2-я выплата за месяц (расчёт + ФСЗН 34%)",
+                            Vendor = "Штат 12 чел.: администрация, тренеры, служба водоподготовки"
                         });
                 });
 
@@ -1059,6 +3476,9 @@ namespace PoolFinance.Api.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<int>("Quantity")
+                        .HasColumnType("integer");
+
                     b.Property<int?>("ServiceId")
                         .HasColumnType("integer");
 
@@ -1082,11 +3502,11 @@ namespace PoolFinance.Api.Migrations
                         new
                         {
                             Id = 20141,
-                            Amount = 68.00m,
-                            ClientId = 1,
-                            ClientName = "Максим Савчук",
-                            CreatedAt = new DateTime(2026, 12, 16, 10, 15, 0, 0, DateTimeKind.Utc),
+                            Amount = 408.00m,
+                            ClientName = "СДЮШОР г. Пинск (договор аренды)",
+                            CreatedAt = new DateTime(2026, 11, 23, 11, 0, 0, 0, DateTimeKind.Utc),
                             PaymentMethod = "Card",
+                            Quantity = 6,
                             ServiceId = 3,
                             ServiceItem = "Большой бассейн — Абонемент (8 посещений)",
                             Status = "Completed"
@@ -1094,47 +3514,47 @@ namespace PoolFinance.Api.Migrations
                         new
                         {
                             Id = 20142,
-                            Amount = 88.00m,
-                            ClientId = 15,
-                            ClientName = "Матвей Ярошевич",
-                            CreatedAt = new DateTime(2026, 12, 17, 14, 20, 0, 0, DateTimeKind.Utc),
-                            PaymentMethod = "Card",
-                            ServiceId = 10,
-                            ServiceItem = "Обучение плаванию (дети) — 8 посещений",
+                            Amount = 408.00m,
+                            ClientName = "Касса УСК «Волна» (разовые за 22–29.11)",
+                            CreatedAt = new DateTime(2026, 11, 25, 19, 0, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Cash",
+                            Quantity = 48,
+                            ServiceId = 1,
+                            ServiceItem = "Большой бассейн (25×50 м) — Разовое",
                             Status = "Completed"
                         },
                         new
                         {
                             Id = 20143,
-                            Amount = 34.00m,
-                            ClientId = 9,
-                            ClientName = "Артём Громов",
-                            CreatedAt = new DateTime(2026, 12, 18, 9, 40, 0, 0, DateTimeKind.Utc),
-                            PaymentMethod = "Cash",
+                            Amount = 352.00m,
+                            ClientName = "Детская группа (абонементы, 1-я нед.)",
+                            CreatedAt = new DateTime(2026, 11, 27, 15, 0, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Card",
+                            Quantity = 8,
+                            ServiceId = 9,
+                            ServiceItem = "Обучение плаванию (дети) — 4 посещения",
+                            Status = "Completed"
+                        },
+                        new
+                        {
+                            Id = 20144,
+                            Amount = 136.00m,
+                            ClientName = "Касса УСК «Волна» (абонементы 4 пос.)",
+                            CreatedAt = new DateTime(2026, 11, 28, 18, 0, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Card",
+                            Quantity = 4,
                             ServiceId = 2,
                             ServiceItem = "Большой бассейн — Абонемент (4 посещения)",
                             Status = "Completed"
                         },
                         new
                         {
-                            Id = 20144,
-                            Amount = 64.00m,
-                            ClientId = 13,
-                            ClientName = "Дмитрий Богданович",
-                            CreatedAt = new DateTime(2026, 12, 18, 17, 10, 0, 0, DateTimeKind.Utc),
-                            PaymentMethod = "Card",
-                            ServiceId = 12,
-                            ServiceItem = "Обучение плаванию (взрослые) — 4 посещения",
-                            Status = "Completed"
-                        },
-                        new
-                        {
                             Id = 20145,
-                            Amount = 68.00m,
-                            ClientId = 2,
-                            ClientName = "Дарья Лебедева",
-                            CreatedAt = new DateTime(2026, 12, 19, 11, 5, 0, 0, DateTimeKind.Utc),
+                            Amount = 544.00m,
+                            ClientName = "ОАО «Пинскдрев» (сотрудники)",
+                            CreatedAt = new DateTime(2026, 11, 30, 12, 0, 0, 0, DateTimeKind.Utc),
                             PaymentMethod = "Card",
+                            Quantity = 8,
                             ServiceId = 3,
                             ServiceItem = "Большой бассейн — Абонемент (8 посещений)",
                             Status = "Completed"
@@ -1142,90 +3562,96 @@ namespace PoolFinance.Api.Migrations
                         new
                         {
                             Id = 20146,
-                            Amount = 44.00m,
-                            ClientId = 16,
-                            ClientName = "София Гриневич",
-                            CreatedAt = new DateTime(2026, 12, 19, 15, 30, 0, 0, DateTimeKind.Utc),
+                            Amount = 442.00m,
+                            ClientName = "Касса УСК «Волна» (разовые за 30.11–06.12)",
+                            CreatedAt = new DateTime(2026, 12, 2, 19, 0, 0, 0, DateTimeKind.Utc),
                             PaymentMethod = "Cash",
-                            ServiceId = 9,
-                            ServiceItem = "Обучение плаванию (дети) — 4 посещения",
-                            Status = "Completed"
-                        },
-                        new
-                        {
-                            Id = 20147,
-                            Amount = 8.50m,
-                            ClientId = 14,
-                            ClientName = "Татьяна Литвинчук",
-                            CreatedAt = new DateTime(2026, 12, 20, 12, 45, 0, 0, DateTimeKind.Utc),
-                            PaymentMethod = "Cash",
+                            Quantity = 52,
                             ServiceId = 1,
                             ServiceItem = "Большой бассейн (25×50 м) — Разовое",
                             Status = "Completed"
                         },
                         new
                         {
-                            Id = 20148,
-                            Amount = 68.00m,
-                            ClientId = 11,
-                            ClientName = "Сергей Мельник",
-                            CreatedAt = new DateTime(2026, 12, 20, 16, 0, 0, 0, DateTimeKind.Utc),
+                            Id = 20147,
+                            Amount = 256.00m,
+                            ClientName = "Взрослая группа обучения (декабрь)",
+                            CreatedAt = new DateTime(2026, 12, 4, 18, 30, 0, 0, DateTimeKind.Utc),
                             PaymentMethod = "Card",
-                            ServiceId = 3,
-                            ServiceItem = "Большой бассейн — Абонемент (8 посещений)",
+                            Quantity = 4,
+                            ServiceId = 12,
+                            ServiceItem = "Обучение плаванию (взрослые) — 4 посещения",
+                            Status = "Completed"
+                        },
+                        new
+                        {
+                            Id = 20148,
+                            Amount = 110.00m,
+                            ClientName = "Детская группа (разовые занятия)",
+                            CreatedAt = new DateTime(2026, 12, 5, 16, 0, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Cash",
+                            Quantity = 10,
+                            ServiceId = 8,
+                            ServiceItem = "Обучение плаванию (дети) — Разовое",
                             Status = "Completed"
                         },
                         new
                         {
                             Id = 20149,
-                            Amount = 68.00m,
-                            ClientId = 5,
-                            ClientName = "Владислав Мороз",
-                            CreatedAt = new DateTime(2026, 12, 21, 9, 10, 0, 0, DateTimeKind.Utc),
+                            Amount = 340.00m,
+                            ClientName = "Пинский медколледж (оздоровление)",
+                            CreatedAt = new DateTime(2026, 12, 7, 15, 0, 0, 0, DateTimeKind.Utc),
                             PaymentMethod = "Card",
+                            Quantity = 10,
+                            ServiceId = 2,
+                            ServiceItem = "Большой бассейн — Абонемент (4 посещения)",
+                            Status = "Completed"
+                        },
+                        new
+                        {
+                            Id = 20150,
+                            Amount = 459.00m,
+                            ClientName = "Касса УСК «Волна» (разовые за 07–13.12)",
+                            CreatedAt = new DateTime(2026, 12, 9, 19, 30, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Cash",
+                            Quantity = 54,
+                            ServiceId = 1,
+                            ServiceItem = "Большой бассейн (25×50 м) — Разовое",
+                            Status = "Completed"
+                        },
+                        new
+                        {
+                            Id = 20151,
+                            Amount = 352.00m,
+                            ClientName = "Детская группа — абонементы (8 пос.)",
+                            CreatedAt = new DateTime(2026, 12, 11, 14, 0, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Card",
+                            Quantity = 4,
+                            ServiceId = 10,
+                            ServiceItem = "Обучение плаванию (дети) — 8 посещений",
+                            Status = "Completed"
+                        },
+                        new
+                        {
+                            Id = 20152,
+                            Amount = 204.00m,
+                            ClientName = "Касса УСК «Волна» (абонементы 8 пос.)",
+                            CreatedAt = new DateTime(2026, 12, 13, 18, 0, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Card",
+                            Quantity = 3,
                             ServiceId = 3,
                             ServiceItem = "Большой бассейн — Абонемент (8 посещений)",
                             Status = "Completed"
                         },
                         new
                         {
-                            Id = 20150,
-                            Amount = 16.00m,
-                            ClientId = 18,
-                            ClientName = "Вероника Пашкевич",
-                            CreatedAt = new DateTime(2026, 12, 21, 13, 25, 0, 0, DateTimeKind.Utc),
-                            PaymentMethod = "Cash",
-                            ServiceId = 11,
-                            ServiceItem = "Обучение плаванию (взрослые) — Разовое",
-                            Status = "Completed"
-                        },
-                        new
-                        {
-                            Id = 20151,
-                            Amount = 4200.00m,
-                            ClientName = "СДЮШОР г. Пинск (договор аренды)",
-                            CreatedAt = new DateTime(2026, 12, 15, 11, 0, 0, 0, DateTimeKind.Utc),
-                            PaymentMethod = "Card",
-                            ServiceItem = "Аренда дорожек организациями",
-                            Status = "Completed"
-                        },
-                        new
-                        {
-                            Id = 20152,
-                            Amount = 5800.00m,
-                            ClientName = "ПолесГУ (учебные часы и секции)",
-                            CreatedAt = new DateTime(2026, 12, 16, 14, 0, 0, 0, DateTimeKind.Utc),
-                            PaymentMethod = "Card",
-                            ServiceItem = "Студенческие секции и учебные часы",
-                            Status = "Completed"
-                        },
-                        new
-                        {
                             Id = 20153,
-                            Amount = 2720.00m,
-                            ClientName = "ОАО «Пинскдрев» (корпоратив)",
-                            CreatedAt = new DateTime(2026, 12, 17, 12, 0, 0, 0, DateTimeKind.Utc),
+                            Amount = 68.00m,
+                            ClientId = 1,
+                            ClientName = "Максим Савчук",
+                            CreatedAt = new DateTime(2026, 12, 16, 10, 15, 0, 0, DateTimeKind.Utc),
                             PaymentMethod = "Card",
+                            Quantity = 1,
                             ServiceId = 3,
                             ServiceItem = "Большой бассейн — Абонемент (8 посещений)",
                             Status = "Completed"
@@ -1233,32 +3659,37 @@ namespace PoolFinance.Api.Migrations
                         new
                         {
                             Id = 20154,
-                            Amount = 1850.00m,
-                            ClientName = "ГУО «Гимназия №2 г. Пинска»",
-                            CreatedAt = new DateTime(2026, 12, 18, 15, 0, 0, 0, DateTimeKind.Utc),
+                            Amount = 88.00m,
+                            ClientId = 15,
+                            ClientName = "Матвей Ярошевич",
+                            CreatedAt = new DateTime(2026, 12, 17, 14, 20, 0, 0, DateTimeKind.Utc),
                             PaymentMethod = "Card",
-                            ServiceId = 9,
-                            ServiceItem = "Обучение плаванию (дети) — 4 посещения",
+                            Quantity = 1,
+                            ServiceId = 10,
+                            ServiceItem = "Обучение плаванию (дети) — 8 посещений",
                             Status = "Completed"
                         },
                         new
                         {
                             Id = 20155,
-                            Amount = 3950.00m,
-                            ClientName = "Касса УСК «Волна» (сводная за субботу)",
-                            CreatedAt = new DateTime(2026, 12, 19, 19, 30, 0, 0, DateTimeKind.Utc),
-                            PaymentMethod = "Cash",
-                            ServiceId = 1,
-                            ServiceItem = "Большой бассейн (25×50 м) — Разовое",
+                            Amount = 408.00m,
+                            ClientName = "ОАО «Кузлитмаш» (оздоровление)",
+                            CreatedAt = new DateTime(2026, 12, 17, 16, 0, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Card",
+                            Quantity = 6,
+                            ServiceId = 3,
+                            ServiceItem = "Большой бассейн — Абонемент (8 посещений)",
                             Status = "Completed"
                         },
                         new
                         {
                             Id = 20156,
-                            Amount = 3400.00m,
-                            ClientName = "Касса УСК «Волна» (сводная за воскресенье)",
-                            CreatedAt = new DateTime(2026, 12, 20, 19, 30, 0, 0, DateTimeKind.Utc),
-                            PaymentMethod = "Card",
+                            Amount = 34.00m,
+                            ClientId = 9,
+                            ClientName = "Артём Громов",
+                            CreatedAt = new DateTime(2026, 12, 18, 9, 40, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Cash",
+                            Quantity = 1,
                             ServiceId = 2,
                             ServiceItem = "Большой бассейн — Абонемент (4 посещения)",
                             Status = "Completed"
@@ -1266,12 +3697,116 @@ namespace PoolFinance.Api.Migrations
                         new
                         {
                             Id = 20157,
-                            Amount = 3300.00m,
-                            ClientName = "ОАО «Кузлитмаш» (оздоровление)",
-                            CreatedAt = new DateTime(2026, 12, 21, 14, 15, 0, 0, DateTimeKind.Utc),
+                            Amount = 64.00m,
+                            ClientId = 13,
+                            ClientName = "Дмитрий Богданович",
+                            CreatedAt = new DateTime(2026, 12, 18, 17, 10, 0, 0, DateTimeKind.Utc),
                             PaymentMethod = "Card",
+                            Quantity = 1,
+                            ServiceId = 12,
+                            ServiceItem = "Обучение плаванию (взрослые) — 4 посещения",
+                            Status = "Completed"
+                        },
+                        new
+                        {
+                            Id = 20158,
+                            Amount = 68.00m,
+                            ClientId = 2,
+                            ClientName = "Дарья Лебедева",
+                            CreatedAt = new DateTime(2026, 12, 19, 11, 5, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Card",
+                            Quantity = 1,
                             ServiceId = 3,
                             ServiceItem = "Большой бассейн — Абонемент (8 посещений)",
+                            Status = "Completed"
+                        },
+                        new
+                        {
+                            Id = 20159,
+                            Amount = 44.00m,
+                            ClientId = 16,
+                            ClientName = "София Гриневич",
+                            CreatedAt = new DateTime(2026, 12, 19, 15, 30, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Cash",
+                            Quantity = 1,
+                            ServiceId = 9,
+                            ServiceItem = "Обучение плаванию (дети) — 4 посещения",
+                            Status = "Completed"
+                        },
+                        new
+                        {
+                            Id = 20160,
+                            Amount = 8.50m,
+                            ClientId = 14,
+                            ClientName = "Татьяна Литвинчук",
+                            CreatedAt = new DateTime(2026, 12, 20, 12, 45, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Cash",
+                            Quantity = 1,
+                            ServiceId = 1,
+                            ServiceItem = "Большой бассейн (25×50 м) — Разовое",
+                            Status = "Completed"
+                        },
+                        new
+                        {
+                            Id = 20161,
+                            Amount = 68.00m,
+                            ClientId = 11,
+                            ClientName = "Сергей Мельник",
+                            CreatedAt = new DateTime(2026, 12, 20, 16, 0, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Card",
+                            Quantity = 1,
+                            ServiceId = 3,
+                            ServiceItem = "Большой бассейн — Абонемент (8 посещений)",
+                            Status = "Completed"
+                        },
+                        new
+                        {
+                            Id = 20162,
+                            Amount = 493.00m,
+                            ClientName = "Касса УСК «Волна» (разовые за 14–21.12)",
+                            CreatedAt = new DateTime(2026, 12, 20, 19, 30, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Cash",
+                            Quantity = 58,
+                            ServiceId = 1,
+                            ServiceItem = "Большой бассейн (25×50 м) — Разовое",
+                            Status = "Completed"
+                        },
+                        new
+                        {
+                            Id = 20163,
+                            Amount = 68.00m,
+                            ClientId = 5,
+                            ClientName = "Владислав Мороз",
+                            CreatedAt = new DateTime(2026, 12, 21, 9, 10, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Card",
+                            Quantity = 1,
+                            ServiceId = 3,
+                            ServiceItem = "Большой бассейн — Абонемент (8 посещений)",
+                            Status = "Completed"
+                        },
+                        new
+                        {
+                            Id = 20164,
+                            Amount = 16.00m,
+                            ClientId = 18,
+                            ClientName = "Вероника Пашкевич",
+                            CreatedAt = new DateTime(2026, 12, 21, 13, 25, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Cash",
+                            Quantity = 1,
+                            ServiceId = 11,
+                            ServiceItem = "Обучение плаванию (взрослые) — Разовое",
+                            Status = "Completed"
+                        },
+                        new
+                        {
+                            Id = 20165,
+                            Amount = 136.00m,
+                            ClientName = "Касса УСК «Волна» (абонементы 4 пос.)",
+                            CreatedAt = new DateTime(2026, 12, 21, 17, 15, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Card",
+                            Quantity = 4,
+                            ServiceId = 2,
+                            ServiceItem = "Большой бассейн — Абонемент (4 посещения)",
                             Status = "Completed"
                         });
                 });
