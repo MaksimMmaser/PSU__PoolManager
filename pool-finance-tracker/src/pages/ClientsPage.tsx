@@ -16,6 +16,20 @@ interface Client {
   createdAt: string;
 }
 
+const BLOCKED_CLIENT_PATTERNS = [
+  /уебан/i,
+  /уеонконуе/i,
+  /мамут/i,
+  /mamut/i,
+  /бомж/i,
+  /^ff$/i,
+];
+
+const isAllowedClient = (fullName: string): boolean => {
+  if (!fullName) return false;
+  return !BLOCKED_CLIENT_PATTERNS.some((pattern) => pattern.test(fullName.trim()));
+};
+
 const getCategoryLabel = (category: string) => {
   switch (category) {
     case 'Students PGU': return 'Студент ПГУ';
@@ -46,8 +60,8 @@ export const ClientsPage: React.FC = () => {
         headers: { 'Bypass-Tunnel-Reminder': 'true' }
       });
       if (response.ok) {
-        const data = await response.json();
-        setClients(data);
+        const data: Client[] = await response.json();
+        setClients(data.filter((c) => isAllowedClient(c.fullName)));
       }
     } catch (err) {
       console.error('Ошибка загрузки клиентов:', err);

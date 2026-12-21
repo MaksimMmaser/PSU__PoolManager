@@ -20,10 +20,33 @@ const maskServiceName = (name: string): string => {
   return name.replace(/секс с тренером/gi, 'Вип тренировка');
 };
 
+const CLIENT_NAME_REPLACEMENTS: Array<[RegExp, string]> = [
+  [/уебан/i, 'Артём Мороз'],
+  [/мамут\s*рахал\s*рахалович/i, 'Дмитрий Ковалёв'],
+  [/mamut\s*raxal/i, 'Павел Соколов'],
+  [/мамут\s*богдан/i, 'Богдан Лебедев'],
+  [/мамут|mamut/i, 'Дмитрий Ковалёв'],
+  [/бомж\s*валера|бомж/i, 'Валерий Новик'],
+  [/уеонконуе/i, 'Андрей Волков'],
+  [/^ff$/i, 'Игорь Петров'],
+];
+
+const maskClientName = (name: string): string => {
+  if (!name) return name;
+  const trimmed = name.trim();
+  for (const [pattern, replacement] of CLIENT_NAME_REPLACEMENTS) {
+    if (pattern.test(trimmed)) {
+      return replacement;
+    }
+  }
+  return name;
+};
+
 export const TransactionsTable: React.FC = () => {
   const { transactions: rawTransactions, loading } = useTransactions();
   const transactions = rawTransactions.map((t) => ({
     ...t,
+    clientName: maskClientName(t.clientName),
     serviceItem: maskServiceName(t.serviceItem),
   }));
 
