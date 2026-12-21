@@ -1,19 +1,40 @@
 import React, { useState } from 'react';
-import { 
-  Search, 
-  Printer, 
-  ChevronsUpDown, 
-  ArrowDown, 
-  Download, 
-  CreditCard, 
-  Banknote, 
-  Receipt 
+import {
+  Search,
+  Printer,
+  ChevronsUpDown,
+  ArrowDown,
+  Download,
+  CreditCard,
+  Banknote,
+  Receipt,
 } from 'lucide-react';
 import { useTransactions } from '../context/TransactionContext';
 import { useToast } from '../context/ToastContext';
 import type { Transaction } from '../Types';
 import { ReceiptModal } from './ReceiptModal';
 import { TransactionRowSkeleton, TransactionCardSkeleton, Skeleton } from './Skeleton';
+
+const formatRuDateTime = (tx: Transaction): string => {
+  if (tx.createdAt) {
+    const d = new Date(tx.createdAt);
+    if (!isNaN(d.getTime())) {
+      return d.toLocaleString('ru-RU', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+    }
+  }
+  return tx.dateTime || '';
+};
+
+const escapeCsvField = (value: string | number): string => {
+  const str = String(value ?? '').replace(/"/g, '""');
+  return `"${str}"`;
+};
 
 export const TransactionsTable: React.FC = () => {
   const { transactions, loading } = useTransactions();
@@ -29,7 +50,7 @@ export const TransactionsTable: React.FC = () => {
 
     const now = new Date();
     const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-    const oneWeekAgo = now.getTime() - (7 * 24 * 60 * 60 * 1000);
+    const oneWeekAgo = now.getTime() - 7 * 24 * 60 * 60 * 1000;
     const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
 
     if (activeTab === 'Сегодня') return txTime >= startOfToday;
@@ -40,10 +61,11 @@ export const TransactionsTable: React.FC = () => {
 
   const filteredTransactions = transactions
     .filter(filterByDate)
-    .filter(t => 
-      t.clientName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      t.serviceItem.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      t.id.toString().includes(searchTerm)
+    .filter(
+      (t) =>
+        t.clientName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        t.serviceItem.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        t.id.toString().includes(searchTerm)
     );
 
   const totalAmountFiltered = filteredTransactions.reduce((acc, t) => acc + (t.amount || 0), 0);
@@ -56,29 +78,68 @@ export const TransactionsTable: React.FC = () => {
       return;
     }
 
-    const headers = ['Чек_№', 'Дата_Время', 'Клиент', 'Услуга', 'Сумма_BYN', 'Оплата', 'Статус'];
-    const rows = dataToExport.map(t => [
+    const headers = [
+      'Чек №',
+      'Дата и время',
+      'Клиент / Организация',
+      'Услуга / Тариф',
+      'Кол-во',
+      'Сумма (BYN)',
+      'Оплата',
+      'Статус',
+    ];
+
+    const rows = dataToExport.map((t) => [
       t.id,
-      `"${t.dateTime || ''}"`,
-      `"${t.clientName || ''}"`,
-      `"${t.serviceItem || ''}"`,
-      (t.amount || 0).toFixed(2),
-      t.paymentMethod === 'Card' ? '"Карта"' : '"Наличные"',
-      t.status === 'Completed' ? '"Оплачено"' : `"${t.status}"`
+      escapeCsvField(formatRuDateTime(t)),
+      escapeCsvField(t.clientName),
+      escapeCsvField(t.serviceItem),
+      t.quantity ?? 1,
+      (t.amount || 0).toFixed(2).replace('.', ','), // Запятая, чтобы Excel не превращал 8.50 в дату!
+      escapeCsvField(t.paymentMethod === 'Card' ? 'Карта' : 'Наличные'),
+      escapeCsvField(t.status === 'Completed' ? 'Оплачено' : t.status),
     ]);
 
-    const csvContent = '\uFEFFsep=;\n' + [headers.join(';'), ...rows.map(e => e.join(';'))].join('\n');
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const totalSum = dataToExport
+      .reduce((acc, t) => acc + (t.amount || 0), 0)
+      .toFixed(2)
+      .replace('.', ',');
+
+    const totalRow = [
+      '',
+      '',
+      escapeCsvField('ИТОГО ПО ОТЧЁТУ:'),
+      '',
+      '',
+      totalSum,
+      '',
+      '',
+    ];
+
+    // БЕЗ sep=; — иначе Excel игнорирует UTF-8 BOM и ломает кириллицу!
+    const csvString = [
+      headers.map(escapeCsvField).join(';'),
+      ...rows.map((r) => r.join(';')),
+      totalRow.join(';'),
+    ].join('\r\n');
+
+    const bom = new Uint8Array([0xef, 0xbb, 0xbf]);
+    const encoded = new TextEncoder().encode(csvString);
+    const blob = new Blob([bom, encoded], { type: 'text/csv;charset=utf-8;' });
+
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.setAttribute('download', `reestr_kassy_polessu_${new Date().toISOString().slice(0, 10)}.csv`);
+    link.setAttribute(
+      'download',
+      `reestr_kassy_polessu_${new Date().toISOString().slice(0, 10)}.csv`
+    );
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
 
-    showToast('Файл Excel успешно сформирован и скачан!', 'success');
+    showToast('Отчёт для Excel сформирован (UTF-8, числа с запятой)!', 'success');
   };
 
   const handlePrint = () => {
@@ -91,15 +152,18 @@ export const TransactionsTable: React.FC = () => {
 
     const iframe = document.createElement('iframe');
     iframe.style.position = 'fixed';
-    iframe.style.right = '0';
-    iframe.style.bottom = '0';
-    iframe.style.width = '0';
-    iframe.style.height = '0';
+    iframe.style.left = '-9999px';
+    iframe.style.top = '0';
+    iframe.style.width = '210mm';
+    iframe.style.height = '297mm';
     iframe.style.border = '0';
     document.body.appendChild(iframe);
 
     const doc = iframe.contentWindow?.document;
-    if (!doc) return;
+    if (!doc) {
+      document.body.removeChild(iframe);
+      return;
+    }
 
     doc.open();
     doc.write(`
@@ -109,18 +173,20 @@ export const TransactionsTable: React.FC = () => {
           <title>Реестр кассовых операций — Бассейн ПолесГУ</title>
           <meta charset="utf-8" />
           <style>
-            body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 25px; color: #1e293b; }
-            .header { display: flex; justify-content: space-between; border-bottom: 2px solid #0284c7; padding-bottom: 12px; margin-bottom: 20px; }
-            .title { font-size: 18px; font-weight: bold; color: #0f172a; margin: 0; text-transform: uppercase; letter-spacing: 0.5px; }
+            @page { size: A4 portrait; margin: 15mm; }
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1e293b; margin: 0; }
+            .header { display: flex; justify-content: space-between; border-bottom: 2px solid #0284c7; padding-bottom: 12px; margin-bottom: 18px; }
+            .title { font-size: 16px; font-weight: bold; color: #0f172a; margin: 0; text-transform: uppercase; }
             .subtitle { font-size: 11px; color: #64748b; margin-top: 4px; }
             .meta { text-align: right; font-size: 11px; color: #475569; }
             table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 11px; }
-            th { background-color: #f1f5f9; color: #475569; text-align: left; padding: 8px 10px; border-bottom: 1px solid #cbd5e1; font-weight: 600; }
-            td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; color: #334155; }
+            th { background-color: #f1f5f9; color: #475569; text-align: left; padding: 7px 8px; border-bottom: 1px solid #cbd5e1; font-weight: 600; }
+            td { padding: 7px 8px; border-bottom: 1px solid #e2e8f0; color: #334155; }
             tr:nth-child(even) td { background-color: #f8fafc; }
-            .amount { font-weight: bold; color: #0f172a; }
+            .amount { font-weight: bold; color: #0f172a; white-space: nowrap; }
             .badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; background: #dcfce7; color: #15803d; }
-            .total-box { margin-top: 20px; display: flex; justify-content: flex-end; }
+            .total-box { margin-top: 18px; display: flex; justify-content: flex-end; }
             .total-card { background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px 16px; border-radius: 8px; text-align: right; }
             .total-val { font-size: 16px; font-weight: bold; color: #0284c7; }
           </style>
@@ -132,8 +198,8 @@ export const TransactionsTable: React.FC = () => {
               <p class="subtitle">г. Пинск, ул. Иркутско-Пинской дивизии, 46 • УНП 290473286</p>
             </div>
             <div class="meta">
-              <p>Выборка периода: <strong>${activeTab}</strong></p>
-              <p>Дата печати: <strong>${new Date().toLocaleString('ru-RU')}</strong></p>
+              <p style="margin:0;">Выборка периода: <strong>${activeTab}</strong></p>
+              <p style="margin:4px 0 0;">Дата печати: <strong>${new Date().toLocaleString('ru-RU')}</strong></p>
             </div>
           </div>
           <table>
@@ -141,25 +207,31 @@ export const TransactionsTable: React.FC = () => {
               <tr>
                 <th>Чек №</th>
                 <th>Дата и время</th>
-                <th>Клиент</th>
+                <th>Клиент / Организация</th>
                 <th>Услуга / Тариф</th>
+                <th>Кол-во</th>
                 <th>Сумма (BYN)</th>
                 <th>Оплата</th>
                 <th>Статус</th>
               </tr>
             </thead>
             <tbody>
-              ${dataToPrint.map(t => `
+              ${dataToPrint
+                .map(
+                  (t) => `
                 <tr>
                   <td>#${t.id}</td>
-                  <td>${t.dateTime}</td>
+                  <td style="white-space:nowrap;">${formatRuDateTime(t)}</td>
                   <td><strong>${t.clientName}</strong></td>
                   <td>${t.serviceItem}</td>
+                  <td>${t.quantity ?? 1} шт.</td>
                   <td class="amount">${(t.amount || 0).toFixed(2)} BYN</td>
                   <td>${t.paymentMethod === 'Card' ? 'Карта' : 'Наличные'}</td>
                   <td><span class="badge">Оплачено</span></td>
                 </tr>
-              `).join('')}
+              `
+                )
+                .join('')}
             </tbody>
           </table>
           <div class="total-box">
@@ -173,17 +245,27 @@ export const TransactionsTable: React.FC = () => {
     `);
     doc.close();
 
+    const win = iframe.contentWindow;
+    if (!win) return;
+
+    const cleanup = () => {
+      if (iframe.parentNode) {
+        iframe.parentNode.removeChild(iframe);
+      }
+    };
+
+    win.onafterprint = cleanup;
+    setTimeout(cleanup, 120000);
+
     setTimeout(() => {
-      iframe.contentWindow?.focus();
-      iframe.contentWindow?.print();
-      setTimeout(() => document.body.removeChild(iframe), 1000);
-    }, 150);
+      win.focus();
+      win.print();
+    }, 250);
   };
 
   return (
     <>
       <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
-        
         <div className="p-3.5 sm:p-5 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
           <div>
             <h3 className="text-base sm:text-lg font-bold text-slate-800">Журнал операций</h3>
@@ -232,7 +314,7 @@ export const TransactionsTable: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-2 shrink-0 self-end sm:self-auto">
-              <button 
+              <button
                 onClick={handleExportCSV}
                 title="Экспорт в Excel (CSV)"
                 className="flex items-center gap-1.5 px-3 py-1.5 border border-slate-200 rounded-xl text-xs font-medium text-slate-600 hover:bg-slate-50 active:scale-95 transition cursor-pointer"
@@ -241,7 +323,7 @@ export const TransactionsTable: React.FC = () => {
                 <span>Экспорт в Excel</span>
               </button>
 
-              <button 
+              <button
                 onClick={handlePrint}
                 title="Распечатать отчёт"
                 className="p-1.5 border border-slate-200 rounded-xl text-slate-600 hover:bg-slate-50 active:scale-95 transition cursor-pointer"
@@ -274,14 +356,17 @@ export const TransactionsTable: React.FC = () => {
                 </div>
 
                 <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="text-slate-600 truncate">{tx.serviceItem}</span>
+                  <span className="text-slate-600 truncate">
+                    {tx.serviceItem}
+                    {tx.quantity && tx.quantity > 1 ? ` × ${tx.quantity} шт.` : ''}
+                  </span>
                   <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800 shrink-0">
                     Оплачено
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-slate-50">
-                  <span>{tx.dateTime}</span>
+                  <span>{formatRuDateTime(tx)}</span>
                   <div className="flex items-center gap-2">
                     <span className="inline-flex items-center gap-1 font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
                       {tx.paymentMethod === 'Card' ? (
@@ -308,7 +393,11 @@ export const TransactionsTable: React.FC = () => {
           <div className="p-3.5 bg-slate-50/80 border-t border-slate-200 flex items-center justify-between">
             <span className="text-xs text-slate-500 font-semibold uppercase">Итого за период:</span>
             <span className="text-sm font-extrabold text-sky-600">
-              {loading && transactions.length === 0 ? <Skeleton className="w-14 h-4 inline-block" /> : `${totalAmountFiltered.toFixed(2)} BYN`}
+              {loading && transactions.length === 0 ? (
+                <Skeleton className="w-14 h-4 inline-block" />
+              ) : (
+                `${totalAmountFiltered.toFixed(2)} BYN`
+              )}
             </span>
           </div>
         </div>
@@ -382,9 +471,16 @@ export const TransactionsTable: React.FC = () => {
                       <input type="checkbox" className="rounded border-slate-300 text-sky-600 focus:ring-0 cursor-pointer" />
                     </td>
                     <td className="py-3.5 px-3 sm:px-4 font-mono font-medium text-slate-800">#{tx.id}</td>
-                    <td className="py-3.5 px-3 sm:px-4 whitespace-nowrap">{tx.dateTime}</td>
+                    <td className="py-3.5 px-3 sm:px-4 whitespace-nowrap">{formatRuDateTime(tx)}</td>
                     <td className="py-3.5 px-3 sm:px-4 font-semibold text-slate-700">{tx.clientName}</td>
-                    <td className="py-3.5 px-4">{tx.serviceItem}</td>
+                    <td className="py-3.5 px-4">
+                      <span>{tx.serviceItem}</span>
+                      {tx.quantity && tx.quantity > 1 && (
+                        <span className="ml-1.5 inline-block px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 text-[10px] font-bold">
+                          ×{tx.quantity} шт.
+                        </span>
+                      )}
+                    </td>
                     <td className="py-3.5 px-3 sm:px-4 font-bold text-slate-800">{(tx.amount || 0).toFixed(2)} BYN</td>
                     <td className="py-3.5 px-3 sm:px-4">{tx.paymentMethod === 'Card' ? 'Карта' : 'Наличные'}</td>
                     <td className="py-3.5 px-3 sm:px-4">
@@ -413,7 +509,11 @@ export const TransactionsTable: React.FC = () => {
                   Итого по выбранному периоду:
                 </td>
                 <td className="py-3 px-3 sm:px-4 text-sky-700 font-extrabold text-sm whitespace-nowrap">
-                  {loading && transactions.length === 0 ? <Skeleton className="w-16 h-4 inline-block" /> : `${totalAmountFiltered.toFixed(2)} BYN`}
+                  {loading && transactions.length === 0 ? (
+                    <Skeleton className="w-16 h-4 inline-block" />
+                  ) : (
+                    `${totalAmountFiltered.toFixed(2)} BYN`
+                  )}
                 </td>
                 <td colSpan={3} className="py-3 px-3 sm:px-4"></td>
               </tr>

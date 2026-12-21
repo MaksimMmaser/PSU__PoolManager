@@ -15,18 +15,30 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
 }) => {
   if (!isOpen || !transaction) return null;
 
+  const formattedDate = transaction.createdAt
+    ? new Date(transaction.createdAt).toLocaleString('ru-RU')
+    : transaction.dateTime;
+
+  const qtyText =
+    transaction.quantity && transaction.quantity > 1
+      ? ` × ${transaction.quantity} шт.`
+      : '';
+
   const handlePrintReceipt = () => {
     const iframe = document.createElement('iframe');
     iframe.style.position = 'fixed';
-    iframe.style.right = '0';
-    iframe.style.bottom = '0';
-    iframe.style.width = '0';
-    iframe.style.height = '0';
+    iframe.style.left = '-9999px';
+    iframe.style.top = '0';
+    iframe.style.width = '100mm';
+    iframe.style.height = '200mm';
     iframe.style.border = '0';
     document.body.appendChild(iframe);
 
     const doc = iframe.contentWindow?.document;
-    if (!doc) return;
+    if (!doc) {
+      document.body.removeChild(iframe);
+      return;
+    }
 
     doc.open();
     doc.write(`
@@ -36,22 +48,25 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
           <title>Кассовый чек #${transaction.id}</title>
           <meta charset="utf-8" />
           <style>
-            @page { size: 80mm auto; margin: 0; }
-            body { 
-              font-family: 'Courier New', Courier, monospace; 
-              width: 72mm; 
-              margin: 0 auto; 
-              padding: 6mm 2mm; 
-              color: #000; 
-              font-size: 11px; 
-              line-height: 1.3;
+            @page { margin: 8mm; }
+            body {
+              font-family: 'Courier New', Courier, monospace;
+              width: 74mm;
+              margin: 0 auto;
+              padding: 4mm 2mm;
+              color: #000;
+              font-size: 11px;
+              line-height: 1.35;
             }
             .center { text-align: center; }
             .bold { font-weight: bold; }
             .divider { border-top: 1px dashed #000; margin: 6px 0; }
-            .row { display: flex; justify-content: space-between; margin: 2px 0; }
+            .row { display: flex; justify-content: space-between; gap: 6px; margin: 2px 0; }
             .total-row { display: flex; justify-content: space-between; font-size: 14px; font-weight: bold; margin: 6px 0; }
-            .barcode { font-family: 'Libre Barcode 39', monospace; font-size: 28px; text-align: center; letter-spacing: 4px; margin: 8px 0 2px; }
+            .barcode-bars { display: flex; justify-content: center; gap: 2px; height: 26px; margin: 6px 0 4px; }
+            .b1 { width: 2px; background: #000; }
+            .b2 { width: 4px; background: #000; }
+            .b3 { width: 1px; background: #000; }
           </style>
         </head>
         <body>
@@ -59,28 +74,28 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
           <div class="center bold" style="font-size: 11px;">УСК «ВОЛНА» • БАССЕЙН ПОЛЕСГУ</div>
           <div class="center" style="font-size: 10px;">225710, г. Пинск, ул. Иркутско-Пинской дивизии, 46</div>
           <div class="center" style="font-size: 10px;">УНП: 290473286 | КАССА №1</div>
-          
+
           <div class="divider"></div>
-          
+
           <div class="center bold">КАССОВЫЙ ЧЕК / ТАЛОН ВХОДА</div>
           <div class="center">Чек №${transaction.id}</div>
-          <div class="row"><span>Дата/Время:</span><span>${transaction.dateTime}</span></div>
+          <div class="row"><span>Дата/Время:</span><span>${formattedDate}</span></div>
           <div class="row"><span>Кассир:</span><span>Администратор</span></div>
           <div class="row"><span>Клиент:</span><span>${transaction.clientName}</span></div>
-          
+
           <div class="divider"></div>
-          
+
           <div class="row bold">
             <span>УСЛУГА</span>
             <span>ИТОГО</span>
           </div>
           <div class="row">
-            <span>${transaction.serviceItem}</span>
-            <span>${(transaction.amount || 0).toFixed(2)} руб.</span>
+            <span>${transaction.serviceItem}${qtyText}</span>
+            <span style="white-space:nowrap;">${(transaction.amount || 0).toFixed(2)} руб.</span>
           </div>
-          
+
           <div class="divider"></div>
-          
+
           <div class="total-row">
             <span>ИТОГО К ОПЛАТЕ:</span>
             <span>${(transaction.amount || 0).toFixed(2)} руб.</span>
@@ -93,13 +108,18 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
             <span>Статус:</span>
             <span>ОПЛАЧЕНО (Успешно)</span>
           </div>
-          
+
           <div class="divider"></div>
-          
+
           <div class="center bold" style="font-size: 10px; margin-top: 6px;">ШТРИХКОД ДЛЯ ТУРНИКЕТА:</div>
-          <div class="barcode">||| | |||| | ||| || |||</div>
+          <div class="barcode-bars">
+            <span class="b2"></span><span class="b1"></span><span class="b3"></span><span class="b2"></span>
+            <span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b1"></span>
+            <span class="b2"></span><span class="b3"></span><span class="b2"></span><span class="b1"></span>
+            <span class="b2"></span><span class="b1"></span><span class="b3"></span><span class="b2"></span>
+          </div>
           <div class="center" style="font-size: 9px;">*POLESSU-${transaction.id}-PASS*</div>
-          
+
           <div class="divider"></div>
           <div class="center" style="font-size: 10px; margin-top: 4px;">Спасибо за визит! Приятного плавания!</div>
         </body>
@@ -107,17 +127,27 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
     `);
     doc.close();
 
+    const win = iframe.contentWindow;
+    if (!win) return;
+
+    const cleanup = () => {
+      if (iframe.parentNode) {
+        iframe.parentNode.removeChild(iframe);
+      }
+    };
+
+    win.onafterprint = cleanup;
+    setTimeout(cleanup, 120000);
+
     setTimeout(() => {
-      iframe.contentWindow?.focus();
-      iframe.contentWindow?.print();
-      setTimeout(() => document.body.removeChild(iframe), 1000);
-    }, 150);
+      win.focus();
+      win.print();
+    }, 250);
   };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-150 overflow-y-auto">
       <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-sm overflow-hidden animate-in zoom-in-95 duration-150 select-none">
-        
         <div className="p-4 bg-slate-900 text-white flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Waves className="w-5 h-5 text-sky-400" />
@@ -132,7 +162,6 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
         </div>
 
         <div className="p-5 bg-slate-50 border-b border-dashed border-slate-300 font-mono text-xs text-slate-700 space-y-3">
-          
           <div className="text-center pb-2 border-b border-dashed border-slate-300">
             <h4 className="font-extrabold text-slate-900 text-sm uppercase">Бассейн ПолесГУ</h4>
             <p className="text-[10px] text-slate-500 mt-0.5">УСК «Волна» • г. Пинск, УНП 290473286</p>
@@ -149,7 +178,7 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
             </div>
             <div className="flex justify-between">
               <span className="text-slate-400">Дата:</span>
-              <span>{transaction.dateTime}</span>
+              <span>{formattedDate}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-slate-400">Клиент:</span>
@@ -163,7 +192,10 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
 
           <div className="pt-2 border-t border-dashed border-slate-300">
             <div className="flex justify-between text-xs font-bold text-slate-800 gap-2">
-              <span>{transaction.serviceItem}</span>
+              <span>
+                {transaction.serviceItem}
+                {qtyText}
+              </span>
               <span className="shrink-0">{(transaction.amount || 0).toFixed(2)} BYN</span>
             </div>
           </div>
@@ -182,7 +214,6 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
             </div>
             <p className="text-[9px] text-slate-400 mt-1">POLESSU-{transaction.id}-AUTH</p>
           </div>
-
         </div>
 
         <div className="p-4 bg-white flex items-center gap-2.5">
@@ -200,7 +231,6 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
             <span>Печать чека</span>
           </button>
         </div>
-
       </div>
     </div>
   );

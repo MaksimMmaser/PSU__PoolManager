@@ -28,7 +28,7 @@ import {
   Trash2,
   Scale,
   Wallet,
-  Landmark,
+  Calculator,
 } from 'lucide-react';
 import { useTransactions } from '../context/TransactionContext';
 import { useToast } from '../context/ToastContext';
@@ -36,6 +36,7 @@ import { API_BASE } from '../config';
 import { AddClientModal } from './AddClientModal';
 import { ReportsModal } from './ReportsModal';
 import { AddExpenseModal } from './AddExpenseModal';
+import { ExpenseCalculator } from './ExpenseCalculator';
 
 interface IncomeItem {
   name: string;
@@ -58,10 +59,8 @@ interface DailyItem {
 interface FinancialDynamicItem {
   day: string;
   revenue: number;
-  funding: number;
   expenses: number;
-  operatingBalance: number;
-  finalBalance: number;
+  balance: number;
 }
 
 interface ExpenseItem {
@@ -76,28 +75,14 @@ interface ExpenseItem {
   expenseDate: string;
 }
 
-interface BudgetFundingItem {
-  id: number;
-  title: string;
-  source: string;
-  amount: number;
-  purpose?: string;
-  fundingDate: string;
-}
-
 interface DashboardSummary {
   totalRevenue: number;
   weeklyRevenue: number;
   totalExpenses: number;
   weeklyExpenses: number;
-  totalBudgetFunding: number;
-  weeklyBudgetFunding: number;
-  operatingBalance: number;
-  finalBalance: number;
   netBalance: number;
   incomeStructure: IncomeItem[];
   expenseStructure: IncomeItem[];
-  budgetFundings: BudgetFundingItem[];
   totalMembers: number;
   memberCategories: MemberItem[];
   dailyRevenue: DailyItem[];
@@ -136,7 +121,7 @@ export const DashboardMetrics: React.FC = () => {
   const [expenses, setExpenses] = useState<ExpenseItem[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const [financeTab, setFinanceTab] = useState<'balance' | 'expenses'>('balance');
+  const [financeTab, setFinanceTab] = useState<'balance' | 'expenses' | 'calculator'>('balance');
   const [expenseCategoryFilter, setExpenseCategoryFilter] = useState<string>('Все');
 
   const [isAddClientModalOpen, setIsAddClientModalOpen] = useState(false);
@@ -201,12 +186,8 @@ export const DashboardMetrics: React.FC = () => {
   const totalRev = summary?.totalRevenue ?? 0;
   const weeklyRev = summary?.weeklyRevenue ?? 0;
   const totalExp = summary?.totalExpenses ?? 0;
-  const totalFunding = summary?.totalBudgetFunding ?? 0;
-  const operatingBal = summary?.operatingBalance ?? totalRev - totalExp;
-  const finalBal = summary?.finalBalance ?? totalRev + totalFunding - totalExp;
-
-  const isOpProfit = operatingBal >= 0;
-  const isFinalProfit = finalBal >= 0;
+  const netBal = summary?.netBalance ?? totalRev - totalExp;
+  const isProfit = netBal >= 0;
 
   const totalMemb = summary?.totalMembers ?? 0;
   const incomeList = summary?.incomeStructure?.length
@@ -215,7 +196,6 @@ export const DashboardMetrics: React.FC = () => {
   const expenseList = summary?.expenseStructure?.length
     ? summary.expenseStructure
     : [{ name: 'Нет расходов', value: 100, amount: 0 }];
-  const fundingList = summary?.budgetFundings ?? [];
   const memberList = summary?.memberCategories?.length
     ? summary.memberCategories
     : [{ name: 'External', value: 100, count: 0 }];
@@ -498,14 +478,14 @@ export const DashboardMetrics: React.FC = () => {
           </div>
         </div>
 
-        {/* НИЖНИЙ БЛОК ПОД ВЫРУЧКОЙ: Финансовый баланс за месяц и Траты */}
+        {/* НИЖНИЙ БЛОК ПОД ВЫРУЧКОЙ: Баланс | Траты ПолесГУ | Калькулятор трат */}
         <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
           <div className="p-4 sm:p-5 border-b border-slate-100 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
-              <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl text-xs font-semibold">
+              <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl text-xs font-semibold overflow-x-auto max-w-full">
                 <button
                   onClick={() => setFinanceTab('balance')}
-                  className={`px-3.5 py-2 rounded-lg transition-all cursor-pointer flex items-center gap-2 active:scale-95 ${
+                  className={`px-3.5 py-2 rounded-lg transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap active:scale-95 ${
                     financeTab === 'balance'
                       ? 'bg-white text-slate-800 shadow-xs font-bold'
                       : 'text-slate-500 hover:text-slate-900'
@@ -517,217 +497,184 @@ export const DashboardMetrics: React.FC = () => {
 
                 <button
                   onClick={() => setFinanceTab('expenses')}
-                  className={`px-3.5 py-2 rounded-lg transition-all cursor-pointer flex items-center gap-2 active:scale-95 ${
+                  className={`px-3.5 py-2 rounded-lg transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap active:scale-95 ${
                     financeTab === 'expenses'
                       ? 'bg-white text-slate-800 shadow-xs font-bold'
                       : 'text-slate-500 hover:text-slate-900'
                   }`}
                 >
                   <Wallet className="w-3.5 h-3.5 text-rose-600" />
-                  <span>Траты бассейна ПолесГУ ({expenses.length})</span>
+                  <span>Траты университета ПолесГУ ({expenses.length})</span>
+                </button>
+
+                <button
+                  onClick={() => setFinanceTab('calculator')}
+                  className={`px-3.5 py-2 rounded-lg transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap active:scale-95 ${
+                    financeTab === 'calculator'
+                      ? 'bg-white text-slate-800 shadow-xs font-bold'
+                      : 'text-slate-500 hover:text-slate-900'
+                  }`}
+                >
+                  <Calculator className="w-3.5 h-3.5 text-amber-600" />
+                  <span>Калькулятор трат</span>
                 </button>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-2 text-xs">
               <div className="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                <span className="text-slate-500 mr-1">Расходы:</span>
+                <span className="text-slate-500 mr-1">Расходы ПолесГУ:</span>
                 <strong className="text-rose-600">{formatBYN(totalExp)} BYN</strong>
               </div>
 
               <div
-                className={`px-3 py-1.5 rounded-xl border font-bold flex items-center gap-1 ${
-                  isOpProfit
+                className={`px-3.5 py-1.5 rounded-xl border font-bold flex items-center gap-1.5 ${
+                  isProfit
                     ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
                     : 'bg-rose-50 border-rose-200 text-rose-700'
                 }`}
               >
-                {isOpProfit ? <TrendingUp className="w-3.5 h-3.5" /> : <TrendingDown className="w-3.5 h-3.5" />}
+                {isProfit ? <TrendingUp className="w-4 h-4" /> : <TrendingDown className="w-4 h-4" />}
                 <span>
-                  До дотаций: {isOpProfit ? '+' : ''}
-                  {formatBYN(operatingBal)} BYN
-                </span>
-              </div>
-
-              <div className="px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 font-bold flex items-center gap-1">
-                <Landmark className="w-3.5 h-3.5" />
-                <span>Бюджет / ПолесГУ: +{formatBYN(totalFunding)} BYN</span>
-              </div>
-
-              <div
-                className={`px-3 py-1.5 rounded-xl border font-bold flex items-center gap-1 ${
-                  isFinalProfit
-                    ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
-                    : 'bg-rose-50 border-rose-200 text-rose-700'
-                }`}
-              >
-                <span>
-                  Итог: {isFinalProfit ? '+' : ''}
-                  {formatBYN(finalBal)} BYN
+                  {isProfit ? 'В плюсе (Профицит): +' : 'В минусе (Дефицит): '}
+                  {formatBYN(netBal)} BYN
                 </span>
               </div>
             </div>
           </div>
 
           {financeTab === 'balance' ? (
-            <div className="p-4 sm:p-5 space-y-5">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                <div className="lg:col-span-8 min-w-0 flex flex-col justify-between">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                    <div>
-                      <h4 className="text-sm sm:text-base font-bold text-slate-800">
-                        Выручка, финансирование и расходы за месяц (по 4 неделям)
-                      </h4>
-                      <p className="text-[11px] sm:text-xs text-slate-500">
-                        Столбцы — выручка кассы, дотации и траты (BYN); оранжевая линия — операционный минус до дотаций; зелёная — итог с бюджетом
-                      </p>
-                    </div>
+            <div className="p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div className="lg:col-span-8 min-w-0 flex flex-col justify-between">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                  <div>
+                    <h4 className="text-sm sm:text-base font-bold text-slate-800">
+                      Выручка кассы и расходы ПолесГУ за месяц (по 4 неделям)
+                    </h4>
+                    <p className="text-[11px] sm:text-xs text-slate-500">
+                      Столбцы — поступления кассы и траты университета (BYN); линия — итоговый баланс (+/-)
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => setIsAddExpenseModalOpen(true)}
+                    className="self-start sm:self-auto px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-200 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>Добавить расход</span>
+                  </button>
+                </div>
+
+                <div className="h-64 sm:h-72 w-full min-w-0 bg-slate-50/60 border border-slate-100 rounded-2xl p-2 sm:p-3">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <ComposedChart data={dynamicsList} margin={{ top: 10, right: 12, left: 0, bottom: 0 }}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+                      <XAxis dataKey="day" tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
+                      <YAxis tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} width={58} />
+                      <ReferenceLine y={0} stroke="#64748b" strokeDasharray="4 4" />
+                      <Tooltip
+                        formatter={(value: any, name: any) => [
+                          `${Number(value).toLocaleString('ru-RU', {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2,
+                          })} BYN`,
+                          name,
+                        ]}
+                        contentStyle={{
+                          borderRadius: '12px',
+                          fontSize: '12px',
+                          border: '1px solid #e2e8f0',
+                          boxShadow: '0 4px 12px rgba(0,0,0,0.06)',
+                        }}
+                      />
+                      <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '8px' }} />
+                      <Bar dataKey="revenue" name="Выручка кассы" fill="#0284c7" radius={[4, 4, 0, 0]} barSize={22} />
+                      <Bar dataKey="expenses" name="Расходы ПолесГУ" fill="#f43f5e" radius={[4, 4, 0, 0]} barSize={22} />
+                      <Line
+                        type="monotone"
+                        dataKey="balance"
+                        name="Баланс (+/-)"
+                        stroke="#f59e0b"
+                        strokeWidth={2.5}
+                        dot={{ r: 4, fill: '#f59e0b', strokeWidth: 2, stroke: '#fff' }}
+                        activeDot={{ r: 6 }}
+                      />
+                    </ComposedChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+
+              <div className="lg:col-span-4 min-w-0 bg-slate-50/70 rounded-2xl border border-slate-200/70 p-4 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-slate-500">Расходы ПолесГУ за месяц</span>
                     <button
-                      onClick={() => setIsAddExpenseModalOpen(true)}
-                      className="self-start sm:self-auto px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-600 hover:text-white border border-rose-200 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+                      onClick={() => setFinanceTab('expenses')}
+                      className="text-[11px] font-semibold text-sky-600 hover:text-sky-700 cursor-pointer"
                     >
-                      <Plus className="w-3.5 h-3.5" />
-                      <span>Добавить расход</span>
+                      Все статьи →
                     </button>
                   </div>
 
-                  <div className="h-64 sm:h-72 w-full min-w-0 bg-slate-50/60 border border-slate-100 rounded-2xl p-2 sm:p-3">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <ComposedChart data={dynamicsList} margin={{ top: 10, right: 12, left: 0, bottom: 0 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-                        <XAxis dataKey="day" tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
-                        <YAxis tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} width={58} />
-                        <ReferenceLine y={0} stroke="#64748b" strokeDasharray="4 4" />
-                        <Tooltip
-                          formatter={(value: any, name: any) => [
-                            `${Number(value).toLocaleString('ru-RU', {
-                              minimumFractionDigits: 2,
-                              maximumFractionDigits: 2,
-                            })} BYN`,
-                            name,
-                          ]}
-                          contentStyle={{
-                            borderRadius: '12px',
-                            fontSize: '12px',
-                            border: '1px solid #e2e8f0',
-                            boxShadow: '0 4px 12px rgba(0,0,0,0.06)',
-                          }}
-                        />
-                        <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '8px' }} />
-                        <Bar dataKey="revenue" name="Выручка кассы" fill="#0284c7" radius={[4, 4, 0, 0]} barSize={18} />
-                        <Bar dataKey="funding" name="Финансирование ПолесГУ/бюджета" fill="#6366f1" radius={[4, 4, 0, 0]} barSize={18} />
-                        <Bar dataKey="expenses" name="Расходы" fill="#f43f5e" radius={[4, 4, 0, 0]} barSize={18} />
-                        <Line
-                          type="monotone"
-                          dataKey="operatingBalance"
-                          name="Операционный баланс (до дотаций)"
-                          stroke="#f59e0b"
-                          strokeWidth={2}
-                          strokeDasharray="4 2"
-                          dot={{ r: 3.5, fill: '#f59e0b' }}
-                        />
-                        <Line
-                          type="monotone"
-                          dataKey="finalBalance"
-                          name="Итоговый баланс (с дотациями)"
-                          stroke="#10b981"
-                          strokeWidth={2.5}
-                          dot={{ r: 4, fill: '#10b981', strokeWidth: 2, stroke: '#fff' }}
-                        />
-                      </ComposedChart>
-                    </ResponsiveContainer>
+                  <div className="mt-1">
+                    <span className="text-2xl font-extrabold text-slate-800">{formatBYN(totalExp)} BYN</span>
                   </div>
-                </div>
 
-                <div className="lg:col-span-4 min-w-0 bg-slate-50/70 rounded-2xl border border-slate-200/70 p-4 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-semibold text-slate-500">Расходы за месяц</span>
-                      <button
-                        onClick={() => setFinanceTab('expenses')}
-                        className="text-[11px] font-semibold text-sky-600 hover:text-sky-700 cursor-pointer"
-                      >
-                        Все статьи →
-                      </button>
-                    </div>
+                  <div className="flex items-center justify-center my-3">
+                    <PieChart width={116} height={116}>
+                      <Pie data={expenseList} cx={53} cy={53} innerRadius={30} outerRadius={52} dataKey="value" stroke="none">
+                        {expenseList.map((_, idx) => (
+                          <Cell key={`exp-${idx}`} fill={EXPENSE_COLORS[idx % EXPENSE_COLORS.length]} />
+                        ))}
+                      </Pie>
+                    </PieChart>
+                  </div>
 
-                    <div className="mt-1">
-                      <span className="text-2xl font-extrabold text-slate-800">{formatBYN(totalExp)} BYN</span>
-                    </div>
-
-                    <div className="flex items-center justify-center my-3">
-                      <PieChart width={116} height={116}>
-                        <Pie data={expenseList} cx={53} cy={53} innerRadius={30} outerRadius={52} dataKey="value" stroke="none">
-                          {expenseList.map((_, idx) => (
-                            <Cell key={`exp-${idx}`} fill={EXPENSE_COLORS[idx % EXPENSE_COLORS.length]} />
-                          ))}
-                        </Pie>
-                      </PieChart>
-                    </div>
-
-                    <div className="space-y-2.5 text-xs">
-                      {expenseList.map((item, idx) => (
-                        <div key={`${item.name}-${idx}`}>
-                          <div className="flex items-center justify-between gap-2 mb-1">
-                            <div className="flex items-center gap-2 truncate">
-                              <span
-                                className="w-2.5 h-2.5 rounded-full shrink-0"
-                                style={{ backgroundColor: EXPENSE_COLORS[idx % EXPENSE_COLORS.length] }}
-                              />
-                              <span className="text-slate-700 font-medium truncate text-[11px]">{item.name}</span>
-                            </div>
-                            <span className="font-bold text-slate-800 shrink-0 text-[11px]">
-                              {formatBYN(item.amount)} BYN ({item.value}%)
-                            </span>
-                          </div>
-                          <div className="w-full bg-slate-200/80 rounded-full h-1.5 overflow-hidden">
-                            <div
-                              className="h-1.5 rounded-full transition-all duration-500"
-                              style={{
-                                width: `${Math.max(item.value, 5)}%`,
-                                backgroundColor: EXPENSE_COLORS[idx % EXPENSE_COLORS.length],
-                              }}
+                  <div className="space-y-2.5 text-xs">
+                    {expenseList.map((item, idx) => (
+                      <div key={`${item.name}-${idx}`}>
+                        <div className="flex items-center justify-between gap-2 mb-1">
+                          <div className="flex items-center gap-2 truncate">
+                            <span
+                              className="w-2.5 h-2.5 rounded-full shrink-0"
+                              style={{ backgroundColor: EXPENSE_COLORS[idx % EXPENSE_COLORS.length] }}
                             />
+                            <span className="text-slate-700 font-medium truncate text-[11px]">{item.name}</span>
                           </div>
+                          <span className="font-bold text-slate-800 shrink-0 text-[11px]">
+                            {formatBYN(item.amount)} BYN ({item.value}%)
+                          </span>
                         </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-indigo-50/60 border border-indigo-200/80 rounded-2xl p-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                  <div className="flex items-center gap-2">
-                    <Landmark className="w-4 h-4 text-indigo-600 shrink-0" />
-                    <h4 className="text-xs sm:text-sm font-bold text-slate-800">
-                      Финансирование от университета и бюджета (покрытие операционного дефицита {formatBYN(operatingBal)} BYN)
-                    </h4>
-                  </div>
-                  <span className="text-xs font-extrabold text-indigo-700">
-                    Итого дотаций за месяц: +{formatBYN(totalFunding)} BYN
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                  {fundingList.map((f) => (
-                    <div key={f.id} className="bg-white border border-indigo-100 rounded-xl p-3 flex flex-col justify-between gap-1.5">
-                      <div className="flex items-start justify-between gap-2">
-                        <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">
-                          {f.source}
-                        </span>
-                        <span className="text-xs font-extrabold text-indigo-700 shrink-0">
-                          +{formatBYN(f.amount)} BYN
-                        </span>
+                        <div className="w-full bg-slate-200/80 rounded-full h-1.5 overflow-hidden">
+                          <div
+                            className="h-1.5 rounded-full transition-all duration-500"
+                            style={{
+                              width: `${Math.max(item.value, 5)}%`,
+                              backgroundColor: EXPENSE_COLORS[idx % EXPENSE_COLORS.length],
+                            }}
+                          />
+                        </div>
                       </div>
-                      <p className="text-xs font-semibold text-slate-800 leading-snug">{f.title}</p>
-                      {f.purpose && <p className="text-[10px] text-slate-500 leading-snug">{f.purpose}</p>}
-                    </div>
-                  ))}
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-slate-200/80 space-y-1">
+                  <div className={`flex items-center justify-between text-xs font-bold ${isProfit ? 'text-emerald-700' : 'text-rose-700'}`}>
+                    <span>Итоговый баланс:</span>
+                    <span>
+                      {isProfit ? '+' : ''}
+                      {formatBYN(netBal)} BYN
+                    </span>
+                  </div>
+                  {!isProfit && (
+                    <p className="text-[10px] text-slate-500 leading-snug">
+                      Убыток от содержания чаши и учебных пар покрывается из сметы расходов УО «ПолесГУ».
+                    </p>
+                  )}
                 </div>
               </div>
             </div>
-          ) : (
+          ) : financeTab === 'expenses' ? (
             <div className="p-4 sm:p-5 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl text-[11px] font-semibold overflow-x-auto max-w-full">
@@ -851,6 +798,11 @@ export const DashboardMetrics: React.FC = () => {
                 </table>
               </div>
             </div>
+          ) : (
+            <ExpenseCalculator
+              totalRevenue={totalRev}
+              onApplied={fetchAllFinanceData}
+            />
           )}
         </div>
       </div>
