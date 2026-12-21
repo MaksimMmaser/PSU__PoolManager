@@ -9,6 +9,7 @@ interface ServiceItem {
   title: string;
   price: number;
   visitsLimit: number;
+  isAvailable?: boolean;
 }
 
 interface ClientItem {
@@ -41,9 +42,11 @@ export const NewTransactionModal: React.FC = () => {
         .then(res => res.json())
         .then((data: ServiceItem[]) => {
           setServices(data);
-          if (data && data.length > 0) {
-            setServiceItem(data[0].title);
-            setAmount(data[0].price);
+          const available = data.filter(s => s.isAvailable !== false);
+          const first = available[0] || data[0];
+          if (first) {
+            setServiceItem(first.title);
+            setAmount(first.price);
           }
         })
         .catch(err => console.error('Ошибка загрузки тарифов:', err));
@@ -103,7 +106,7 @@ export const NewTransactionModal: React.FC = () => {
               fullName: finalClientName,
               category: 'External',
               visitsLeft: visitsToAdd,
-              phone: '+373 '
+              phone: '+375 '
             })
           });
         }
@@ -154,7 +157,7 @@ export const NewTransactionModal: React.FC = () => {
                 ? `Продление абонемента: ${preselectedClient}` 
                 : 'Новая транзакция'}
             </h3>
-            <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">Оформление оплаты и пополнение визитов</p>
+            <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">Оформление оплаты и пополнение визитов ПолесГУ</p>
           </div>
           <button 
             onClick={closeModal}
@@ -207,7 +210,7 @@ export const NewTransactionModal: React.FC = () => {
               >
                 {clients.map((c) => (
                   <option key={c.id} value={c.fullName}>
-                    {c.fullName} ({c.category === 'Students PGU' ? 'Студент' : c.category === 'Staff PGU' ? 'Сотрудник' : 'Внешний'})
+                    {c.fullName} ({c.category === 'Students PGU' ? 'Студент ПолесГУ' : c.category === 'Staff PGU' ? 'Сотрудник ПолесГУ' : 'Внешний'})
                   </option>
                 ))}
               </select>
@@ -222,8 +225,9 @@ export const NewTransactionModal: React.FC = () => {
               className="w-full px-3.5 py-2.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 text-sm sm:text-xs focus:outline-none focus:border-sky-500 focus:bg-white transition cursor-pointer font-semibold"
             >
               {services.map((s) => (
-                <option key={s.id} value={s.title}>
+                <option key={s.id} value={s.title} disabled={s.isAvailable === false}>
                   {s.title} — {s.price.toFixed(2)} BYN (+{s.visitsLimit} визитов)
+                  {s.isAvailable === false ? ' [Плановый ремонт]' : ''}
                 </option>
               ))}
             </select>

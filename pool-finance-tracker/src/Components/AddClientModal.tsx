@@ -9,6 +9,7 @@ interface ServiceItem {
   title: string;
   price: number;
   visitsLimit: number;
+  isAvailable?: boolean;
 }
 
 interface AddClientModalProps {
@@ -27,7 +28,7 @@ export const AddClientModal: React.FC<AddClientModalProps> = ({
 
   const [fullName, setFullName] = useState('');
   const [category, setCategory] = useState('Students PGU');
-  const [phone, setPhone] = useState('+373 ');
+  const [phone, setPhone] = useState('+375 ');
   const [loading, setLoading] = useState(false);
 
   const [services, setServices] = useState<ServiceItem[]>([]);
@@ -42,11 +43,14 @@ export const AddClientModal: React.FC<AddClientModalProps> = ({
         .then(res => res.json())
         .then((data: ServiceItem[]) => {
           setServices(data);
-          const sub8 = data.find(s => s.visitsLimit === 8);
+          const availableServices = data.filter(s => s.isAvailable !== false);
+          const sub8 = availableServices.find(s => s.visitsLimit === 8);
           if (sub8) {
             setSelectedServiceId(sub8.id);
-          } else if (data.length > 0) {
-            setSelectedServiceId(data[0].id);
+          } else if (availableServices.length > 0) {
+            setSelectedServiceId(availableServices[0].id);
+          } else {
+            setSelectedServiceId('none');
           }
         })
         .catch(err => console.error('Ошибка загрузки тарифов:', err));
@@ -72,9 +76,9 @@ export const AddClientModal: React.FC<AddClientModalProps> = ({
           'Bypass-Tunnel-Reminder': 'true'
         },
         body: JSON.stringify({
-          fullName,
+          fullName: fullName.trim(),
           category,
-          phone,
+          phone: phone.trim(),
           visitsLeft: initialVisits,
         }),
       });
@@ -91,7 +95,7 @@ export const AddClientModal: React.FC<AddClientModalProps> = ({
 
         showToast(`Клиент ${fullName.trim()} успешно зарегистрирован!`, 'success');
         setFullName('');
-        setPhone('+373 ');
+        setPhone('+375 ');
         onClose();
         if (onClientCreated) {
           onClientCreated();
@@ -114,7 +118,7 @@ export const AddClientModal: React.FC<AddClientModalProps> = ({
         <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between shrink-0">
           <div>
             <h3 className="font-bold text-slate-800 text-base sm:text-lg">Новый посетитель</h3>
-            <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">Регистрация клиента и оформление абонемента</p>
+            <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">Регистрация клиента и оформление абонемента ПолесГУ</p>
           </div>
           <button 
             onClick={onClose}
@@ -145,7 +149,7 @@ export const AddClientModal: React.FC<AddClientModalProps> = ({
                 onChange={(e) => setCategory(e.target.value)}
                 className="w-full px-3.5 py-2.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 text-sm sm:text-xs focus:outline-none focus:border-sky-500 focus:bg-white transition cursor-pointer"
               >
-                <option value="Students PGU">Студенты ПГУ</option>
+                <option value="Students PGU">Студенты ПолесГУ</option>
                 <option value="Staff PGU">Преподаватели / Сотрудники</option>
                 <option value="External">Внешние посетители</option>
               </select>
@@ -155,7 +159,7 @@ export const AddClientModal: React.FC<AddClientModalProps> = ({
               <label className="block font-semibold text-slate-700 mb-1.5">Телефон</label>
               <input
                 type="text"
-                placeholder="+373 777 12345"
+                placeholder="+375 29 123-45-67"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 className="w-full px-3.5 py-2.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 text-sm sm:text-xs focus:outline-none focus:border-sky-500 focus:bg-white transition"
@@ -178,8 +182,9 @@ export const AddClientModal: React.FC<AddClientModalProps> = ({
                 className="w-full px-3 py-2 bg-white border border-sky-300 rounded-xl text-slate-800 text-xs font-semibold focus:outline-none focus:border-sky-500 transition cursor-pointer"
               >
                 {services.map((s) => (
-                  <option key={s.id} value={s.id}>
+                  <option key={s.id} value={s.id} disabled={s.isAvailable === false}>
                     {s.title} — {s.price.toFixed(2)} BYN ({s.visitsLimit} визитов)
+                    {s.isAvailable === false ? ' [Плановый ремонт]' : ''}
                   </option>
                 ))}
                 <option value="none">Без абонемента (0.00 BYN / 0 занятий)</option>

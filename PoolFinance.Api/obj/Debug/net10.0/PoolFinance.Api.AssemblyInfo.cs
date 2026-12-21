@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PoolFinance.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f08c9cf4d9ef9541aaeac802f7d1f87d77c3a0a9")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f8f0994b90b857bc04ae55884d7a59b99f51bc62")]
 [assembly: System.Reflection.AssemblyProductAttribute("PoolFinance.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PoolFinance.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

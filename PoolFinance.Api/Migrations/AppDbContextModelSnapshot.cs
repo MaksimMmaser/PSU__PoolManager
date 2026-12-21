@@ -59,17 +59,163 @@ namespace PoolFinance.Api.Migrations
                         {
                             Id = 1,
                             Category = "Students PGU",
-                            CreatedAt = new DateTime(2026, 10, 15, 10, 0, 0, 0, DateTimeKind.Utc),
-                            FullName = "Ivan Ivanov",
-                            VisitsLeft = 8
+                            CreatedAt = new DateTime(2026, 12, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Максим Савчук",
+                            Phone = "+375 29 612-34-11",
+                            VisitsLeft = 7
                         },
                         new
                         {
                             Id = 2,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Дарья Лебедева",
+                            Phone = "+375 33 345-78-22",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Илья Кравчук",
+                            Phone = "+375 29 721-90-45",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Анастасия Ковалёва",
+                            Phone = "+375 44 512-18-90",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Владислав Мороз",
+                            Phone = "+375 29 884-12-03",
+                            VisitsLeft = 8
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Екатерина Новик",
+                            Phone = "+375 33 601-44-19",
+                            VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Никита Волков",
+                            Phone = "+375 29 550-29-87",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Category = "Students PGU",
+                            CreatedAt = new DateTime(2026, 12, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Полина Соколова",
+                            Phone = "+375 44 772-65-30",
+                            VisitsLeft = 7
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 12, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Артём Громов",
+                            Phone = "+375 29 633-14-52",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 12, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Ольга Карпович",
+                            Phone = "+375 29 790-81-16",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 12, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Сергей Мельник",
+                            Phone = "+375 44 318-27-64",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Category = "Staff PGU",
+                            CreatedAt = new DateTime(2026, 12, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Елена Жук",
+                            Phone = "+375 33 412-55-08",
+                            VisitsLeft = 3
+                        },
+                        new
+                        {
+                            Id = 13,
                             Category = "External",
-                            CreatedAt = new DateTime(2026, 10, 15, 10, 0, 0, 0, DateTimeKind.Utc),
-                            FullName = "Alex Petrov",
-                            VisitsLeft = 1
+                            CreatedAt = new DateTime(2026, 12, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Дмитрий Богданович",
+                            Phone = "+375 29 645-93-21",
+                            VisitsLeft = 2
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Татьяна Литвинчук",
+                            Phone = "+375 44 820-11-47",
+                            VisitsLeft = 5
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Матвей Ярошевич",
+                            Phone = "+375 29 508-76-33",
+                            VisitsLeft = 7
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "София Гриневич",
+                            Phone = "+375 33 915-02-84",
+                            VisitsLeft = 6
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Кирилл Демьянюк",
+                            Phone = "+375 29 734-61-09",
+                            VisitsLeft = 4
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Category = "External",
+                            CreatedAt = new DateTime(2026, 12, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Вероника Пашкевич",
+                            Phone = "+375 44 629-48-15",
+                            VisitsLeft = 3
                         });
                 });
 
@@ -89,6 +235,9 @@ namespace PoolFinance.Api.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("Instructor")
+                        .HasColumnType("text");
+
                     b.Property<int>("LaneNumber")
                         .HasColumnType("integer");
 
@@ -97,6 +246,10 @@ namespace PoolFinance.Api.Migrations
 
                     b.Property<int>("Occupancy")
                         .HasColumnType("integer");
+
+                    b.Property<string>("PoolType")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<string>("TimeSlot")
                         .IsRequired()
@@ -113,167 +266,421 @@ namespace PoolFinance.Api.Migrations
                         new
                         {
                             Id = 1,
-                            Activity = "FreeSwim",
+                            Activity = "StudentSection",
                             DayOfWeek = "Monday",
+                            Instructor = "Мельникова О.В.",
                             LaneNumber = 1,
-                            MaxCapacity = 8,
-                            Occupancy = 4,
-                            TimeSlot = "08:00 - 09:00"
+                            MaxCapacity = 10,
+                            Occupancy = 5,
+                            PoolType = "BigPool",
+                            TimeSlot = "09:15 - 10:00",
+                            Trainer = "Максим Савчук, Дарья Лебедева, Илья Кравчук, Анастасия Ковалёва, Владислав Мороз"
                         },
                         new
                         {
                             Id = 2,
                             Activity = "FreeSwim",
                             DayOfWeek = "Monday",
-                            LaneNumber = 1,
+                            LaneNumber = 2,
                             MaxCapacity = 8,
-                            Occupancy = 6,
-                            TimeSlot = "09:00 - 10:00"
+                            Occupancy = 3,
+                            PoolType = "BigPool",
+                            TimeSlot = "09:15 - 10:00",
+                            Trainer = "Артём Громов, Ольга Карпович, Дмитрий Богданович"
                         },
                         new
                         {
                             Id = 3,
-                            Activity = "AquaAerobics",
+                            Activity = "FreeSwim",
                             DayOfWeek = "Monday",
-                            LaneNumber = 1,
-                            MaxCapacity = 12,
-                            Occupancy = 12,
-                            TimeSlot = "10:00 - 11:00",
-                            Trainer = "Елена Смирнова"
+                            LaneNumber = 3,
+                            MaxCapacity = 8,
+                            Occupancy = 2,
+                            PoolType = "BigPool",
+                            TimeSlot = "09:15 - 10:00",
+                            Trainer = "Сергей Мельник, Татьяна Литвинчук"
                         },
                         new
                         {
                             Id = 4,
-                            Activity = "SportsClub",
+                            Activity = "FreeSwim",
                             DayOfWeek = "Monday",
-                            LaneNumber = 1,
+                            LaneNumber = 4,
                             MaxCapacity = 8,
-                            Occupancy = 8,
-                            TimeSlot = "17:00 - 18:00",
-                            Trainer = "Дмитрий Волков"
+                            Occupancy = 3,
+                            PoolType = "BigPool",
+                            TimeSlot = "13:00 - 13:45",
+                            Trainer = "Екатерина Новик, Никита Волков, Елена Жук"
                         },
                         new
                         {
                             Id = 5,
-                            Activity = "FreeSwim",
+                            Activity = "KidsSwimming",
                             DayOfWeek = "Monday",
-                            LaneNumber = 2,
-                            MaxCapacity = 8,
+                            Instructor = "Скорина А.А.",
+                            LaneNumber = 5,
+                            MaxCapacity = 10,
                             Occupancy = 3,
-                            TimeSlot = "08:00 - 09:00"
+                            PoolType = "BigPool",
+                            TimeSlot = "15:30 - 16:15",
+                            Trainer = "Матвей Ярошевич, София Гриневич, Кирилл Демьянюк"
                         },
                         new
                         {
                             Id = 6,
                             Activity = "FreeSwim",
                             DayOfWeek = "Monday",
-                            LaneNumber = 2,
+                            LaneNumber = 6,
                             MaxCapacity = 8,
-                            Occupancy = 5,
-                            TimeSlot = "09:00 - 10:00"
+                            Occupancy = 3,
+                            PoolType = "BigPool",
+                            TimeSlot = "16:45 - 17:30",
+                            Trainer = "Полина Соколова, Вероника Пашкевич, Дмитрий Богданович"
                         },
                         new
                         {
                             Id = 7,
                             Activity = "FreeSwim",
                             DayOfWeek = "Monday",
-                            LaneNumber = 2,
+                            LaneNumber = 7,
                             MaxCapacity = 8,
-                            Occupancy = 7,
-                            TimeSlot = "10:00 - 11:00"
+                            Occupancy = 4,
+                            PoolType = "BigPool",
+                            TimeSlot = "18:00 - 18:45",
+                            Trainer = "Максим Савчук, Артём Громов, Татьяна Литвинчук, Сергей Мельник"
                         },
                         new
                         {
                             Id = 8,
                             Activity = "PrivateHire",
                             DayOfWeek = "Monday",
-                            LaneNumber = 2,
+                            Instructor = "Аренда: СДЮШОР г. Пинск",
+                            LaneNumber = 8,
                             MaxCapacity = 1,
                             Occupancy = 1,
-                            TimeSlot = "11:00 - 12:00",
-                            Trainer = "Аренда: ООО Газ"
+                            PoolType = "BigPool",
+                            TimeSlot = "18:00 - 18:45"
                         },
                         new
                         {
                             Id = 9,
-                            Activity = "SportsClub",
+                            Activity = "FreeSwim",
                             DayOfWeek = "Monday",
-                            LaneNumber = 2,
+                            LaneNumber = 9,
                             MaxCapacity = 8,
-                            Occupancy = 8,
-                            TimeSlot = "17:00 - 18:00",
-                            Trainer = "Дмитрий Волков"
+                            Occupancy = 2,
+                            PoolType = "BigPool",
+                            TimeSlot = "19:15 - 20:00",
+                            Trainer = "Дарья Лебедева, Владислав Мороз"
                         },
                         new
                         {
                             Id = 10,
-                            Activity = "FreeSwim",
+                            Activity = "StudentSection",
                             DayOfWeek = "Monday",
-                            LaneNumber = 3,
-                            MaxCapacity = 8,
-                            Occupancy = 2,
-                            TimeSlot = "08:00 - 09:00"
+                            Instructor = "Беленко В.Н.",
+                            LaneNumber = 10,
+                            MaxCapacity = 10,
+                            Occupancy = 5,
+                            PoolType = "BigPool",
+                            TimeSlot = "18:00 - 18:45",
+                            Trainer = "Илья Кравчук, Анастасия Ковалёва, Екатерина Новик, Никита Волков, Полина Соколова"
                         },
                         new
                         {
                             Id = 11,
-                            Activity = "FreeSwim",
-                            DayOfWeek = "Monday",
-                            LaneNumber = 3,
-                            MaxCapacity = 8,
-                            Occupancy = 4,
-                            TimeSlot = "10:00 - 11:00"
+                            Activity = "KidsSwimming",
+                            DayOfWeek = "Tuesday",
+                            Instructor = "Мельникова О.В.",
+                            LaneNumber = 1,
+                            MaxCapacity = 10,
+                            Occupancy = 3,
+                            PoolType = "BigPool",
+                            TimeSlot = "16:45 - 17:30",
+                            Trainer = "Матвей Ярошевич, София Гриневич, Кирилл Демьянюк"
                         },
                         new
                         {
                             Id = 12,
                             Activity = "FreeSwim",
-                            DayOfWeek = "Monday",
-                            LaneNumber = 3,
+                            DayOfWeek = "Tuesday",
+                            LaneNumber = 2,
                             MaxCapacity = 8,
-                            Occupancy = 5,
-                            TimeSlot = "11:00 - 12:00"
+                            Occupancy = 2,
+                            PoolType = "BigPool",
+                            TimeSlot = "09:15 - 10:00",
+                            Trainer = "Ольга Карпович, Елена Жук"
                         },
                         new
                         {
                             Id = 13,
                             Activity = "FreeSwim",
-                            DayOfWeek = "Monday",
-                            LaneNumber = 3,
+                            DayOfWeek = "Tuesday",
+                            LaneNumber = 5,
                             MaxCapacity = 8,
-                            Occupancy = 6,
-                            TimeSlot = "17:00 - 18:00"
+                            Occupancy = 3,
+                            PoolType = "BigPool",
+                            TimeSlot = "13:00 - 13:45",
+                            Trainer = "Максим Савчук, Сергей Мельник, Вероника Пашкевич"
                         },
                         new
                         {
                             Id = 14,
-                            Activity = "FreeSwim",
-                            DayOfWeek = "Monday",
-                            LaneNumber = 4,
-                            MaxCapacity = 8,
-                            Occupancy = 4,
-                            TimeSlot = "09:00 - 10:00"
+                            Activity = "KidsSwimming",
+                            DayOfWeek = "Tuesday",
+                            Instructor = "Мельникова О.В.",
+                            LaneNumber = 1,
+                            MaxCapacity = 10,
+                            Occupancy = 2,
+                            PoolType = "BigPool",
+                            TimeSlot = "18:00 - 18:45",
+                            Trainer = "Матвей Ярошевич, София Гриневич"
                         },
                         new
                         {
                             Id = 15,
-                            Activity = "PrivateHire",
-                            DayOfWeek = "Monday",
-                            LaneNumber = 4,
-                            MaxCapacity = 1,
-                            Occupancy = 1,
-                            TimeSlot = "10:00 - 11:00"
+                            Activity = "AdultsSwimming",
+                            DayOfWeek = "Tuesday",
+                            Instructor = "Мельникова О.В.",
+                            LaneNumber = 10,
+                            MaxCapacity = 8,
+                            Occupancy = 3,
+                            PoolType = "BigPool",
+                            TimeSlot = "19:15 - 20:00",
+                            Trainer = "Дмитрий Богданович, Татьяна Литвинчук, Артём Громов"
                         },
                         new
                         {
                             Id = 16,
-                            Activity = "AquaAerobics",
-                            DayOfWeek = "Monday",
+                            Activity = "FreeSwim",
+                            DayOfWeek = "Wednesday",
+                            LaneNumber = 3,
+                            MaxCapacity = 8,
+                            Occupancy = 2,
+                            PoolType = "BigPool",
+                            TimeSlot = "09:15 - 10:00",
+                            Trainer = "Дарья Лебедева, Никита Волков"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Activity = "StudentSection",
+                            DayOfWeek = "Wednesday",
+                            Instructor = "Скорина А.А.",
                             LaneNumber = 4,
-                            MaxCapacity = 12,
-                            Occupancy = 10,
-                            TimeSlot = "17:00 - 18:00",
-                            Trainer = "Елена Смирнова"
+                            MaxCapacity = 10,
+                            Occupancy = 4,
+                            PoolType = "BigPool",
+                            TimeSlot = "15:30 - 16:15",
+                            Trainer = "Максим Савчук, Илья Кравчук, Анастасия Ковалёва, Владислав Мороз"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Activity = "FreeSwim",
+                            DayOfWeek = "Wednesday",
+                            LaneNumber = 6,
+                            MaxCapacity = 8,
+                            Occupancy = 3,
+                            PoolType = "BigPool",
+                            TimeSlot = "18:00 - 18:45",
+                            Trainer = "Сергей Мельник, Ольга Карпович, Вероника Пашкевич"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Activity = "KidsSwimming",
+                            DayOfWeek = "Thursday",
+                            Instructor = "Мельникова О.В.",
+                            LaneNumber = 1,
+                            MaxCapacity = 10,
+                            Occupancy = 3,
+                            PoolType = "BigPool",
+                            TimeSlot = "16:45 - 17:30",
+                            Trainer = "Матвей Ярошевич, София Гриневич, Кирилл Демьянюк"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Activity = "AdultsSwimming",
+                            DayOfWeek = "Thursday",
+                            Instructor = "Мельникова О.В.",
+                            LaneNumber = 10,
+                            MaxCapacity = 8,
+                            Occupancy = 3,
+                            PoolType = "BigPool",
+                            TimeSlot = "19:15 - 20:00",
+                            Trainer = "Татьяна Литвинчук, Елена Жук, Дмитрий Богданович"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            Activity = "FreeSwim",
+                            DayOfWeek = "Thursday",
+                            LaneNumber = 4,
+                            MaxCapacity = 8,
+                            Occupancy = 2,
+                            PoolType = "BigPool",
+                            TimeSlot = "18:00 - 18:45",
+                            Trainer = "Екатерина Новик, Полина Соколова"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            Activity = "FreeSwim",
+                            DayOfWeek = "Friday",
+                            LaneNumber = 2,
+                            MaxCapacity = 8,
+                            Occupancy = 3,
+                            PoolType = "BigPool",
+                            TimeSlot = "13:00 - 13:45",
+                            Trainer = "Артём Громов, Сергей Мельник, Максим Савчук"
+                        },
+                        new
+                        {
+                            Id = 23,
+                            Activity = "FreeSwim",
+                            DayOfWeek = "Friday",
+                            LaneNumber = 5,
+                            MaxCapacity = 8,
+                            Occupancy = 4,
+                            PoolType = "BigPool",
+                            TimeSlot = "18:00 - 18:45",
+                            Trainer = "Дарья Лебедева, Владислав Мороз, Никита Волков, Вероника Пашкевич"
+                        },
+                        new
+                        {
+                            Id = 24,
+                            Activity = "PrivateHire",
+                            DayOfWeek = "Friday",
+                            Instructor = "Аренда: ОАО Пинскдрев",
+                            LaneNumber = 9,
+                            MaxCapacity = 1,
+                            Occupancy = 1,
+                            PoolType = "BigPool",
+                            TimeSlot = "16:45 - 17:30"
+                        },
+                        new
+                        {
+                            Id = 25,
+                            Activity = "KidsSwimming",
+                            DayOfWeek = "Saturday",
+                            Instructor = "Беленко В.Н.",
+                            LaneNumber = 1,
+                            MaxCapacity = 10,
+                            Occupancy = 3,
+                            PoolType = "BigPool",
+                            TimeSlot = "09:15 - 10:00",
+                            Trainer = "Матвей Ярошевич, София Гриневич, Кирилл Демьянюк"
+                        },
+                        new
+                        {
+                            Id = 26,
+                            Activity = "FreeSwim",
+                            DayOfWeek = "Saturday",
+                            LaneNumber = 3,
+                            MaxCapacity = 8,
+                            Occupancy = 3,
+                            PoolType = "BigPool",
+                            TimeSlot = "09:15 - 10:00",
+                            Trainer = "Татьяна Литвинчук, Дмитрий Богданович, Ольга Карпович"
+                        },
+                        new
+                        {
+                            Id = 27,
+                            Activity = "FreeSwim",
+                            DayOfWeek = "Saturday",
+                            LaneNumber = 5,
+                            MaxCapacity = 8,
+                            Occupancy = 3,
+                            PoolType = "BigPool",
+                            TimeSlot = "15:30 - 16:15",
+                            Trainer = "Илья Кравчук, Анастасия Ковалёва, Екатерина Новик"
+                        },
+                        new
+                        {
+                            Id = 28,
+                            Activity = "AdultsSwimming",
+                            DayOfWeek = "Saturday",
+                            Instructor = "Мельникова О.В.",
+                            LaneNumber = 10,
+                            MaxCapacity = 8,
+                            Occupancy = 2,
+                            PoolType = "BigPool",
+                            TimeSlot = "18:00 - 18:45",
+                            Trainer = "Елена Жук, Артём Громов"
+                        },
+                        new
+                        {
+                            Id = 29,
+                            Activity = "FreeSwim",
+                            DayOfWeek = "Sunday",
+                            LaneNumber = 4,
+                            MaxCapacity = 8,
+                            Occupancy = 2,
+                            PoolType = "BigPool",
+                            TimeSlot = "09:15 - 10:00",
+                            Trainer = "Полина Соколова, Вероника Пашкевич"
+                        },
+                        new
+                        {
+                            Id = 30,
+                            Activity = "FreeSwim",
+                            DayOfWeek = "Sunday",
+                            LaneNumber = 6,
+                            MaxCapacity = 8,
+                            Occupancy = 3,
+                            PoolType = "BigPool",
+                            TimeSlot = "13:00 - 13:45",
+                            Trainer = "Максим Савчук, Дарья Лебедева, Сергей Мельник"
+                        },
+                        new
+                        {
+                            Id = 31,
+                            Activity = "KidsSwimming",
+                            DayOfWeek = "Monday",
+                            Instructor = "Мельникова О.В.",
+                            LaneNumber = 1,
+                            MaxCapacity = 8,
+                            Occupancy = 0,
+                            PoolType = "SmallPool",
+                            TimeSlot = "16:45 - 17:30"
+                        },
+                        new
+                        {
+                            Id = 32,
+                            Activity = "ParentChild",
+                            DayOfWeek = "Monday",
+                            Instructor = "Совместный сеанс (3+ лет)",
+                            LaneNumber = 2,
+                            MaxCapacity = 6,
+                            Occupancy = 0,
+                            PoolType = "SmallPool",
+                            TimeSlot = "18:00 - 18:45"
+                        },
+                        new
+                        {
+                            Id = 33,
+                            Activity = "ParentChild",
+                            DayOfWeek = "Saturday",
+                            Instructor = "Совместный сеанс (3+ лет)",
+                            LaneNumber = 3,
+                            MaxCapacity = 6,
+                            Occupancy = 0,
+                            PoolType = "SmallPool",
+                            TimeSlot = "13:00 - 13:45"
+                        },
+                        new
+                        {
+                            Id = 34,
+                            Activity = "AdultsSwimming",
+                            DayOfWeek = "Tuesday",
+                            Instructor = "Скорина А.А.",
+                            LaneNumber = 4,
+                            MaxCapacity = 8,
+                            Occupancy = 0,
+                            PoolType = "SmallPool",
+                            TimeSlot = "18:00 - 18:45"
                         });
                 });
 
@@ -285,10 +692,21 @@ namespace PoolFinance.Api.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<string>("Description")
                         .HasColumnType("text");
 
                     b.Property<string>("Duration")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsAvailable")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("PoolZone")
                         .IsRequired()
                         .HasColumnType("text");
 
@@ -310,38 +728,146 @@ namespace PoolFinance.Api.Migrations
                         new
                         {
                             Id = 1,
-                            Description = "Разовое посещение",
-                            Duration = "45 min",
-                            Price = 7.50m,
-                            Title = "Single Entry",
+                            Category = "Разовое посещение",
+                            Description = "Разовое посещение плавательного бассейна 25×50 м, время плавания 45 мин.",
+                            Duration = "45 мин",
+                            IsAvailable = true,
+                            PoolZone = "Большой бассейн (25×50 м)",
+                            Price = 8.50m,
+                            Title = "Большой бассейн (25×50 м) — Разовое",
                             VisitsLimit = 1
                         },
                         new
                         {
                             Id = 2,
-                            Description = "Абонемент на 8 посещений",
-                            Duration = "1 month",
-                            Price = 45.00m,
-                            Title = "8 Visits Subscr.",
-                            VisitsLimit = 8
+                            Category = "Абонемент",
+                            Description = "Абонемент на 4 посещения большого бассейна. Срок действия — 6 месяцев со дня приобретения.",
+                            Duration = "6 мес. (сеанс 45 мин)",
+                            IsAvailable = true,
+                            PoolZone = "Большой бассейн (25×50 м)",
+                            Price = 34.00m,
+                            Title = "Большой бассейн — Абонемент (4 посещения)",
+                            VisitsLimit = 4
                         },
                         new
                         {
                             Id = 3,
-                            Description = "Групповое занятие",
-                            Duration = "60 min",
-                            Price = 12.00m,
-                            Title = "AquaAerobics",
-                            VisitsLimit = 1
+                            Category = "Абонемент",
+                            Description = "Абонемент на 8 посещений большого бассейна. Срок действия — 6 месяцев со дня приобретения.",
+                            Duration = "6 мес. (сеанс 45 мин)",
+                            IsAvailable = true,
+                            PoolZone = "Большой бассейн (25×50 м)",
+                            Price = 68.00m,
+                            Title = "Большой бассейн — Абонемент (8 посещений)",
+                            VisitsLimit = 8
                         },
                         new
                         {
                             Id = 4,
-                            Description = "Аренда дорожки",
-                            Duration = "60 min",
-                            Price = 35.00m,
-                            Title = "Pool Lane Hire",
+                            Category = "Разовое посещение",
+                            Description = "Разовое посещение малого спортивного бассейна (45 мин). Временно закрыт на плановый ремонт.",
+                            Duration = "45 мин",
+                            IsAvailable = false,
+                            PoolZone = "Малый бассейн",
+                            Price = 6.00m,
+                            Title = "Малый бассейн — Разовое посещение",
                             VisitsLimit = 1
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Category = "Абонемент",
+                            Description = "Абонемент на 4 посещения малого бассейна (срок 6 мес.). Временно закрыт на плановый ремонт.",
+                            Duration = "6 мес. (сеанс 45 мин)",
+                            IsAvailable = false,
+                            PoolZone = "Малый бассейн",
+                            Price = 24.00m,
+                            Title = "Малый бассейн — Абонемент (4 посещения)",
+                            VisitsLimit = 4
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Category = "Абонемент",
+                            Description = "Абонемент на 8 посещений малого бассейна (срок 6 мес.). Временно закрыт на плановый ремонт.",
+                            Duration = "6 мес. (сеанс 45 мин)",
+                            IsAvailable = false,
+                            PoolZone = "Малый бассейн",
+                            Price = 48.00m,
+                            Title = "Малый бассейн — Абонемент (8 посещений)",
+                            VisitsLimit = 8
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Category = "Совместный сеанс",
+                            Description = "Разовое совместное посещение малого бассейна (ребёнок с 3 лет + 1 взрослый, 45 мин). Плановый ремонт.",
+                            Duration = "45 мин",
+                            IsAvailable = false,
+                            PoolZone = "Малый бассейн",
+                            Price = 11.40m,
+                            Title = "Совместное посещение (ребёнок + взрослый)",
+                            VisitsLimit = 1
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Category = "Обучение плаванию",
+                            Description = "Групповое занятие с тренером ПолесГУ (Мельникова О.В., Скорина А.А., Беленко В.Н.).",
+                            Duration = "45 мин",
+                            IsAvailable = true,
+                            PoolZone = "Большой бассейн (25×50 м)",
+                            Price = 11.00m,
+                            Title = "Обучение плаванию (дети) — Разовое",
+                            VisitsLimit = 1
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Category = "Обучение плаванию",
+                            Description = "Абонемент в детскую группу обучения плаванию (тренер Мельникова О.В.). Срок действия — 6 месяцев.",
+                            Duration = "6 мес. (сеанс 45 мин)",
+                            IsAvailable = true,
+                            PoolZone = "Большой бассейн (25×50 м)",
+                            Price = 44.00m,
+                            Title = "Обучение плаванию (дети) — 4 посещения",
+                            VisitsLimit = 4
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Category = "Обучение плаванию",
+                            Description = "Абонемент в детскую группу обучения плаванию (тренер Мельникова О.В.). Срок действия — 6 месяцев.",
+                            Duration = "6 мес. (сеанс 45 мин)",
+                            IsAvailable = true,
+                            PoolZone = "Большой бассейн (25×50 м)",
+                            Price = 88.00m,
+                            Title = "Обучение плаванию (дети) — 8 посещений",
+                            VisitsLimit = 8
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Category = "Обучение плаванию",
+                            Description = "Обучение плаванию в группе для взрослых (тренер Мельникова О.В.).",
+                            Duration = "45 мин",
+                            IsAvailable = true,
+                            PoolZone = "Большой бассейн (25×50 м)",
+                            Price = 16.00m,
+                            Title = "Обучение плаванию (взрослые) — Разовое",
+                            VisitsLimit = 1
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Category = "Обучение плаванию",
+                            Description = "Абонемент на обучение плаванию в группе для взрослых (тренер Мельникова О.В.). Срок действия — 6 месяцев.",
+                            Duration = "6 мес. (сеанс 45 мин)",
+                            IsAvailable = true,
+                            PoolZone = "Большой бассейн (25×50 м)",
+                            Price = 64.00m,
+                            Title = "Обучение плаванию (взрослые) — 4 посещения",
+                            VisitsLimit = 4
                         });
                 });
 
@@ -392,57 +918,122 @@ namespace PoolFinance.Api.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 20139,
-                            Amount = 45.00m,
+                            Id = 20141,
+                            Amount = 68.00m,
                             ClientId = 1,
-                            ClientName = "Ivan Ivanov",
-                            CreatedAt = new DateTime(2026, 10, 14, 11, 30, 0, 0, DateTimeKind.Utc),
+                            ClientName = "Максим Савчук",
+                            CreatedAt = new DateTime(2026, 12, 16, 10, 15, 0, 0, DateTimeKind.Utc),
                             PaymentMethod = "Card",
-                            ServiceItem = "8 Visits Subscr.",
+                            ServiceId = 3,
+                            ServiceItem = "Большой бассейн — Абонемент (8 посещений)",
                             Status = "Completed"
                         },
                         new
                         {
-                            Id = 20128,
-                            Amount = 7.50m,
-                            ClientId = 2,
-                            ClientName = "Alex Petrov",
-                            CreatedAt = new DateTime(2026, 10, 15, 9, 45, 0, 0, DateTimeKind.Utc),
-                            PaymentMethod = "Cash",
-                            ServiceItem = "Single Entry",
-                            Status = "Completed"
-                        },
-                        new
-                        {
-                            Id = 20137,
-                            Amount = 7.50m,
-                            ClientId = 2,
-                            ClientName = "Alex Petrov",
-                            CreatedAt = new DateTime(2026, 10, 15, 9, 45, 0, 0, DateTimeKind.Utc),
-                            PaymentMethod = "Cash",
-                            ServiceItem = "Single Entry",
-                            Status = "Completed"
-                        },
-                        new
-                        {
-                            Id = 20134,
-                            Amount = 7.50m,
-                            ClientId = 1,
-                            ClientName = "Ivan Ivanov",
-                            CreatedAt = new DateTime(2026, 10, 14, 7, 30, 0, 0, DateTimeKind.Utc),
+                            Id = 20142,
+                            Amount = 88.00m,
+                            ClientId = 15,
+                            ClientName = "Матвей Ярошевич",
+                            CreatedAt = new DateTime(2026, 12, 17, 14, 20, 0, 0, DateTimeKind.Utc),
                             PaymentMethod = "Card",
-                            ServiceItem = "8 Visits Subscr.",
+                            ServiceId = 10,
+                            ServiceItem = "Обучение плаванию (дети) — 8 посещений",
                             Status = "Completed"
                         },
                         new
                         {
-                            Id = 20135,
-                            Amount = 45.00m,
-                            ClientId = 2,
-                            ClientName = "Alex Petrov",
-                            CreatedAt = new DateTime(2026, 10, 15, 9, 45, 0, 0, DateTimeKind.Utc),
+                            Id = 20143,
+                            Amount = 34.00m,
+                            ClientId = 9,
+                            ClientName = "Артём Громов",
+                            CreatedAt = new DateTime(2026, 12, 18, 9, 40, 0, 0, DateTimeKind.Utc),
                             PaymentMethod = "Cash",
-                            ServiceItem = "8 Visits Entry",
+                            ServiceId = 2,
+                            ServiceItem = "Большой бассейн — Абонемент (4 посещения)",
+                            Status = "Completed"
+                        },
+                        new
+                        {
+                            Id = 20144,
+                            Amount = 64.00m,
+                            ClientId = 13,
+                            ClientName = "Дмитрий Богданович",
+                            CreatedAt = new DateTime(2026, 12, 18, 17, 10, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Card",
+                            ServiceId = 12,
+                            ServiceItem = "Обучение плаванию (взрослые) — 4 посещения",
+                            Status = "Completed"
+                        },
+                        new
+                        {
+                            Id = 20145,
+                            Amount = 68.00m,
+                            ClientId = 2,
+                            ClientName = "Дарья Лебедева",
+                            CreatedAt = new DateTime(2026, 12, 19, 11, 5, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Card",
+                            ServiceId = 3,
+                            ServiceItem = "Большой бассейн — Абонемент (8 посещений)",
+                            Status = "Completed"
+                        },
+                        new
+                        {
+                            Id = 20146,
+                            Amount = 44.00m,
+                            ClientId = 16,
+                            ClientName = "София Гриневич",
+                            CreatedAt = new DateTime(2026, 12, 19, 15, 30, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Cash",
+                            ServiceId = 9,
+                            ServiceItem = "Обучение плаванию (дети) — 4 посещения",
+                            Status = "Completed"
+                        },
+                        new
+                        {
+                            Id = 20147,
+                            Amount = 8.50m,
+                            ClientId = 14,
+                            ClientName = "Татьяна Литвинчук",
+                            CreatedAt = new DateTime(2026, 12, 20, 12, 45, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Cash",
+                            ServiceId = 1,
+                            ServiceItem = "Большой бассейн (25×50 м) — Разовое",
+                            Status = "Completed"
+                        },
+                        new
+                        {
+                            Id = 20148,
+                            Amount = 68.00m,
+                            ClientId = 11,
+                            ClientName = "Сергей Мельник",
+                            CreatedAt = new DateTime(2026, 12, 20, 16, 0, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Card",
+                            ServiceId = 3,
+                            ServiceItem = "Большой бассейн — Абонемент (8 посещений)",
+                            Status = "Completed"
+                        },
+                        new
+                        {
+                            Id = 20149,
+                            Amount = 68.00m,
+                            ClientId = 5,
+                            ClientName = "Владислав Мороз",
+                            CreatedAt = new DateTime(2026, 12, 21, 9, 10, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Card",
+                            ServiceId = 3,
+                            ServiceItem = "Большой бассейн — Абонемент (8 посещений)",
+                            Status = "Completed"
+                        },
+                        new
+                        {
+                            Id = 20150,
+                            Amount = 16.00m,
+                            ClientId = 18,
+                            ClientName = "Вероника Пашкевич",
+                            CreatedAt = new DateTime(2026, 12, 21, 13, 25, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Cash",
+                            ServiceId = 11,
+                            ServiceItem = "Обучение плаванию (взрослые) — Разовое",
                             Status = "Completed"
                         });
                 });

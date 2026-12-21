@@ -73,7 +73,7 @@ export const ReportsModal: React.FC<ReportsModalProps> = ({
       <!DOCTYPE html>
       <html>
         <head>
-          <title>Финансовый отчёт руководителя — Бассейн ПГУ</title>
+          <title>Финансовый отчёт руководителя — Бассейн ПолесГУ</title>
           <meta charset="utf-8" />
           <style>
             body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 40px; color: #0f172a; }
@@ -95,7 +95,7 @@ export const ReportsModal: React.FC<ReportsModalProps> = ({
           <div class="header">
             <div>
               <h1>Сводный финансовый отчёт комплекса</h1>
-              <p style="margin: 4px 0 0; font-size: 12px; color: #475569;">Спортивно-оздоровительный плавательный бассейн ПГУ</p>
+              <p style="margin: 4px 0 0; font-size: 12px; color: #475569;">УО «ПолесГУ», УСК «Волна» • г. Пинск, УНП 290473286</p>
             </div>
             <div class="meta">
               <p style="margin:0;">Дата: <strong>${new Date().toLocaleDateString('ru-RU')}</strong></p>
@@ -144,7 +144,7 @@ export const ReportsModal: React.FC<ReportsModalProps> = ({
 
           <div class="signatures">
             <div>
-              <div>Руководитель комплекса:</div>
+              <div>Руководитель УСК «Волна» ПолесГУ:</div>
               <div class="sig-line"></div>
               <div style="font-size: 10px; color: #64748b; margin-top: 4px;">(Подпись / ФИО)</div>
             </div>
@@ -177,7 +177,7 @@ export const ReportsModal: React.FC<ReportsModalProps> = ({
             </div>
             <div>
               <h3 className="font-bold text-slate-800 text-base sm:text-lg">Отчёт руководителя</h3>
-              <p className="text-[11px] sm:text-xs text-slate-400">Сводная финансовая аналитика бассейна</p>
+              <p className="text-[11px] sm:text-xs text-slate-400">Сводная финансовая аналитика бассейна ПолесГУ</p>
             </div>
           </div>
           <button

@@ -39,8 +39,8 @@ interface DashboardSummary {
 const SERVICE_COLORS = ['#1e40af', '#0284c7', '#10b981', '#f59e0b', '#8b5cf6', '#94a3b8'];
 
 const MEMBER_TRANSLATIONS: Record<string, string> = {
-  'Students PGU': 'Студенты ПГУ',
-  'Staff PGU': 'Преподаватели / Сотрудники',
+  'Students PGU': 'Студенты ПолесГУ',
+  'Staff PGU': 'Сотрудники ПолесГУ',
   'External': 'Внешние посетители',
 };
 
@@ -48,11 +48,6 @@ const MEMBER_COLORS: Record<string, string> = {
   'Students PGU': '#1e40af',
   'Staff PGU': '#0284c7',
   'External': '#94a3b8',
-};
-
-const maskServiceName = (name: string): string => {
-  if (!name) return name;
-  return name.replace(/секс с тренером/gi, 'Вип тренировка');
 };
 
 export const DashboardMetrics: React.FC = () => {
@@ -71,13 +66,7 @@ export const DashboardMetrics: React.FC = () => {
       });
       if (response.ok) {
         const data: DashboardSummary = await response.json();
-        setSummary({
-          ...data,
-          incomeStructure: (data.incomeStructure || []).map((item) => ({
-            ...item,
-            name: maskServiceName(item.name),
-          })),
-        });
+        setSummary(data);
       }
     } catch (err) {
       console.error('Ошибка загрузки дашборда:', err);
@@ -305,7 +294,6 @@ export const DashboardMetrics: React.FC = () => {
           <div>
             <span className="text-xs sm:text-sm font-semibold text-slate-800 block mb-3 sm:mb-4">Быстрые действия</span>
             <div className="grid grid-cols-1 sm:grid-cols-3 xl:grid-cols-1 gap-2.5 sm:gap-3">
-              {/* Строго надпись: НОВАЯ ТРАНЗАКЦИЯ */}
               <button 
                 onClick={() => openModal()}
                 className="w-full bg-sky-600 hover:bg-sky-700 active:scale-[0.98] text-white font-semibold py-2.5 px-3 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"

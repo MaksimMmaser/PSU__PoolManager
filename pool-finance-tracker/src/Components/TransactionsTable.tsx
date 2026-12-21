@@ -15,41 +15,8 @@ import type { Transaction } from '../Types';
 import { ReceiptModal } from './ReceiptModal';
 import { TransactionRowSkeleton, TransactionCardSkeleton, Skeleton } from './Skeleton';
 
-const maskServiceName = (name: string): string => {
-  if (!name) return name;
-  return name.replace(/секс с тренером/gi, 'Вип тренировка');
-};
-
-const CLIENT_NAME_REPLACEMENTS: Array<[RegExp, string]> = [
-  [/уебан/i, 'Артём Мороз'],
-  [/мамут\s*рахал\s*рахалович/i, 'Дмитрий Ковалёв'],
-  [/mamut\s*raxal/i, 'Павел Соколов'],
-  [/мамут\s*богдан/i, 'Богдан Лебедев'],
-  [/мамут|mamut/i, 'Дмитрий Ковалёв'],
-  [/бомж\s*валера|бомж/i, 'Валерий Новик'],
-  [/уеонконуе/i, 'Андрей Волков'],
-  [/^ff$/i, 'Игорь Петров'],
-];
-
-const maskClientName = (name: string): string => {
-  if (!name) return name;
-  const trimmed = name.trim();
-  for (const [pattern, replacement] of CLIENT_NAME_REPLACEMENTS) {
-    if (pattern.test(trimmed)) {
-      return replacement;
-    }
-  }
-  return name;
-};
-
 export const TransactionsTable: React.FC = () => {
-  const { transactions: rawTransactions, loading } = useTransactions();
-  const transactions = rawTransactions.map((t) => ({
-    ...t,
-    clientName: maskClientName(t.clientName),
-    serviceItem: maskServiceName(t.serviceItem),
-  }));
-
+  const { transactions, loading } = useTransactions();
   const { showToast } = useToast();
   const [activeTab, setActiveTab] = useState<'Все' | 'Сегодня' | 'Эта неделя' | 'Этот месяц'>('Все');
   const [searchTerm, setSearchTerm] = useState('');
@@ -105,7 +72,7 @@ export const TransactionsTable: React.FC = () => {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.setAttribute('download', `reestr_kassy_${new Date().toISOString().slice(0, 10)}.csv`);
+    link.setAttribute('download', `reestr_kassy_polessu_${new Date().toISOString().slice(0, 10)}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -139,7 +106,7 @@ export const TransactionsTable: React.FC = () => {
       <!DOCTYPE html>
       <html>
         <head>
-          <title>Реестр кассовых операций — Бассейн ПГУ</title>
+          <title>Реестр кассовых операций — Бассейн ПолесГУ</title>
           <meta charset="utf-8" />
           <style>
             body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 25px; color: #1e293b; }
@@ -161,8 +128,8 @@ export const TransactionsTable: React.FC = () => {
         <body>
           <div class="header">
             <div>
-              <h1 class="title">Бассейн ПГУ • Финансовый учёт</h1>
-              <p class="subtitle">Официальный реестр проведённых кассовых операций</p>
+              <h1 class="title">Бассейн ПолесГУ (УСК «Волна») • Финансовый учёт</h1>
+              <p class="subtitle">г. Пинск, ул. Иркутско-Пинской дивизии, 46 • УНП 290473286</p>
             </div>
             <div class="meta">
               <p>Выборка периода: <strong>${activeTab}</strong></p>
@@ -217,7 +184,6 @@ export const TransactionsTable: React.FC = () => {
     <>
       <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
         
-        {/* Панель фильтров (БЕЗ СТРЕЛОЧЕК ПАГИНАЦИИ) */}
         <div className="p-3.5 sm:p-5 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
           <div>
             <h3 className="text-base sm:text-lg font-bold text-slate-800">Журнал операций</h3>
@@ -265,7 +231,6 @@ export const TransactionsTable: React.FC = () => {
               ))}
             </div>
 
-            {/* Только Экспорт в Excel и Печать */}
             <div className="flex items-center gap-2 shrink-0 self-end sm:self-auto">
               <button 
                 onClick={handleExportCSV}

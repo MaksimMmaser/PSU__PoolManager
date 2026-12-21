@@ -37,10 +37,29 @@ public class ServicesController : ControllerBase
             Price = dto.Price,
             Duration = dto.Duration,
             Description = dto.Description,
-            VisitsLimit = dto.VisitsLimit
+            VisitsLimit = dto.VisitsLimit,
+            Category = dto.Category,
+            PoolZone = dto.PoolZone,
+            IsAvailable = dto.IsAvailable
         };
 
         _context.Services.Add(service);
+        await _context.SaveChangesAsync();
+
+        return Ok(service);
+    }
+
+    // PATCH: api/services/5/toggle-availability (Переключение: Активен / Плановый ремонт)
+    [HttpPatch("{id}/toggle-availability")]
+    public async Task<ActionResult<Service>> ToggleAvailability(int id)
+    {
+        var service = await _context.Services.FindAsync(id);
+        if (service == null)
+        {
+            return NotFound(new { message = "Услуга не найдена" });
+        }
+
+        service.IsAvailable = !service.IsAvailable;
         await _context.SaveChangesAsync();
 
         return Ok(service);
@@ -68,7 +87,10 @@ public class CreateServiceDto
 {
     public string Title { get; set; } = string.Empty;
     public decimal Price { get; set; }
-    public string Duration { get; set; } = "45 min";
+    public string Duration { get; set; } = "45 мин";
     public string? Description { get; set; }
     public int VisitsLimit { get; set; } = 1;
+    public string Category { get; set; } = "Разовое посещение";
+    public string PoolZone { get; set; } = "Большой бассейн (25×50 м)";
+    public bool IsAvailable { get; set; } = true;
 }

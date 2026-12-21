@@ -18,13 +18,49 @@ public class ClientsController : ControllerBase
 
     // GET: api/clients
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<Client>>> GetClients()
+    public async Task<ActionResult<IEnumerable<object>>> GetClients()
     {
         var clients = await _context.Clients
             .OrderByDescending(c => c.CreatedAt)
+            .ThenBy(c => c.Id)
             .ToListAsync();
 
-        return Ok(clients);
+        var sessions = await _context.PoolSessions
+            .Where(s => s.Trainer != null && s.Trainer != "")
+            .ToListAsync();
+
+        var result = clients.Select(c =>
+        {
+            var clientNameNormalized = c.FullName.Trim().ToLower();
+            var bookedSessions = sessions
+                .Where(s => s.Trainer!
+                    .Split(", ", StringSplitOptions.RemoveEmptyEntries)
+                    .Any(name => name.Trim().ToLower() == clientNameNormalized))
+                .Select(s => new
+                {
+                    s.Id,
+                    s.PoolType,
+                    s.LaneNumber,
+                    s.DayOfWeek,
+                    s.TimeSlot,
+                    s.Activity
+                })
+                .ToList();
+
+            return new
+            {
+                c.Id,
+                c.FullName,
+                c.Category,
+                c.Phone,
+                c.Email,
+                c.VisitsLeft,
+                c.CreatedAt,
+                BookedSessions = bookedSessions
+            };
+        });
+
+        return Ok(result);
     }
 
     // POST: api/clients

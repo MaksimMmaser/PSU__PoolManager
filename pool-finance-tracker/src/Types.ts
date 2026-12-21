@@ -1,6 +1,7 @@
 export interface Transaction {
   id: number;
   dateTime: string;
+  createdAt?: string; // ISO дата от сервера
   clientName: string;
   serviceItem: string;
   amount: number;
@@ -23,14 +24,4 @@ export interface MemberCategory {
 export interface DailyRevenue {
   day: string;
   amount: number;
-}
-export interface Transaction {
-  id: number;
-  dateTime: string;
-  createdAt?: string; // ISO дата от сервера
-  clientName: string;
-  serviceItem: string;
-  amount: number;
-  paymentMethod: 'Card' | 'Cash';
-  status: 'Completed' | 'Pending' | 'Cancelled';
 }

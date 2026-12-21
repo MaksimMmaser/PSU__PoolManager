@@ -55,9 +55,10 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
           </style>
         </head>
         <body>
-          <div class="center bold" style="font-size: 13px;">СПОРТКОМПЛЕКС "БАССЕЙН ПГУ"</div>
-          <div class="center" style="font-size: 10px;">Республика Беларусь, г. Минск</div>
-          <div class="center" style="font-size: 10px;">УНП: 100234567 | КАССА №1</div>
+          <div class="center bold" style="font-size: 12px;">УО «ПОЛЕССКИЙ ГОСУДАРСТВЕННЫЙ УНИВЕРСИТЕТ»</div>
+          <div class="center bold" style="font-size: 11px;">УСК «ВОЛНА» • БАССЕЙН ПОЛЕСГУ</div>
+          <div class="center" style="font-size: 10px;">225710, г. Пинск, ул. Иркутско-Пинской дивизии, 46</div>
+          <div class="center" style="font-size: 10px;">УНП: 290473286 | КАССА №1</div>
           
           <div class="divider"></div>
           
@@ -97,7 +98,7 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
           
           <div class="center bold" style="font-size: 10px; margin-top: 6px;">ШТРИХКОД ДЛЯ ТУРНИКЕТА:</div>
           <div class="barcode">||| | |||| | ||| || |||</div>
-          <div class="center" style="font-size: 9px;">*PSU-${transaction.id}-PASS*</div>
+          <div class="center" style="font-size: 9px;">*POLESSU-${transaction.id}-PASS*</div>
           
           <div class="divider"></div>
           <div class="center" style="font-size: 10px; margin-top: 4px;">Спасибо за визит! Приятного плавания!</div>
@@ -133,8 +134,8 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
         <div className="p-5 bg-slate-50 border-b border-dashed border-slate-300 font-mono text-xs text-slate-700 space-y-3">
           
           <div className="text-center pb-2 border-b border-dashed border-slate-300">
-            <h4 className="font-extrabold text-slate-900 text-sm uppercase">Бассейн ПГУ</h4>
-            <p className="text-[10px] text-slate-500 mt-0.5">Спортивно-оздоровительный комплекс</p>
+            <h4 className="font-extrabold text-slate-900 text-sm uppercase">Бассейн ПолесГУ</h4>
+            <p className="text-[10px] text-slate-500 mt-0.5">УСК «Волна» • г. Пинск, УНП 290473286</p>
             <span className="inline-flex items-center gap-1 text-[10px] text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-full mt-1.5 font-sans font-semibold">
               <CheckCircle2 className="w-3 h-3 text-emerald-600" />
               Оплата подтверждена
@@ -161,9 +162,9 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
           </div>
 
           <div className="pt-2 border-t border-dashed border-slate-300">
-            <div className="flex justify-between text-xs font-bold text-slate-800">
+            <div className="flex justify-between text-xs font-bold text-slate-800 gap-2">
               <span>{transaction.serviceItem}</span>
-              <span>{(transaction.amount || 0).toFixed(2)} BYN</span>
+              <span className="shrink-0">{(transaction.amount || 0).toFixed(2)} BYN</span>
             </div>
           </div>
 
@@ -179,7 +180,7 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
                 |||| | ||| || |||
               </div>
             </div>
-            <p className="text-[9px] text-slate-400 mt-1">ID-{transaction.id}-AUTH</p>
+            <p className="text-[9px] text-slate-400 mt-1">POLESSU-{transaction.id}-AUTH</p>
           </div>
 
         </div>

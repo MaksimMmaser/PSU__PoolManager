@@ -16,22 +16,38 @@ public class ScheduleController : ControllerBase
         _context = context;
     }
 
-    // 1. GET: api/schedule?day=Monday
+    // 1. GET: api/schedule?day=Monday&poolType=BigPool
     [HttpGet]
-    public async Task<ActionResult<object>> GetSchedule([FromQuery] string day = "Monday")
+    public async Task<ActionResult<object>> GetSchedule(
+        [FromQuery] string day = "Monday",
+        [FromQuery] string poolType = "BigPool")
     {
+        var normalizedPool = poolType.Equals("SmallPool", StringComparison.OrdinalIgnoreCase)
+            ? "SmallPool"
+            : "BigPool";
+
         var sessions = await _context.PoolSessions
-            .Where(s => s.DayOfWeek.ToLower() == day.ToLower())
+            .Where(s => s.DayOfWeek.ToLower() == day.ToLower() && s.PoolType == normalizedPool)
+            .OrderBy(s => s.LaneNumber)
+            .ThenBy(s => s.TimeSlot)
             .ToListAsync();
 
         var totalSwimmers = sessions.Sum(s => s.Occupancy);
+        var isSmallPool = normalizedPool == "SmallPool";
 
         return Ok(new
         {
             Day = day,
-            WaterTemperature = 27.4,
-            TotalSwimmersInWater = totalSwimmers,
-            PoolSpecs = "25м / 6 дорожек",
+            PoolType = normalizedPool,
+            PoolTitle = isSmallPool ? "Малый спортивный бассейн" : "Большой бассейн (УСК «Волна»)",
+            WaterTemperature = isSmallPool ? 29.0 : 27.4,
+            TotalSwimmersInWater = isSmallPool ? 0 : totalSwimmers,
+            PoolSpecs = isSmallPool ? "25м / 4 дорожки" : "50м / 10 дорожек (глубина 2.2 м)",
+            LanesCount = isSmallPool ? 4 : 10,
+            IsUnderMaintenance = isSmallPool,
+            MaintenanceNote = isSmallPool
+                ? "В связи с плановым проведением ремонтных работ малый бассейн закрыт."
+                : null,
             Sessions = sessions
         });
     }
@@ -43,6 +59,9 @@ public class ScheduleController : ControllerBase
         var session = await _context.PoolSessions.FindAsync(id);
         if (session == null)
             return NotFound(new { message = "Сеанс не найден" });
+
+        if (session.PoolType == "SmallPool")
+            return BadRequest(new { message = "Малый бассейн закрыт на плановый ремонт. Запись временно невозможна." });
 
         if (session.Occupancy >= session.MaxCapacity)
             return BadRequest(new { message = "На этой дорожке больше нет свободных мест!" });
@@ -126,7 +145,6 @@ public class ScheduleController : ControllerBase
         if (dto.MaxCapacity <= 0)
             return BadRequest(new { message = "Вместимость должна быть больше нуля!" });
 
-        // Защита: нельзя сделать лимит меньше, чем уже записано пловцов!
         if (dto.MaxCapacity < session.Occupancy)
             return BadRequest(new { message = $"Нельзя установить лимит {dto.MaxCapacity}, так как на дорожке уже плавает {session.Occupancy} чел.!" });
 
@@ -140,9 +158,12 @@ public class ScheduleController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<PoolSession>> CreateSession([FromBody] CreateSessionDto dto)
     {
-        var exists = await _context.PoolSessions.AnyAsync(s => 
-            s.LaneNumber == dto.LaneNumber && 
-            s.DayOfWeek.ToLower() == dto.DayOfWeek.ToLower() && 
+        var poolType = dto.PoolType == "SmallPool" ? "SmallPool" : "BigPool";
+
+        var exists = await _context.PoolSessions.AnyAsync(s =>
+            s.PoolType == poolType &&
+            s.LaneNumber == dto.LaneNumber &&
+            s.DayOfWeek.ToLower() == dto.DayOfWeek.ToLower() &&
             s.TimeSlot == dto.TimeSlot);
 
         if (exists)
@@ -150,11 +171,13 @@ public class ScheduleController : ControllerBase
 
         var session = new PoolSession
         {
+            PoolType = poolType,
             LaneNumber = dto.LaneNumber,
             DayOfWeek = dto.DayOfWeek,
             TimeSlot = dto.TimeSlot,
             Activity = dto.Activity,
             MaxCapacity = dto.MaxCapacity,
+            Instructor = string.IsNullOrWhiteSpace(dto.Instructor) ? null : dto.Instructor.Trim(),
             Trainer = null,
             Occupancy = 0
         };
@@ -193,10 +216,11 @@ public class BookClientDto
 
 public class CreateSessionDto
 {
+    public string PoolType { get; set; } = "BigPool";
     public int LaneNumber { get; set; }
     public string DayOfWeek { get; set; } = "Monday";
     public string TimeSlot { get; set; } = string.Empty;
     public string Activity { get; set; } = "FreeSwim";
     public int MaxCapacity { get; set; } = 8;
-    public string? Trainer { get; set; }
+    public string? Instructor { get; set; }
 }

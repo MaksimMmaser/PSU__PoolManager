@@ -29,34 +29,29 @@ const NAV_ITEMS: NavItem[] = [
 
 export const Sidebar: React.FC = () => {
   const { logout } = useAuth();
-
   const { showToast } = useToast();
 
-const handleHelp = () => {
-  showToast('Система учёта бассейна ПГУ v1.0 • Поддержка: support@pooltracker.org', 'info');
-};
+  const handleHelp = () => {
+    showToast('Система учёта бассейна ПолесГУ (УСК «Волна», г. Пинск) v1.0', 'info');
+  };
 
-const handleLogout = () => {
-  logout();
-  showToast('Сессия администратора завершена', 'info');
-};
+  const handleLogout = () => {
+    logout();
+    showToast('Сессия администратора завершена', 'info');
+  };
 
   return (
     <>
-      {/* 1. ДЕСКТОПНЫЙ ВЕРТИКАЛЬНЫЙ САЙДБАР (Экраны md: 768px+) */}
       <aside className="hidden md:flex w-16 bg-white border-r border-slate-200/90 flex-col items-center py-5 justify-between shrink-0 h-screen sticky top-0 z-30 select-none shadow-[1px_0_4px_rgba(0,0,0,0.02)]">
-        {/* Верхний блок: Логотип и навигация */}
         <div className="flex flex-col items-center gap-6 xl:gap-7 w-full">
-          {/* Логотип бассейна */}
           <NavLink 
             to="/" 
-            title="Бассейн ПГУ • Финансовый учёт"
+            title="Бассейн ПолесГУ • Финансовый учёт"
             className="w-10 h-10 rounded-xl bg-sky-50 flex items-center justify-center text-sky-600 hover:bg-sky-100 transition shadow-xs active:scale-95"
           >
             <Waves className="w-6 h-6 stroke-[2.2]" />
           </NavLink>
 
-          {/* Навигационные иконки */}
           <nav className="flex flex-col items-center gap-2.5 xl:gap-3 w-full px-2">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
@@ -76,8 +71,6 @@ const handleLogout = () => {
                   {({ isActive }) => (
                     <>
                       <Icon className={`w-5 h-5 transition-transform group-hover:scale-110 ${isActive ? 'stroke-[2.3]' : 'stroke-[1.8]'}`} />
-
-                      {/* Тултип на русском языке */}
                       <span className="pointer-events-none absolute left-14 z-50 whitespace-nowrap rounded-lg bg-slate-900 px-2.5 py-1 text-xs font-medium text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100">
                         {item.label}
                       </span>
@@ -89,7 +82,6 @@ const handleLogout = () => {
           </nav>
         </div>
 
-        {/* Нижний блок: Справка и выход */}
         <div className="flex flex-col items-center gap-2.5 w-full px-2">
           <button 
             title="Справка" 
@@ -115,7 +107,6 @@ const handleLogout = () => {
         </div>
       </aside>
 
-      {/* 2. МОБИЛЬНЫЙ НИЖНИЙ НАВБАР (< md) */}
       <nav className="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-white/95 backdrop-blur-md border-t border-slate-200/90 z-40 flex items-center justify-around px-2 select-none shadow-[0_-4px_12px_rgba(0,0,0,0.03)]">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
