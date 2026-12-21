@@ -219,6 +219,169 @@ namespace PoolFinance.Api.Migrations
                         });
                 });
 
+            modelBuilder.Entity("PoolFinance.Api.Models.Expense", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("ExpenseDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("PoolZone")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Vendor")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Expenses");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Amount = 4350.00m,
+                            Category = "Зарплаты и ФСЗН",
+                            Description = "Оплата труда тренерско-преподавательского состава секций плавания за расчётный период.",
+                            ExpenseDate = new DateTime(2026, 12, 15, 10, 0, 0, 0, DateTimeKind.Utc),
+                            PoolZone = "Весь комплекс УСК «Волна»",
+                            Status = "Paid",
+                            Title = "Зарплата тренеров и инструкторов (+ ФСЗН 34%)",
+                            Vendor = "Мельникова О.В., Скорина А.А., Беленко В.Н."
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Amount = 5400.00m,
+                            Category = "Зарплаты и ФСЗН",
+                            Description = "Фонд оплаты труда административного, медицинского и инженерно-технического персонала.",
+                            ExpenseDate = new DateTime(2026, 12, 15, 12, 0, 0, 0, DateTimeKind.Utc),
+                            PoolZone = "Весь комплекс УСК «Волна»",
+                            Status = "Paid",
+                            Title = "Зарплата техслужбы водоподготовки, КИПиА и кассы (+ ФСЗН)",
+                            Vendor = "Администратор, кассиры, техник ВКХ, инженер КИПиА"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Amount = 4820.00m,
+                            Category = "Коммунальные услуги",
+                            Description = "Подогрев 2750 м³ воды в чаше 50×25 м и отопление зала по тарифу для бюджетных организаций.",
+                            ExpenseDate = new DateTime(2026, 12, 16, 11, 0, 0, 0, DateTimeKind.Utc),
+                            PoolZone = "Большой бассейн (50 м)",
+                            Status = "Paid",
+                            Title = "Теплоснабжение и подогрев воды 27.4°C (229.27 BYN/Гкал)",
+                            Vendor = "РУП «Брестэнерго»"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Amount = 2150.00m,
+                            Category = "Коммунальные услуги",
+                            Description = "Круглосуточная циркуляция воды через песчано-гравийные фильтры, осушители воздуха и освещение.",
+                            ExpenseDate = new DateTime(2026, 12, 17, 11, 30, 0, 0, DateTimeKind.Utc),
+                            PoolZone = "Большой бассейн (50 м)",
+                            Status = "Paid",
+                            Title = "Электроэнергия: насосы фильтрации 24/7, вентиляция и свет",
+                            Vendor = "РУП «Брестэнерго» (Пинские электросети)"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Amount = 1180.00m,
+                            Category = "Коммунальные услуги",
+                            Description = "Компенсация испарения, обратная промывка фильтров водоподготовки и душевые раздевалок.",
+                            ExpenseDate = new DateTime(2026, 12, 18, 10, 0, 0, 0, DateTimeKind.Utc),
+                            PoolZone = "Весь комплекс УСК «Волна»",
+                            Status = "Paid",
+                            Title = "Водоснабжение и водоотведение (подпитка и промывка фильтров)",
+                            Vendor = "КПУП «Пинскводоканал»"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Amount = 1240.00m,
+                            Category = "Химия и водоподготовка",
+                            Description = "Обеззараживание и поддержание нормативного уровня свободного хлора (0.3–0.5 мг/л) и pH (7.2–7.6).",
+                            ExpenseDate = new DateTime(2026, 12, 18, 14, 0, 0, 0, DateTimeKind.Utc),
+                            PoolZone = "Большой бассейн (50 м)",
+                            Status = "Paid",
+                            Title = "Реагенты: жидкий гипохлорит натрия («Дельхлор»), коагулянт, pH-",
+                            Vendor = "ЗАО «БелАсептика» / ООО «Акваполис»"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Amount = 3900.00m,
+                            Category = "Капремонт и ТО",
+                            Description = "Этап капитального ремонта чаши малого спортивного бассейна 25 м и переливных лотков.",
+                            ExpenseDate = new DateTime(2026, 12, 19, 13, 0, 0, 0, DateTimeKind.Utc),
+                            PoolZone = "Малый бассейн (25 м)",
+                            Status = "Paid",
+                            Title = "Плановый капремонт малого бассейна (гидроизоляция и плитка)",
+                            Vendor = "ОАО «Стройтрест №2» (г. Пинск)"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Amount = 780.00m,
+                            Category = "Капремонт и ТО",
+                            Description = "Калибровка электродов КИПиА, чистка пластинчатого теплообменника и проверка задвижек.",
+                            ExpenseDate = new DateTime(2026, 12, 20, 11, 0, 0, 0, DateTimeKind.Utc),
+                            PoolZone = "Большой бассейн (50 м)",
+                            Status = "Paid",
+                            Title = "Текущее ТО автоматики дозирования хлора и теплообменника",
+                            Vendor = "ЧТУП «Праймпул Сервис»"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Amount = 340.00m,
+                            Category = "Химия и водоподготовка",
+                            Description = "Микробиологический и химический анализ проб воды чаши и смывов с поверхностей.",
+                            ExpenseDate = new DateTime(2026, 12, 21, 9, 30, 0, 0, DateTimeKind.Utc),
+                            PoolZone = "Весь комплекс УСК «Волна»",
+                            Status = "Paid",
+                            Title = "Лабораторный санитарно-эпидемиологический контроль воды",
+                            Vendor = "ГУ «Пинский зональный ЦГиЭ»"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Amount = 420.00m,
+                            Category = "Прочее",
+                            Description = "Расходные материалы для санитарной обработки обходных дорожек, душевых и медпункта.",
+                            ExpenseDate = new DateTime(2026, 12, 21, 12, 0, 0, 0, DateTimeKind.Utc),
+                            PoolZone = "Весь комплекс УСК «Волна»",
+                            Status = "Paid",
+                            Title = "Хозинвентарь, дезсредства для раздевалок и аптечка медпункта",
+                            Vendor = "РУП «Брестская фармация» / Хозтовары"
+                        });
+                });
+
             modelBuilder.Entity("PoolFinance.Api.Models.PoolSession", b =>
                 {
                     b.Property<int>("Id")
@@ -1034,6 +1197,81 @@ namespace PoolFinance.Api.Migrations
                             PaymentMethod = "Cash",
                             ServiceId = 11,
                             ServiceItem = "Обучение плаванию (взрослые) — Разовое",
+                            Status = "Completed"
+                        },
+                        new
+                        {
+                            Id = 20151,
+                            Amount = 4200.00m,
+                            ClientName = "СДЮШОР г. Пинск (договор аренды)",
+                            CreatedAt = new DateTime(2026, 12, 15, 11, 0, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Card",
+                            ServiceItem = "Аренда дорожек организациями",
+                            Status = "Completed"
+                        },
+                        new
+                        {
+                            Id = 20152,
+                            Amount = 5800.00m,
+                            ClientName = "ПолесГУ (учебные часы и секции)",
+                            CreatedAt = new DateTime(2026, 12, 16, 14, 0, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Card",
+                            ServiceItem = "Студенческие секции и учебные часы",
+                            Status = "Completed"
+                        },
+                        new
+                        {
+                            Id = 20153,
+                            Amount = 2720.00m,
+                            ClientName = "ОАО «Пинскдрев» (корпоратив)",
+                            CreatedAt = new DateTime(2026, 12, 17, 12, 0, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Card",
+                            ServiceId = 3,
+                            ServiceItem = "Большой бассейн — Абонемент (8 посещений)",
+                            Status = "Completed"
+                        },
+                        new
+                        {
+                            Id = 20154,
+                            Amount = 1850.00m,
+                            ClientName = "ГУО «Гимназия №2 г. Пинска»",
+                            CreatedAt = new DateTime(2026, 12, 18, 15, 0, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Card",
+                            ServiceId = 9,
+                            ServiceItem = "Обучение плаванию (дети) — 4 посещения",
+                            Status = "Completed"
+                        },
+                        new
+                        {
+                            Id = 20155,
+                            Amount = 3950.00m,
+                            ClientName = "Касса УСК «Волна» (сводная за субботу)",
+                            CreatedAt = new DateTime(2026, 12, 19, 19, 30, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Cash",
+                            ServiceId = 1,
+                            ServiceItem = "Большой бассейн (25×50 м) — Разовое",
+                            Status = "Completed"
+                        },
+                        new
+                        {
+                            Id = 20156,
+                            Amount = 3400.00m,
+                            ClientName = "Касса УСК «Волна» (сводная за воскресенье)",
+                            CreatedAt = new DateTime(2026, 12, 20, 19, 30, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Card",
+                            ServiceId = 2,
+                            ServiceItem = "Большой бассейн — Абонемент (4 посещения)",
+                            Status = "Completed"
+                        },
+                        new
+                        {
+                            Id = 20157,
+                            Amount = 3300.00m,
+                            ClientName = "ОАО «Кузлитмаш» (оздоровление)",
+                            CreatedAt = new DateTime(2026, 12, 21, 14, 15, 0, 0, DateTimeKind.Utc),
+                            PaymentMethod = "Card",
+                            ServiceId = 3,
+                            ServiceItem = "Большой бассейн — Абонемент (8 посещений)",
                             Status = "Completed"
                         });
                 });

@@ -13,6 +13,7 @@ public class AppDbContext : DbContext
     public DbSet<Service> Services => Set<Service>();
     public DbSet<Transaction> Transactions => Set<Transaction>();
     public DbSet<PoolSession> PoolSessions => Set<PoolSession>();
+    public DbSet<Expense> Expenses => Set<Expense>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -190,7 +191,7 @@ public class AppDbContext : DbContext
             new Client { Id = 18, FullName = "Вероника Пашкевич", Category = "External", Phone = "+375 44 629-48-15", VisitsLeft = 3, CreatedAt = seedDate }
         );
 
-        // 3. Транзакции по реальным клиентам и услугам ПолесГУ
+        // 3. Транзакции (индивидуальные клиенты + групповые/организационные оплаты)
         modelBuilder.Entity<Transaction>().HasData(
             new Transaction { Id = 20141, ClientId = 1, ClientName = "Максим Савчук", ServiceId = 3, ServiceItem = "Большой бассейн — Абонемент (8 посещений)", Amount = 68.00m, PaymentMethod = "Card", Status = "Completed", CreatedAt = new DateTime(2026, 12, 16, 10, 15, 0, DateTimeKind.Utc) },
             new Transaction { Id = 20142, ClientId = 15, ClientName = "Матвей Ярошевич", ServiceId = 10, ServiceItem = "Обучение плаванию (дети) — 8 посещений", Amount = 88.00m, PaymentMethod = "Card", Status = "Completed", CreatedAt = new DateTime(2026, 12, 17, 14, 20, 0, DateTimeKind.Utc) },
@@ -201,13 +202,143 @@ public class AppDbContext : DbContext
             new Transaction { Id = 20147, ClientId = 14, ClientName = "Татьяна Литвинчук", ServiceId = 1, ServiceItem = "Большой бассейн (25×50 м) — Разовое", Amount = 8.50m, PaymentMethod = "Cash", Status = "Completed", CreatedAt = new DateTime(2026, 12, 20, 12, 45, 0, DateTimeKind.Utc) },
             new Transaction { Id = 20148, ClientId = 11, ClientName = "Сергей Мельник", ServiceId = 3, ServiceItem = "Большой бассейн — Абонемент (8 посещений)", Amount = 68.00m, PaymentMethod = "Card", Status = "Completed", CreatedAt = new DateTime(2026, 12, 20, 16, 0, 0, DateTimeKind.Utc) },
             new Transaction { Id = 20149, ClientId = 5, ClientName = "Владислав Мороз", ServiceId = 3, ServiceItem = "Большой бассейн — Абонемент (8 посещений)", Amount = 68.00m, PaymentMethod = "Card", Status = "Completed", CreatedAt = new DateTime(2026, 12, 21, 9, 10, 0, DateTimeKind.Utc) },
-            new Transaction { Id = 20150, ClientId = 18, ClientName = "Вероника Пашкевич", ServiceId = 11, ServiceItem = "Обучение плаванию (взрослые) — Разовое", Amount = 16.00m, PaymentMethod = "Cash", Status = "Completed", CreatedAt = new DateTime(2026, 12, 21, 13, 25, 0, DateTimeKind.Utc) }
+            new Transaction { Id = 20150, ClientId = 18, ClientName = "Вероника Пашкевич", ServiceId = 11, ServiceItem = "Обучение плаванию (взрослые) — Разовое", Amount = 16.00m, PaymentMethod = "Cash", Status = "Completed", CreatedAt = new DateTime(2026, 12, 21, 13, 25, 0, DateTimeKind.Utc) },
+            // Групповые и корпоративные поступления УСК «Волна» ПолесГУ
+            new Transaction { Id = 20151, ClientId = null, ClientName = "СДЮШОР г. Пинск (договор аренды)", ServiceId = null, ServiceItem = "Аренда дорожек организациями", Amount = 4200.00m, PaymentMethod = "Card", Status = "Completed", CreatedAt = new DateTime(2026, 12, 15, 11, 0, 0, DateTimeKind.Utc) },
+            new Transaction { Id = 20152, ClientId = null, ClientName = "ПолесГУ (учебные часы и секции)", ServiceId = null, ServiceItem = "Студенческие секции и учебные часы", Amount = 5800.00m, PaymentMethod = "Card", Status = "Completed", CreatedAt = new DateTime(2026, 12, 16, 14, 0, 0, DateTimeKind.Utc) },
+            new Transaction { Id = 20153, ClientId = null, ClientName = "ОАО «Пинскдрев» (корпоратив)", ServiceId = 3, ServiceItem = "Большой бассейн — Абонемент (8 посещений)", Amount = 2720.00m, PaymentMethod = "Card", Status = "Completed", CreatedAt = new DateTime(2026, 12, 17, 12, 0, 0, DateTimeKind.Utc) },
+            new Transaction { Id = 20154, ClientId = null, ClientName = "ГУО «Гимназия №2 г. Пинска»", ServiceId = 9, ServiceItem = "Обучение плаванию (дети) — 4 посещения", Amount = 1850.00m, PaymentMethod = "Card", Status = "Completed", CreatedAt = new DateTime(2026, 12, 18, 15, 0, 0, DateTimeKind.Utc) },
+            new Transaction { Id = 20155, ClientId = null, ClientName = "Касса УСК «Волна» (сводная за субботу)", ServiceId = 1, ServiceItem = "Большой бассейн (25×50 м) — Разовое", Amount = 3950.00m, PaymentMethod = "Cash", Status = "Completed", CreatedAt = new DateTime(2026, 12, 19, 19, 30, 0, DateTimeKind.Utc) },
+            new Transaction { Id = 20156, ClientId = null, ClientName = "Касса УСК «Волна» (сводная за воскресенье)", ServiceId = 2, ServiceItem = "Большой бассейн — Абонемент (4 посещения)", Amount = 3400.00m, PaymentMethod = "Card", Status = "Completed", CreatedAt = new DateTime(2026, 12, 20, 19, 30, 0, DateTimeKind.Utc) },
+            new Transaction { Id = 20157, ClientId = null, ClientName = "ОАО «Кузлитмаш» (оздоровление)", ServiceId = 3, ServiceItem = "Большой бассейн — Абонемент (8 посещений)", Amount = 3300.00m, PaymentMethod = "Card", Status = "Completed", CreatedAt = new DateTime(2026, 12, 21, 14, 15, 0, DateTimeKind.Utc) }
         );
 
-        // 4. Расписание бассейнов ПолесГУ (каждый записанный в Trainer — реальный клиент из таблицы Clients!)
+        // 4. Расходы плавательного комплекса ПолесГУ (коммуналка, ФОТ, капремонт, химия)
+        modelBuilder.Entity<Expense>().HasData(
+            new Expense
+            {
+                Id = 1,
+                Title = "Зарплата тренеров и инструкторов (+ ФСЗН 34%)",
+                Category = "Зарплаты и ФСЗН",
+                Amount = 4350.00m,
+                PoolZone = "Весь комплекс УСК «Волна»",
+                Vendor = "Мельникова О.В., Скорина А.А., Беленко В.Н.",
+                Description = "Оплата труда тренерско-преподавательского состава секций плавания за расчётный период.",
+                Status = "Paid",
+                ExpenseDate = new DateTime(2026, 12, 15, 10, 0, 0, DateTimeKind.Utc)
+            },
+            new Expense
+            {
+                Id = 2,
+                Title = "Зарплата техслужбы водоподготовки, КИПиА и кассы (+ ФСЗН)",
+                Category = "Зарплаты и ФСЗН",
+                Amount = 5400.00m,
+                PoolZone = "Весь комплекс УСК «Волна»",
+                Vendor = "Администратор, кассиры, техник ВКХ, инженер КИПиА",
+                Description = "Фонд оплаты труда административного, медицинского и инженерно-технического персонала.",
+                Status = "Paid",
+                ExpenseDate = new DateTime(2026, 12, 15, 12, 0, 0, DateTimeKind.Utc)
+            },
+            new Expense
+            {
+                Id = 3,
+                Title = "Теплоснабжение и подогрев воды 27.4°C (229.27 BYN/Гкал)",
+                Category = "Коммунальные услуги",
+                Amount = 4820.00m,
+                PoolZone = "Большой бассейн (50 м)",
+                Vendor = "РУП «Брестэнерго»",
+                Description = "Подогрев 2750 м³ воды в чаше 50×25 м и отопление зала по тарифу для бюджетных организаций.",
+                Status = "Paid",
+                ExpenseDate = new DateTime(2026, 12, 16, 11, 0, 0, DateTimeKind.Utc)
+            },
+            new Expense
+            {
+                Id = 4,
+                Title = "Электроэнергия: насосы фильтрации 24/7, вентиляция и свет",
+                Category = "Коммунальные услуги",
+                Amount = 2150.00m,
+                PoolZone = "Большой бассейн (50 м)",
+                Vendor = "РУП «Брестэнерго» (Пинские электросети)",
+                Description = "Круглосуточная циркуляция воды через песчано-гравийные фильтры, осушители воздуха и освещение.",
+                Status = "Paid",
+                ExpenseDate = new DateTime(2026, 12, 17, 11, 30, 0, DateTimeKind.Utc)
+            },
+            new Expense
+            {
+                Id = 5,
+                Title = "Водоснабжение и водоотведение (подпитка и промывка фильтров)",
+                Category = "Коммунальные услуги",
+                Amount = 1180.00m,
+                PoolZone = "Весь комплекс УСК «Волна»",
+                Vendor = "КПУП «Пинскводоканал»",
+                Description = "Компенсация испарения, обратная промывка фильтров водоподготовки и душевые раздевалок.",
+                Status = "Paid",
+                ExpenseDate = new DateTime(2026, 12, 18, 10, 0, 0, DateTimeKind.Utc)
+            },
+            new Expense
+            {
+                Id = 6,
+                Title = "Реагенты: жидкий гипохлорит натрия («Дельхлор»), коагулянт, pH-",
+                Category = "Химия и водоподготовка",
+                Amount = 1240.00m,
+                PoolZone = "Большой бассейн (50 м)",
+                Vendor = "ЗАО «БелАсептика» / ООО «Акваполис»",
+                Description = "Обеззараживание и поддержание нормативного уровня свободного хлора (0.3–0.5 мг/л) и pH (7.2–7.6).",
+                Status = "Paid",
+                ExpenseDate = new DateTime(2026, 12, 18, 14, 0, 0, DateTimeKind.Utc)
+            },
+            new Expense
+            {
+                Id = 7,
+                Title = "Плановый капремонт малого бассейна (гидроизоляция и плитка)",
+                Category = "Капремонт и ТО",
+                Amount = 3900.00m,
+                PoolZone = "Малый бассейн (25 м)",
+                Vendor = "ОАО «Стройтрест №2» (г. Пинск)",
+                Description = "Этап капитального ремонта чаши малого спортивного бассейна 25 м и переливных лотков.",
+                Status = "Paid",
+                ExpenseDate = new DateTime(2026, 12, 19, 13, 0, 0, DateTimeKind.Utc)
+            },
+            new Expense
+            {
+                Id = 8,
+                Title = "Текущее ТО автоматики дозирования хлора и теплообменника",
+                Category = "Капремонт и ТО",
+                Amount = 780.00m,
+                PoolZone = "Большой бассейн (50 м)",
+                Vendor = "ЧТУП «Праймпул Сервис»",
+                Description = "Калибровка электродов КИПиА, чистка пластинчатого теплообменника и проверка задвижек.",
+                Status = "Paid",
+                ExpenseDate = new DateTime(2026, 12, 20, 11, 0, 0, DateTimeKind.Utc)
+            },
+            new Expense
+            {
+                Id = 9,
+                Title = "Лабораторный санитарно-эпидемиологический контроль воды",
+                Category = "Химия и водоподготовка",
+                Amount = 340.00m,
+                PoolZone = "Весь комплекс УСК «Волна»",
+                Vendor = "ГУ «Пинский зональный ЦГиЭ»",
+                Description = "Микробиологический и химический анализ проб воды чаши и смывов с поверхностей.",
+                Status = "Paid",
+                ExpenseDate = new DateTime(2026, 12, 21, 9, 30, 0, DateTimeKind.Utc)
+            },
+            new Expense
+            {
+                Id = 10,
+                Title = "Хозинвентарь, дезсредства для раздевалок и аптечка медпункта",
+                Category = "Прочее",
+                Amount = 420.00m,
+                PoolZone = "Весь комплекс УСК «Волна»",
+                Vendor = "РУП «Брестская фармация» / Хозтовары",
+                Description = "Расходные материалы для санитарной обработки обходных дорожек, душевых и медпункта.",
+                Status = "Paid",
+                ExpenseDate = new DateTime(2026, 12, 21, 12, 0, 0, DateTimeKind.Utc)
+            }
+        );
+
+        // 5. Расписание бассейнов ПолесГУ (каждый записанный в Trainer — реальный клиент из таблицы Clients!)
         modelBuilder.Entity<PoolSession>().HasData(
-            // ==================== БОЛЬШОЙ БАССЕЙН (BigPool, 10 дорожек) ====================
-            // Понедельник
             new PoolSession { Id = 1, PoolType = "BigPool", LaneNumber = 1, DayOfWeek = "Monday", TimeSlot = "09:15 - 10:00", Activity = "StudentSection", Occupancy = 5, MaxCapacity = 10, Instructor = "Мельникова О.В.", Trainer = "Максим Савчук, Дарья Лебедева, Илья Кравчук, Анастасия Ковалёва, Владислав Мороз" },
             new PoolSession { Id = 2, PoolType = "BigPool", LaneNumber = 2, DayOfWeek = "Monday", TimeSlot = "09:15 - 10:00", Activity = "FreeSwim", Occupancy = 3, MaxCapacity = 8, Trainer = "Артём Громов, Ольга Карпович, Дмитрий Богданович" },
             new PoolSession { Id = 3, PoolType = "BigPool", LaneNumber = 3, DayOfWeek = "Monday", TimeSlot = "09:15 - 10:00", Activity = "FreeSwim", Occupancy = 2, MaxCapacity = 8, Trainer = "Сергей Мельник, Татьяна Литвинчук" },
@@ -219,39 +350,32 @@ public class AppDbContext : DbContext
             new PoolSession { Id = 9, PoolType = "BigPool", LaneNumber = 9, DayOfWeek = "Monday", TimeSlot = "19:15 - 20:00", Activity = "FreeSwim", Occupancy = 2, MaxCapacity = 8, Trainer = "Дарья Лебедева, Владислав Мороз" },
             new PoolSession { Id = 10, PoolType = "BigPool", LaneNumber = 10, DayOfWeek = "Monday", TimeSlot = "18:00 - 18:45", Activity = "StudentSection", Occupancy = 5, MaxCapacity = 10, Instructor = "Беленко В.Н.", Trainer = "Илья Кравчук, Анастасия Ковалёва, Екатерина Новик, Никита Волков, Полина Соколова" },
 
-            // Вторник
             new PoolSession { Id = 11, PoolType = "BigPool", LaneNumber = 1, DayOfWeek = "Tuesday", TimeSlot = "16:45 - 17:30", Activity = "KidsSwimming", Occupancy = 3, MaxCapacity = 10, Instructor = "Мельникова О.В.", Trainer = "Матвей Ярошевич, София Гриневич, Кирилл Демьянюк" },
             new PoolSession { Id = 12, PoolType = "BigPool", LaneNumber = 2, DayOfWeek = "Tuesday", TimeSlot = "09:15 - 10:00", Activity = "FreeSwim", Occupancy = 2, MaxCapacity = 8, Trainer = "Ольга Карпович, Елена Жук" },
             new PoolSession { Id = 13, PoolType = "BigPool", LaneNumber = 5, DayOfWeek = "Tuesday", TimeSlot = "13:00 - 13:45", Activity = "FreeSwim", Occupancy = 3, MaxCapacity = 8, Trainer = "Максим Савчук, Сергей Мельник, Вероника Пашкевич" },
             new PoolSession { Id = 14, PoolType = "BigPool", LaneNumber = 1, DayOfWeek = "Tuesday", TimeSlot = "18:00 - 18:45", Activity = "KidsSwimming", Occupancy = 2, MaxCapacity = 10, Instructor = "Мельникова О.В.", Trainer = "Матвей Ярошевич, София Гриневич" },
             new PoolSession { Id = 15, PoolType = "BigPool", LaneNumber = 10, DayOfWeek = "Tuesday", TimeSlot = "19:15 - 20:00", Activity = "AdultsSwimming", Occupancy = 3, MaxCapacity = 8, Instructor = "Мельникова О.В.", Trainer = "Дмитрий Богданович, Татьяна Литвинчук, Артём Громов" },
 
-            // Среда
             new PoolSession { Id = 16, PoolType = "BigPool", LaneNumber = 3, DayOfWeek = "Wednesday", TimeSlot = "09:15 - 10:00", Activity = "FreeSwim", Occupancy = 2, MaxCapacity = 8, Trainer = "Дарья Лебедева, Никита Волков" },
             new PoolSession { Id = 17, PoolType = "BigPool", LaneNumber = 4, DayOfWeek = "Wednesday", TimeSlot = "15:30 - 16:15", Activity = "StudentSection", Occupancy = 4, MaxCapacity = 10, Instructor = "Скорина А.А.", Trainer = "Максим Савчук, Илья Кравчук, Анастасия Ковалёва, Владислав Мороз" },
             new PoolSession { Id = 18, PoolType = "BigPool", LaneNumber = 6, DayOfWeek = "Wednesday", TimeSlot = "18:00 - 18:45", Activity = "FreeSwim", Occupancy = 3, MaxCapacity = 8, Trainer = "Сергей Мельник, Ольга Карпович, Вероника Пашкевич" },
 
-            // Четверг
             new PoolSession { Id = 19, PoolType = "BigPool", LaneNumber = 1, DayOfWeek = "Thursday", TimeSlot = "16:45 - 17:30", Activity = "KidsSwimming", Occupancy = 3, MaxCapacity = 10, Instructor = "Мельникова О.В.", Trainer = "Матвей Ярошевич, София Гриневич, Кирилл Демьянюк" },
             new PoolSession { Id = 20, PoolType = "BigPool", LaneNumber = 10, DayOfWeek = "Thursday", TimeSlot = "19:15 - 20:00", Activity = "AdultsSwimming", Occupancy = 3, MaxCapacity = 8, Instructor = "Мельникова О.В.", Trainer = "Татьяна Литвинчук, Елена Жук, Дмитрий Богданович" },
             new PoolSession { Id = 21, PoolType = "BigPool", LaneNumber = 4, DayOfWeek = "Thursday", TimeSlot = "18:00 - 18:45", Activity = "FreeSwim", Occupancy = 2, MaxCapacity = 8, Trainer = "Екатерина Новик, Полина Соколова" },
 
-            // Пятница
             new PoolSession { Id = 22, PoolType = "BigPool", LaneNumber = 2, DayOfWeek = "Friday", TimeSlot = "13:00 - 13:45", Activity = "FreeSwim", Occupancy = 3, MaxCapacity = 8, Trainer = "Артём Громов, Сергей Мельник, Максим Савчук" },
             new PoolSession { Id = 23, PoolType = "BigPool", LaneNumber = 5, DayOfWeek = "Friday", TimeSlot = "18:00 - 18:45", Activity = "FreeSwim", Occupancy = 4, MaxCapacity = 8, Trainer = "Дарья Лебедева, Владислав Мороз, Никита Волков, Вероника Пашкевич" },
             new PoolSession { Id = 24, PoolType = "BigPool", LaneNumber = 9, DayOfWeek = "Friday", TimeSlot = "16:45 - 17:30", Activity = "PrivateHire", Occupancy = 1, MaxCapacity = 1, Instructor = "Аренда: ОАО Пинскдрев" },
 
-            // Суббота
             new PoolSession { Id = 25, PoolType = "BigPool", LaneNumber = 1, DayOfWeek = "Saturday", TimeSlot = "09:15 - 10:00", Activity = "KidsSwimming", Occupancy = 3, MaxCapacity = 10, Instructor = "Беленко В.Н.", Trainer = "Матвей Ярошевич, София Гриневич, Кирилл Демьянюк" },
             new PoolSession { Id = 26, PoolType = "BigPool", LaneNumber = 3, DayOfWeek = "Saturday", TimeSlot = "09:15 - 10:00", Activity = "FreeSwim", Occupancy = 3, MaxCapacity = 8, Trainer = "Татьяна Литвинчук, Дмитрий Богданович, Ольга Карпович" },
             new PoolSession { Id = 27, PoolType = "BigPool", LaneNumber = 5, DayOfWeek = "Saturday", TimeSlot = "15:30 - 16:15", Activity = "FreeSwim", Occupancy = 3, MaxCapacity = 8, Trainer = "Илья Кравчук, Анастасия Ковалёва, Екатерина Новик" },
             new PoolSession { Id = 28, PoolType = "BigPool", LaneNumber = 10, DayOfWeek = "Saturday", TimeSlot = "18:00 - 18:45", Activity = "AdultsSwimming", Occupancy = 2, MaxCapacity = 8, Instructor = "Мельникова О.В.", Trainer = "Елена Жук, Артём Громов" },
 
-            // Воскресенье
             new PoolSession { Id = 29, PoolType = "BigPool", LaneNumber = 4, DayOfWeek = "Sunday", TimeSlot = "09:15 - 10:00", Activity = "FreeSwim", Occupancy = 2, MaxCapacity = 8, Trainer = "Полина Соколова, Вероника Пашкевич" },
             new PoolSession { Id = 30, PoolType = "BigPool", LaneNumber = 6, DayOfWeek = "Sunday", TimeSlot = "13:00 - 13:45", Activity = "FreeSwim", Occupancy = 3, MaxCapacity = 8, Trainer = "Максим Савчук, Дарья Лебедева, Сергей Мельник" },
 
-            // ==================== МАЛЫЙ БАССЕЙН (SmallPool, 25м, 4 дорожки — плановый ремонт) ====================
             new PoolSession { Id = 31, PoolType = "SmallPool", LaneNumber = 1, DayOfWeek = "Monday", TimeSlot = "16:45 - 17:30", Activity = "KidsSwimming", Occupancy = 0, MaxCapacity = 8, Instructor = "Мельникова О.В." },
             new PoolSession { Id = 32, PoolType = "SmallPool", LaneNumber = 2, DayOfWeek = "Monday", TimeSlot = "18:00 - 18:45", Activity = "ParentChild", Occupancy = 0, MaxCapacity = 6, Instructor = "Совместный сеанс (3+ лет)" },
             new PoolSession { Id = 33, PoolType = "SmallPool", LaneNumber = 3, DayOfWeek = "Saturday", TimeSlot = "13:00 - 13:45", Activity = "ParentChild", Occupancy = 0, MaxCapacity = 6, Instructor = "Совместный сеанс (3+ лет)" },

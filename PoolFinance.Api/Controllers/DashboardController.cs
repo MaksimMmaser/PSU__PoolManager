@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PoolFinance.Api.Data;
@@ -18,26 +19,27 @@ public class DashboardController : ControllerBase
     [HttpGet("summary")]
     public async Task<ActionResult<object>> GetDashboardSummary()
     {
-        // 1. Общая выручка за всё время (или текущий месяц)
-        var totalRevenue = await _context.Transactions
+        // 1. Выручка
+        var completedTx = await _context.Transactions
             .Where(t => t.Status == "Completed")
-            .SumAsync(t => (decimal?)t.Amount) ?? 0m;
+            .ToListAsync();
 
-        // 2. Выручка за текущую неделю
+        var totalRevenue = completedTx.Sum(t => t.Amount);
+
         var weekAgo = DateTime.UtcNow.AddDays(-7);
-        var weeklyRevenue = await _context.Transactions
-            .Where(t => t.Status == "Completed" && t.CreatedAt >= weekAgo)
-            .SumAsync(t => (decimal?)t.Amount) ?? 0m;
+        var weeklyRevenue = completedTx
+            .Where(t => t.CreatedAt >= weekAgo)
+            .Sum(t => t.Amount);
 
-        // 3. Структура дохода по услугам (для первого Donut chart)
-        var incomeByCategoryRaw = await _context.Transactions
+        var incomeByCategoryRaw = completedTx
             .GroupBy(t => t.ServiceItem)
             .Select(g => new
             {
                 Name = g.Key,
                 Total = g.Sum(t => t.Amount)
             })
-            .ToListAsync();
+            .OrderByDescending(x => x.Total)
+            .ToList();
 
         var totalForCategories = incomeByCategoryRaw.Sum(x => x.Total);
         var incomeStructure = incomeByCategoryRaw.Select(x => new
@@ -47,7 +49,34 @@ public class DashboardController : ControllerBase
             Amount = x.Total
         }).ToList();
 
-        // 4. Количество активных клиентов и распределение по категориям
+        // 2. Расходы бассейна ПолесГУ
+        var paidExpenses = await _context.Expenses
+            .Where(e => e.Status == "Paid")
+            .ToListAsync();
+
+        var totalExpenses = paidExpenses.Sum(e => e.Amount);
+        var weeklyExpenses = paidExpenses
+            .Where(e => e.ExpenseDate >= weekAgo)
+            .Sum(e => e.Amount);
+
+        var expenseByCategoryRaw = paidExpenses
+            .GroupBy(e => e.Category)
+            .Select(g => new
+            {
+                Name = g.Key,
+                Total = g.Sum(e => e.Amount)
+            })
+            .OrderByDescending(x => x.Total)
+            .ToList();
+
+        var expenseStructure = expenseByCategoryRaw.Select(x => new
+        {
+            Name = x.Name,
+            Value = totalExpenses > 0 ? (int)Math.Round((x.Total / totalExpenses) * 100) : 0,
+            Amount = x.Total
+        }).ToList();
+
+        // 3. Клиенты
         var totalMembers = await _context.Clients.CountAsync();
         var memberCategoriesRaw = await _context.Clients
             .GroupBy(c => c.Category)
@@ -65,32 +94,62 @@ public class DashboardController : ControllerBase
             Count = x.Count
         }).ToList();
 
-        // 5. Выручка по дням за последнюю неделю (для BarChart)
+        // 4. Динамика по дням за последние 7 дней (Выручка + Расходы + Чистый баланс +/-)
+        var ruCulture = new CultureInfo("ru-RU");
         var last7Days = Enumerable.Range(0, 7)
             .Select(i => DateTime.UtcNow.Date.AddDays(-6 + i))
             .ToList();
 
         var dailyRevenue = last7Days.Select(date =>
         {
-            var dayTotal = _context.Transactions
-                .Where(t => t.CreatedAt.Date == date && t.Status == "Completed")
-                .Sum(t => (decimal?)t.Amount) ?? 0m;
+            var dayRev = completedTx
+                .Where(t => t.CreatedAt.Date == date)
+                .Sum(t => t.Amount);
 
             return new
             {
-                Day = date.ToString("ddd"), // Mon, Tue, etc.
-                Amount = dayTotal
+                Day = ruCulture.DateTimeFormat.GetAbbreviatedDayName(date.DayOfWeek),
+                Amount = dayRev
             };
         }).ToList();
+
+        var financialDynamics = last7Days.Select(date =>
+        {
+            var dayRev = completedTx
+                .Where(t => t.CreatedAt.Date == date)
+                .Sum(t => t.Amount);
+
+            var dayExp = paidExpenses
+                .Where(e => e.ExpenseDate.Date == date)
+                .Sum(e => e.Amount);
+
+            return new
+            {
+                Day = date.ToString("dd.MM"),
+                DayLabel = ruCulture.DateTimeFormat.GetAbbreviatedDayName(date.DayOfWeek),
+                Revenue = dayRev,
+                Expenses = dayExp,
+                Balance = dayRev - dayExp
+            };
+        }).ToList();
+
+        var netBalance = totalRevenue - totalExpenses;
+        var weeklyNetBalance = weeklyRevenue - weeklyExpenses;
 
         return Ok(new
         {
             TotalRevenue = totalRevenue,
             WeeklyRevenue = weeklyRevenue,
+            TotalExpenses = totalExpenses,
+            WeeklyExpenses = weeklyExpenses,
+            NetBalance = netBalance,
+            WeeklyNetBalance = weeklyNetBalance,
             IncomeStructure = incomeStructure,
+            ExpenseStructure = expenseStructure,
             TotalMembers = totalMembers,
             MemberCategories = memberCategories,
-            DailyRevenue = dailyRevenue
+            DailyRevenue = dailyRevenue,
+            FinancialDynamics = financialDynamics
         });
     }
 }
