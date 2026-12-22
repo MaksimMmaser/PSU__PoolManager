@@ -29,6 +29,8 @@ import {
   Scale,
   Wallet,
   Calculator,
+  Users,
+  Activity,
 } from 'lucide-react';
 import { useTransactions } from '../context/TransactionContext';
 import { useToast } from '../context/ToastContext';
@@ -37,6 +39,7 @@ import { AddClientModal } from './AddClientModal';
 import { ReportsModal } from './ReportsModal';
 import { AddExpenseModal } from './AddExpenseModal';
 import { ExpenseCalculator } from './ExpenseCalculator';
+import { DateRangeCalendar, type DateRange } from './DateRangeCalendar';
 
 interface IncomeItem {
   name: string;
@@ -53,7 +56,9 @@ interface MemberItem {
 
 interface DailyItem {
   day: string;
+  dayShort?: string;
   amount: number;
+  occupancy?: number;
 }
 
 interface FinancialDynamicItem {
@@ -61,6 +66,8 @@ interface FinancialDynamicItem {
   revenue: number;
   expenses: number;
   balance: number;
+  visits?: number;
+  occupancyPercent?: number;
 }
 
 interface ExpenseItem {
@@ -76,11 +83,18 @@ interface ExpenseItem {
 }
 
 interface DashboardSummary {
+  fromDate: string;
+  toDate: string;
   totalRevenue: number;
   weeklyRevenue: number;
   totalExpenses: number;
   weeklyExpenses: number;
   netBalance: number;
+  totalVisits: number;
+  paidVisits: number;
+  studentVisits: number;
+  avgOccupancyPercent: number;
+  avgDailyVisits: number;
   incomeStructure: IncomeItem[];
   expenseStructure: IncomeItem[];
   totalMembers: number;
@@ -106,16 +120,26 @@ const MEMBER_COLORS: Record<string, string> = {
 
 const EXPENSE_FILTER_TABS = [
   'Все',
-  'Зарплаты и ФСЗН',
+  'Зарплаты',
   'Коммунальные услуги',
   'Капремонт и ТО',
   'Химия и водоподготовка',
   'Прочее',
 ];
 
+const formatShortDate = (iso: string) => {
+  const [, m, d] = iso.split('-');
+  return `${d}.${m}`;
+};
+
 export const DashboardMetrics: React.FC = () => {
   const { openModal, transactions } = useTransactions();
   const { showToast } = useToast();
+
+  const [dateRange, setDateRange] = useState<DateRange>({
+    from: '2026-09-01',
+    to: '2026-12-22',
+  });
 
   const [summary, setSummary] = useState<DashboardSummary | null>(null);
   const [expenses, setExpenses] = useState<ExpenseItem[]>([]);
@@ -130,11 +154,12 @@ export const DashboardMetrics: React.FC = () => {
 
   const fetchAllFinanceData = async () => {
     try {
+      const qs = `from=${encodeURIComponent(dateRange.from)}&to=${encodeURIComponent(dateRange.to)}`;
       const [summaryRes, expensesRes] = await Promise.all([
-        fetch(`${API_BASE}/api/dashboard/summary`, {
+        fetch(`${API_BASE}/api/dashboard/summary?${qs}`, {
           headers: { 'Bypass-Tunnel-Reminder': 'true' },
         }),
-        fetch(`${API_BASE}/api/expenses`, {
+        fetch(`${API_BASE}/api/expenses?${qs}`, {
           headers: { 'Bypass-Tunnel-Reminder': 'true' },
         }),
       ]);
@@ -156,7 +181,7 @@ export const DashboardMetrics: React.FC = () => {
 
   useEffect(() => {
     fetchAllFinanceData();
-  }, [transactions.length]);
+  }, [transactions.length, dateRange.from, dateRange.to]);
 
   const handleDeleteExpense = async (expense: ExpenseItem) => {
     try {
@@ -178,16 +203,21 @@ export const DashboardMetrics: React.FC = () => {
     return (
       <div className="h-56 sm:h-64 bg-white rounded-2xl border border-slate-200/80 flex items-center justify-center text-slate-400 gap-3 shadow-sm">
         <Loader2 className="w-5 h-5 sm:w-6 sm:h-6 animate-spin text-sky-600" />
-        <span className="text-xs sm:text-sm">Загрузка финансовой аналитики...</span>
+        <span className="text-xs sm:text-sm">Загрузка аналитики за Сентябрь–Декабрь...</span>
       </div>
     );
   }
 
   const totalRev = summary?.totalRevenue ?? 0;
-  const weeklyRev = summary?.weeklyRevenue ?? 0;
   const totalExp = summary?.totalExpenses ?? 0;
   const netBal = summary?.netBalance ?? totalRev - totalExp;
   const isProfit = netBal >= 0;
+
+  const totalVisits = summary?.totalVisits ?? 0;
+  const paidVisits = summary?.paidVisits ?? 0;
+  const studentVisits = summary?.studentVisits ?? 0;
+  const avgOccupancy = summary?.avgOccupancyPercent ?? 0;
+  const avgDailyVisits = summary?.avgDailyVisits ?? 0;
 
   const totalMemb = summary?.totalMembers ?? 0;
   const incomeList = summary?.incomeStructure?.length
@@ -202,7 +232,9 @@ export const DashboardMetrics: React.FC = () => {
   const dailyList = summary?.dailyRevenue?.length ? summary.dailyRevenue : [];
   const dynamicsList = summary?.financialDynamics?.length ? summary.financialDynamics : [];
 
-  const trendData = dailyList.map((d) => ({ val: d.amount }));
+  const trendData = dynamicsList.length
+    ? dynamicsList.map((d) => ({ val: d.revenue }))
+    : [{ val: 10 }, { val: 20 }];
 
   const filteredExpenses =
     expenseCategoryFilter === 'Все'
@@ -215,30 +247,32 @@ export const DashboardMetrics: React.FC = () => {
       maximumFractionDigits: 2,
     });
 
+  const periodBadge = `${formatShortDate(dateRange.from)}–${formatShortDate(dateRange.to)}`;
+
   return (
     <>
       <div className="space-y-4 lg:space-y-5">
+        <DateRangeCalendar value={dateRange} onChange={setDateRange} />
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 lg:gap-5">
-          {/* КАРТОЧКА 1: Выручка кассы за месяц */}
+          {/* КАРТОЧКА 1: Выручка кассы */}
           <div className="md:col-span-1 lg:col-span-6 xl:col-span-4 min-w-0 bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
             <div>
               <span className="text-xs sm:text-sm font-medium text-slate-500">
-                Выручка кассы (за месяц)
+                Выручка кассы ({periodBadge})
               </span>
               <div className="flex flex-wrap items-baseline gap-2 sm:gap-2.5 mt-1">
                 <span className="text-2xl sm:text-3xl font-bold text-slate-800 tracking-tight">
                   {formatBYN(totalRev)} BYN
                 </span>
                 <span className="text-[11px] sm:text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-100 whitespace-nowrap">
-                  Платные услуги (г. Пинск)
+                  Платные услуги ПолесГУ
                 </span>
               </div>
 
               <div className="h-12 sm:h-14 -mx-4 sm:-mx-5 mt-2">
                 <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart
-                    data={trendData.length ? trendData : [{ val: 10 }, { val: 25 }, { val: 40 }]}
-                  >
+                  <AreaChart data={trendData}>
                     <defs>
                       <linearGradient id="liveRevGrad" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="5%" stopColor="#0284c7" stopOpacity={0.25} />
@@ -307,22 +341,46 @@ export const DashboardMetrics: React.FC = () => {
             </div>
           </div>
 
-          {/* КАРТОЧКА 2: Выручка за неделю */}
+          {/* КАРТОЧКА 2: Посещения и загрузка */}
           <div className="md:col-span-1 lg:col-span-6 xl:col-span-3 min-w-0 bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
             <div>
-              <span className="text-xs sm:text-sm font-medium text-slate-500">Выручка за неделю</span>
-              <div className="flex items-baseline gap-2 mt-1">
-                <span className="text-2xl sm:text-3xl font-bold text-slate-800 tracking-tight">
-                  {formatBYN(weeklyRev)} BYN
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs sm:text-sm font-medium text-slate-500">
+                  Посещения ({periodBadge})
                 </span>
-                <span className="text-[11px] sm:text-xs text-slate-400 font-medium">За 7 дней</span>
+                <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-100">
+                  <Activity className="w-3 h-3" />
+                  Загрузка {avgOccupancy}%
+                </span>
               </div>
 
-              <div className="mt-3 sm:mt-4">
-                <span className="text-xs font-semibold text-slate-600 block mb-2">
-                  Динамика по дням
+              <div className="flex items-baseline gap-2 mt-1">
+                <span className="text-2xl sm:text-3xl font-bold text-slate-800 tracking-tight">
+                  {totalVisits.toLocaleString('ru-RU')} чел.
                 </span>
-                <div className="h-20 w-full min-w-0">
+                <span className="text-[11px] text-slate-400 font-medium">
+                  ~{avgDailyVisits}/день
+                </span>
+              </div>
+
+              <div className="mt-2.5">
+                <div className="flex justify-between text-[10px] text-slate-500 font-semibold mb-1">
+                  <span>Средняя заполняемость дорожек</span>
+                  <span className="text-sky-700">{avgOccupancy}% из 100%</span>
+                </div>
+                <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                  <div
+                    className="h-2 rounded-full bg-sky-600 transition-all duration-500"
+                    style={{ width: `${Math.min(100, avgOccupancy)}%` }}
+                  />
+                </div>
+              </div>
+
+              <div className="mt-3">
+                <span className="text-[11px] font-semibold text-slate-600 block mb-1.5">
+                  Посещения по дням (конец периода)
+                </span>
+                <div className="h-16 w-full min-w-0">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={dailyList} barSize={10}>
                       <XAxis
@@ -332,7 +390,7 @@ export const DashboardMetrics: React.FC = () => {
                         tick={{ fontSize: 10, fill: '#94a3b8' }}
                       />
                       <Tooltip
-                        formatter={(val: any) => [`${Number(val).toFixed(2)} BYN`, 'Выручка']}
+                        formatter={(val: any) => [`${val} чел.`, 'Посещений']}
                         contentStyle={{
                           borderRadius: '8px',
                           fontSize: '11px',
@@ -346,30 +404,20 @@ export const DashboardMetrics: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-4 pt-3.5 border-t border-slate-100">
-              <span className="text-xs font-semibold text-slate-600 block mb-2">
-                Топ тарифов за месяц
-              </span>
-              <div className="space-y-2">
-                {incomeList.slice(0, 3).map((item, idx) => (
-                  <div key={`${item.name}-${idx}`}>
-                    <div className="flex justify-between text-[11px] mb-1 text-slate-600">
-                      <span className="truncate pr-2">{item.name}</span>
-                      <span className="font-medium text-slate-700 shrink-0">
-                        {item.amount.toFixed(2)} BYN
-                      </span>
-                    </div>
-                    <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
-                      <div
-                        className="h-1.5 rounded-full transition-all duration-500"
-                        style={{
-                          width: `${Math.max(item.value, 8)}%`,
-                          backgroundColor: SERVICE_COLORS[idx % SERVICE_COLORS.length],
-                        }}
-                      />
-                    </div>
-                  </div>
-                ))}
+            <div className="mt-3 pt-3 border-t border-slate-100 space-y-1.5 text-[11px]">
+              <div className="flex items-center justify-between text-slate-600">
+                <span className="flex items-center gap-1.5">
+                  <Users className="w-3.5 h-3.5 text-sky-600" />
+                  Платные (касса / абонементы):
+                </span>
+                <strong className="text-slate-800">{paidVisits.toLocaleString('ru-RU')} чел.</strong>
+              </div>
+              <div className="flex items-center justify-between text-slate-600">
+                <span className="flex items-center gap-1.5">
+                  <Users className="w-3.5 h-3.5 text-indigo-500" />
+                  Учебные пары ПолесГУ (беспл.):
+                </span>
+                <strong className="text-slate-800">{studentVisits.toLocaleString('ru-RU')} чел.</strong>
               </div>
             </div>
           </div>
@@ -471,14 +519,14 @@ export const DashboardMetrics: React.FC = () => {
                   className="w-full bg-slate-800 hover:bg-slate-900 active:scale-[0.98] text-white font-semibold py-2.5 px-3 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition-all text-center cursor-pointer"
                 >
                   <FileText className="w-4 h-4 stroke-[2.5]" />
-                  <span className="truncate">Отчёт директора</span>
+                  <span className="truncate">Отчёт</span>
                 </button>
               </div>
             </div>
           </div>
         </div>
 
-        {/* НИЖНИЙ БЛОК ПОД ВЫРУЧКОЙ: Баланс | Траты ПолесГУ | Калькулятор трат */}
+        {/* НИЖНИЙ БЛОК */}
         <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
           <div className="p-4 sm:p-5 border-b border-slate-100 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
@@ -492,7 +540,7 @@ export const DashboardMetrics: React.FC = () => {
                   }`}
                 >
                   <Scale className="w-3.5 h-3.5 text-sky-600" />
-                  <span>Финансовый баланс за месяц</span>
+                  <span>Финансовый баланс ({periodBadge})</span>
                 </button>
 
                 <button
@@ -549,10 +597,10 @@ export const DashboardMetrics: React.FC = () => {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                   <div>
                     <h4 className="text-sm sm:text-base font-bold text-slate-800">
-                      Выручка кассы и расходы ПолесГУ за месяц (по 4 неделям)
+                      Выручка кассы и расходы ПолесГУ за выбранный период
                     </h4>
                     <p className="text-[11px] sm:text-xs text-slate-500">
-                      Столбцы — поступления кассы и траты университета (BYN); линия — итоговый баланс (+/-)
+                      Столбцы — поступления кассы и траты университета (BYN); линия — финансовый баланс (+/-)
                     </p>
                   </div>
                   <button
@@ -569,7 +617,7 @@ export const DashboardMetrics: React.FC = () => {
                     <ComposedChart data={dynamicsList} margin={{ top: 10, right: 12, left: 0, bottom: 0 }}>
                       <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
                       <XAxis dataKey="day" tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
-                      <YAxis tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} width={58} />
+                      <YAxis tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} width={60} />
                       <ReferenceLine y={0} stroke="#64748b" strokeDasharray="4 4" />
                       <Tooltip
                         formatter={(value: any, name: any) => [
@@ -587,8 +635,8 @@ export const DashboardMetrics: React.FC = () => {
                         }}
                       />
                       <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '8px' }} />
-                      <Bar dataKey="revenue" name="Выручка кассы" fill="#0284c7" radius={[4, 4, 0, 0]} barSize={22} />
-                      <Bar dataKey="expenses" name="Расходы ПолесГУ" fill="#f43f5e" radius={[4, 4, 0, 0]} barSize={22} />
+                      <Bar dataKey="revenue" name="Выручка кассы" fill="#0284c7" radius={[4, 4, 0, 0]} barSize={24} />
+                      <Bar dataKey="expenses" name="Расходы ПолесГУ" fill="#f43f5e" radius={[4, 4, 0, 0]} barSize={24} />
                       <Line
                         type="monotone"
                         dataKey="balance"
@@ -606,7 +654,7 @@ export const DashboardMetrics: React.FC = () => {
               <div className="lg:col-span-4 min-w-0 bg-slate-50/70 rounded-2xl border border-slate-200/70 p-4 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-slate-500">Расходы ПолесГУ за месяц</span>
+                    <span className="text-xs font-semibold text-slate-500">Расходы ПолесГУ ({periodBadge})</span>
                     <button
                       onClick={() => setFinanceTab('expenses')}
                       className="text-[11px] font-semibold text-sky-600 hover:text-sky-700 cursor-pointer"
@@ -658,7 +706,7 @@ export const DashboardMetrics: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-slate-200/80 space-y-1">
+                <div className="mt-4 pt-3 border-t border-slate-200/80">
                   <div className={`flex items-center justify-between text-xs font-bold ${isProfit ? 'text-emerald-700' : 'text-rose-700'}`}>
                     <span>Итоговый баланс:</span>
                     <span>
@@ -666,11 +714,6 @@ export const DashboardMetrics: React.FC = () => {
                       {formatBYN(netBal)} BYN
                     </span>
                   </div>
-                  {!isProfit && (
-                    <p className="text-[10px] text-slate-500 leading-snug">
-                      Убыток от содержания чаши и учебных пар покрывается из сметы расходов УО «ПолесГУ».
-                    </p>
-                  )}
                 </div>
               </div>
             </div>
@@ -704,7 +747,7 @@ export const DashboardMetrics: React.FC = () => {
 
               <div className="block md:hidden divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
                 {filteredExpenses.length === 0 ? (
-                  <div className="py-8 text-center text-xs text-slate-400">В выбранной категории нет расходов</div>
+                  <div className="py-8 text-center text-xs text-slate-400">За выбранный период расходов нет</div>
                 ) : (
                   filteredExpenses.map((exp) => (
                     <div key={exp.id} className="p-3.5 space-y-1.5 bg-white">
@@ -717,7 +760,7 @@ export const DashboardMetrics: React.FC = () => {
                         <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">{exp.poolZone}</span>
                       </div>
                       <div className="flex items-center justify-between text-[10px] text-slate-400 pt-1">
-                        <span>{exp.vendor || 'ПолесГУ'}</span>
+                        <span>{new Date(exp.expenseDate).toLocaleDateString('ru-RU')} • {exp.vendor || 'ПолесГУ'}</span>
                         <button
                           onClick={() => handleDeleteExpense(exp)}
                           className="text-rose-500 hover:text-rose-700 font-semibold flex items-center gap-1 cursor-pointer"
@@ -747,7 +790,7 @@ export const DashboardMetrics: React.FC = () => {
                   <tbody className="divide-y divide-slate-100 text-slate-600">
                     {filteredExpenses.length === 0 ? (
                       <tr>
-                        <td colSpan={7} className="py-8 text-center text-slate-400">В выбранной категории нет расходов</td>
+                        <td colSpan={7} className="py-8 text-center text-slate-400">За выбранный период расходов нет</td>
                       </tr>
                     ) : (
                       filteredExpenses.map((exp) => (
@@ -787,7 +830,7 @@ export const DashboardMetrics: React.FC = () => {
                   <tfoot>
                     <tr className="border-t-2 border-slate-200 bg-slate-50 font-bold text-slate-800">
                       <td colSpan={5} className="py-3 px-4 uppercase text-[11px] text-slate-500">
-                        Итого по выбранным расходам ({filteredExpenses.length} статей):
+                        Итого за период ({filteredExpenses.length} статей):
                       </td>
                       <td className="py-3 px-4 text-right text-rose-700 font-extrabold text-sm whitespace-nowrap">
                         -{formatBYN(filteredExpenses.reduce((acc, e) => acc + e.amount, 0))} BYN

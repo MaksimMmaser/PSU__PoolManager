@@ -11,7 +11,7 @@ interface AddExpenseModalProps {
 
 const EXPENSE_CATEGORIES = [
   'Коммунальные услуги',
-  'Зарплаты и ФСЗН',
+  'Зарплаты',
   'Капремонт и ТО',
   'Химия и водоподготовка',
   'Прочее',
